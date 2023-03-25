@@ -134,7 +134,7 @@ namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
 
             var defFile = PathSafe.Combine(shortenedTempPath, "pdfx_def.ps");
             var sb = new StringBuilder(CoreResources.PdfxDefinition);
-            sb.Replace("%/ICCProfile (ISO Coated sb.icc)",
+            sb.Replace("/ICCProfile (ISO Coated sb.icc)",
                 "/ICCProfile (" + EncodeGhostscriptParametersOctal(iccFile.Replace('\\', '/')) + ")");
             FileWrap.WriteAllText(defFile, sb.ToString());
             parameters.Add(defFile);
