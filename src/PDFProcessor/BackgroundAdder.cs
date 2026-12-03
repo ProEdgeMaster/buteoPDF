@@ -100,8 +100,8 @@ namespace clawSoft.clawPDF.PDFProcessing
                 // Add the background to the canvas as a template
                 canvas.AddXObjectAt(backgroundPage, 0, 0);
 
-                // Add the content of the current page to the canvas
-                canvas.AddXObjectAt(documentPage.CopyAsFormXObject(pdfDocument), 0, 0);
+                // The original content of the page follows the new content stream, so it is not drawn again here
+                // (a copy of the page used to be added as well, which drew every page twice).
 
                 // Release the canvas
                 canvas.Release();
