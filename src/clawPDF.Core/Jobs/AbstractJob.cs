@@ -722,24 +722,46 @@ namespace clawSoft.clawPDF.Core.Jobs
         protected bool CopyFileWithInteractiveOutputFilenameTemplateQuery(string tempOutputFile, string numWithDigits,
             string extension)
         {
-            while (true)
+            // Keep the temporary output file open (shared for reading only) while the user decides,
+            // so that neither Windows (Storage Sense), antivirus nor sync clients can delete or move it.
+            using (OpenTempFileGuard(tempOutputFile))
             {
-                lock (LockObject)
+                while (true)
                 {
-                    if (CopyFile(tempOutputFile, _currentOutputFile))
-                        return true;
-                }
+                    lock (LockObject)
+                    {
+                        if (CopyFile(tempOutputFile, _currentOutputFile))
+                            return true;
+                    }
 
-                var queryFilenameEventArgs = new QueryFilenameEventArgs(this);
-                OnRetypeOutputFilename(this, queryFilenameEventArgs);
-                if (queryFilenameEventArgs.Cancelled) //Retype filename cancelled by user
-                {
-                    JobState = JobState.Cancelled;
-                    return false;
-                }
+                    var queryFilenameEventArgs = new QueryFilenameEventArgs(this);
+                    OnRetypeOutputFilename(this, queryFilenameEventArgs);
+                    if (queryFilenameEventArgs.Cancelled) //Retype filename cancelled by user
+                    {
+                        JobState = JobState.Cancelled;
+                        return false;
+                    }
 
-                _outfilebody = DetermineOutfileBody();
-                _currentOutputFile = _outfilebody + numWithDigits + extension;
+                    _outfilebody = DetermineOutfileBody();
+                    _currentOutputFile = _outfilebody + numWithDigits + extension;
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Opens the file with FileShare.Read, which prevents other processes from deleting or moving it.
+        /// </summary>
+        /// <returns>The open stream, or null if the file could not be opened.</returns>
+        private Stream OpenTempFileGuard(string tempFile)
+        {
+            try
+            {
+                return new FileStream(tempFile, FileMode.Open, FileAccess.Read, FileShare.Read);
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn("Could not lock temporary output file \"{0}\": {1}", tempFile, ex.Message);
+                return null;
             }
         }
 
@@ -749,17 +771,24 @@ namespace clawSoft.clawPDF.Core.Jobs
         /// <returns>true if successfull</returns>
         protected bool CopyFile(string tempFile, string outputFile)
         {
-            try
-            {
-                FileWrap.Copy(tempFile, outputFile, true);
-                Logger.Debug("Copied output file \"{0}\" \r\nto \"{1}\"", tempFile, outputFile);
-                return true;
-            }
-            catch (IOException ioException)
-            {
-                Logger.Warn("Error while copying to target file.\r\nfrom\"{0}\" \r\nto \"{1}\"\r\n{2}", tempFile,
-                    outputFile, ioException.Message);
-            }
+            const int maxAttempts = 3;
+            for (var attempt = 1; attempt <= maxAttempts; attempt++)
+                try
+                {
+                    FileWrap.Copy(tempFile, outputFile, true);
+                    Logger.Debug("Copied output file \"{0}\" \r\nto \"{1}\"", tempFile, outputFile);
+                    return true;
+                }
+                catch (IOException ioException)
+                {
+                    Logger.Warn(
+                        "Error while copying to target file (attempt {3}/{4}).\r\nfrom\"{0}\" \r\nto \"{1}\"\r\n{2}",
+                        tempFile, outputFile, ioException.Message, attempt, maxAttempts);
+
+                    //short locks (sync clients, viewers, antivirus) usually vanish quickly
+                    if (attempt < maxAttempts)
+                        System.Threading.Thread.Sleep(300);
+                }
 
             return false;
         }
