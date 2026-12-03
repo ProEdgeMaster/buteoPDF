@@ -90,6 +90,12 @@ namespace clawSoft.clawPDF.Helper
             SetBrush(window, "AccentButtonForegroundPointerOver", text);
             SetBrush(window, "AccentButtonForegroundPressed", pressedText);
 
+            // WCAG 1.4.11: the WPF UI default borders of text boxes, combo boxes and buttons are near-transparent
+            // gradients (about 1.2:1). Solid borders with at least 3:1 against the window and the control fill.
+            var border = dark ? Color.FromRgb(0x7D, 0x7D, 0x7D) : Color.FromRgb(0x76, 0x76, 0x76);
+            SetBrush(window, "ControlElevationBorderBrush", border);
+            SetBrush(window, "TextControlElevationBorderBrush", border);
+
             // Text colour for links: accent colour moved until it has at least 4.5:1 on the window background.
             var background = dark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xFA, 0xFA, 0xFA);
             SetBrush(window, "ClawLinkForeground", AdjustAgainst(accent, background, dark));
