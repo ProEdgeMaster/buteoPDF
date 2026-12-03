@@ -1,60 +1,106 @@
-﻿<Window x:Class="clawSoft.clawPDF.Views.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="clawPDF" Height="344" Width="513"
-        Background="{StaticResource ContainerBackground}"
-        Loaded="MainWindow_OnLoaded"
-        AllowDrop="True"
-        DragEnter="MainWindow_OnDragEnter"
-        Drop="MainWindow_OnDrop"
-        ResizeMode="CanMinimize"
-        Closed="MainWindow_OnClose"
-        Icon="../clawPDF.ico"
-        WindowStartupLocation="CenterScreen" x:ClassModifier="internal">
-
+﻿<ui:FluentWindow x:Class="clawSoft.clawPDF.Views.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="clawPDF" Height="440" Width="620"
+                 MinHeight="440" MinWidth="620"
+                 Loaded="MainWindow_OnLoaded"
+                 AllowDrop="True"
+                 DragEnter="MainWindow_OnDragEnter"
+                 Drop="MainWindow_OnDrop"
+                 ResizeMode="CanMinimize"
+                 Closed="MainWindow_OnClose"
+                 Icon="../clawPDF.ico"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 WindowStartupLocation="CenterScreen"
+                 Background="{DynamicResource ApplicationBackgroundBrush}"
+                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                 AutomationProperties.Name="clawPDF"
+                 x:ClassModifier="internal">
+    <!--
+        Pilot of the WPF UI (Fluent, Windows 11 style) look. The WPF UI resource dictionaries are merged into this
+        window only, from MainWindow.xaml.cs, so the other windows keep the existing theme.
+        Control names and the Content/Text properties are unchanged: the translator fills them by name.
+    -->
     <Grid>
-        <Grid.Resources>
-            <Style x:Key="ButtonStyle" TargetType="{x:Type Button}">
-                <Setter Property="Height" Value="50" />
-                <Setter Property="Margin" Value="10" />
-                <Setter Property="HorizontalAlignment" Value="Right" />
-                <Setter Property="Padding" Value="20 0" />
-                <Setter Property="MinWidth" Value="150" />
-                <Setter Property="MaxWidth" Value="200" />
-            </Style>
-        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-        <DockPanel Background="{StaticResource WindowBorderColour}" Height="64" VerticalAlignment="Top"
-                   LastChildFill="True">
-            <ContentControl Margin="10" Content="" Height="45" IsTabStop="False" />
-            <TextBlock Name="ApplicationNameText" Text="clawPDF" HorizontalAlignment="Left"
-                       VerticalAlignment="Center" FontWeight="Bold" FontSize="24" Foreground="{StaticResource ControlDefaultForeground}"
-                       FontFamily="Calibri"
+        <ui:TitleBar x:Name="WindowTitleBar"
+                     Grid.Row="0"
+                     Title="clawPDF"
+                     ShowMaximize="False"
+                     CloseWindowByDoubleClickOnIcon="True">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="../clawPDF.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <StackPanel Grid.Row="1" Margin="40,12,40,0">
+            <TextBlock Name="ApplicationNameText"
+                       Text="clawPDF"
+                       FontSize="32"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,16"
+                       AutomationProperties.HeadingLevel="Level1"
                        x:FieldModifier="private" />
-        </DockPanel>
-        <StackPanel Height="140" Margin="30 20">
-            <TextBlock Name="IntroductionText" TextWrapping="Wrap" Margin="0 0 0 10">
+
+            <TextBlock Name="IntroductionText"
+                       FontSize="16"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,16">
                 clawPDF allows to create PDF files from any application that is able to print.
                 Creating a PDF file is easy:
             </TextBlock>
-            <TextBlock Name="IntroductionStep1Text" Margin="20 3">1. Set up your profiles and settings here.</TextBlock>
-            <TextBlock Name="IntroductionStep2Text" Margin="20 3">2. Print any document to the printer "clawPDF".</TextBlock>
-            <TextBlock Name="IntroductionStep3Text" Margin="20 3">3. Save your PDF or send it as mail.</TextBlock>
+
+            <StackPanel Margin="8,0,0,0">
+                <TextBlock Name="IntroductionStep1Text" FontSize="16" Margin="0,4">1. Set up your profiles and settings here.</TextBlock>
+                <TextBlock Name="IntroductionStep2Text" FontSize="16" Margin="0,4">2. Print any document to the printer "clawPDF".</TextBlock>
+                <TextBlock Name="IntroductionStep3Text" FontSize="16" Margin="0,4">3. Save your PDF or send it as mail.</TextBlock>
+            </StackPanel>
         </StackPanel>
-        <DockPanel VerticalAlignment="Bottom">
-            <Button DockPanel.Dock="Left" Name="InfoButton" Background="Transparent" Height="30" Width="30" Margin="10 0 0 10"
-                    Cursor="{x:Static Cursors.Hand}" Template="{StaticResource RoundButtonStyle}"
-                    FontWeight="Bold" FontFamily="Calibri" FontSize="50" Click="InfoButton_Click" Content="{StaticResource Info}" />
-            <Button DockPanel.Dock="Left" Name="HelpButton" Background="Transparent" Height="30" Width="30" Margin="0 0 0 10"
-                    Cursor="{x:Static Cursors.Hand}" Template="{StaticResource RoundButtonStyle}"
-                    FontWeight="Bold" FontFamily="Calibri" FontSize="50" Click="HelpButton_Click" Content="{StaticResource Help}" />
-            <Button DockPanel.Dock="Left" Name="HeartButton" Background="Transparent" Height="30" Width="30" Margin="0 0 0 10"
-                    Cursor="{x:Static Cursors.Hand}" Template="{StaticResource RoundButtonStyle}"
-                    FontWeight="Bold" FontFamily="Calibri" FontSize="50" Click="HeartButton_Click" Content="{StaticResource Heart}" />
-            <Button DockPanel.Dock="Right" Name="ProfileSettingsButton" BorderThickness="0" Content="Profile Settings"
-                    MinWidth="150" Click="ProfileSettingsButton_OnClick" HorizontalAlignment="Right" />
-            <Button DockPanel.Dock="Right" Name="AppSettingsButton" BorderThickness="0" Content="Application Settings"
-                    MinWidth="150" Click="AppSettingsButton_OnClick" HorizontalAlignment="Right" />
-        </DockPanel>
+
+        <Grid Grid.Row="2" Margin="32,16,32,28">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <ui:Button x:Name="InfoButton"
+                           Appearance="Transparent"
+                           Width="44" Height="44"
+                           Margin="0,0,4,0"
+                           Icon="{ui:SymbolIcon Info24}"
+                           Click="InfoButton_Click" />
+                <ui:Button x:Name="HelpButton"
+                           Appearance="Transparent"
+                           Width="44" Height="44"
+                           Margin="0,0,4,0"
+                           Icon="{ui:SymbolIcon QuestionCircle24}"
+                           Click="HelpButton_Click" />
+                <ui:Button x:Name="HeartButton"
+                           Appearance="Transparent"
+                           Width="44" Height="44"
+                           Icon="{ui:SymbolIcon Heart24}"
+                           Click="HeartButton_Click" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <ui:Button x:Name="AppSettingsButton"
+                           Content="Application Settings"
+                           Appearance="Secondary"
+                           MinWidth="170" Height="44"
+                           Margin="0,0,12,0"
+                           Icon="{ui:SymbolIcon Settings24}"
+                           Click="AppSettingsButton_OnClick" />
+                <ui:Button x:Name="ProfileSettingsButton"
+                           Content="Profile Settings"
+                           Appearance="Primary"
+                           MinWidth="170" Height="44"
+                           Icon="{ui:SymbolIcon DocumentEdit24}"
+                           Click="ProfileSettingsButton_OnClick" />
+            </StackPanel>
+        </Grid>
     </Grid>
-</Window>
+</ui:FluentWindow>

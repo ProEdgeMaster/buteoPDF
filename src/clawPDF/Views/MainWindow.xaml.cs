@@ -3,18 +3,41 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
-using System.Windows.Interop;
+using System.Windows.Automation;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
 using clawSoft.clawPDF.Shared.Helper.Logging;
+using Wpf.Ui.Appearance;
+using Wpf.Ui.Controls;
+using Wpf.Ui.Markup;
 
 namespace clawSoft.clawPDF.Views
 {
     internal partial class MainWindow
     {
+        private readonly ApplicationTheme _fluentTheme;
+
         public MainWindow()
         {
+            // WPF UI (Fluent) resources are scoped to this window only; they must be merged before the XAML is loaded.
+            _fluentTheme = IsDarkThemeSelected() ? ApplicationTheme.Dark : ApplicationTheme.Light;
+            Resources.MergedDictionaries.Add(new ThemesDictionary { Theme = _fluentTheme });
+            Resources.MergedDictionaries.Add(new ControlsDictionary());
+
             InitializeComponent();
+        }
+
+        private static bool IsDarkThemeSelected()
+        {
+            switch (ThemeHelper.CurrentTheme)
+            {
+                case Core.Settings.Enums.Theme.Dark:
+                    return true;
+                case Core.Settings.Enums.Theme.System:
+                    return ThemeHelper.GetCurrentWindowsTheme() == ThemeHelper.WindowsTheme.Dark;
+                default:
+                    return false;
+            }
         }
 
         private void AppSettingsButton_OnClick(object sender, RoutedEventArgs e)
@@ -56,16 +79,34 @@ namespace clawSoft.clawPDF.Views
 
         private void MainWindow_OnLoaded(object sender, RoutedEventArgs e)
         {
-            IntPtr hWnd = new WindowInteropHelper(GetWindow(this)).EnsureHandle();
-            ThemeHelper.ChangeTitleBar(hWnd);
+            // Mica backdrop and the matching light/dark title bar
+            WindowBackgroundManager.UpdateBackground(this, _fluentTheme, WindowBackdropType.Mica);
 
             TranslationHelper.Instance.TranslatorInstance.Translate(this);
+            SetIconButtonNames();
 
             ApplicationNameText.Text = "clawPDF " + VersionHelper.Instance.FormatWithThreeDigits();
 
             var welcomeSettingsHelper = new WelcomeSettingsHelper();
             if (welcomeSettingsHelper.IsFirstRun())
                 welcomeSettingsHelper.SetCurrentApplicationVersionAsWelcomeVersionInRegistry();
+        }
+
+        /// <summary>
+        ///     The three icon-only buttons need a text for screen readers and tooltips (WCAG 4.1.2, 2.5.8).
+        /// </summary>
+        private void SetIconButtonNames()
+        {
+            var translator = TranslationHelper.Instance.TranslatorInstance;
+            SetButtonName(InfoButton, translator.GetTranslation("MainWindow", "InfoButtonName", "About clawPDF"));
+            SetButtonName(HelpButton, translator.GetTranslation("MainWindow", "HelpButtonName", "Help"));
+            SetButtonName(HeartButton, translator.GetTranslation("MainWindow", "HeartButtonName", "Support clawPDF"));
+        }
+
+        private static void SetButtonName(System.Windows.Controls.Button button, string name)
+        {
+            AutomationProperties.SetName(button, name);
+            button.ToolTip = name;
         }
 
         private void InfoButton_Click(object sender, RoutedEventArgs e)
