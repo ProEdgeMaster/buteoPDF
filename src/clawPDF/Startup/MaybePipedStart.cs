@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Threading;
 using clawSoft.clawPDF.Utilities.Communication;
@@ -42,7 +42,7 @@ namespace clawSoft.clawPDF.Startup
 
         private bool TrySendPipeMessage()
         {
-            _logger.Debug("Found another running instance of clawPDF, so we send our data there");
+            _logger.Debug("Found another running instance of ButeoPDF, so we send our data there");
 
             var message = ComposePipeMessage();
 

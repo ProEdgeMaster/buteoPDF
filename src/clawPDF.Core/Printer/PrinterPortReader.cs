@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using clawSoft.clawPDF.Utilities.IO;
 using SystemInterface.Microsoft.Win32;
 using SystemWrapper.Microsoft.Win32;
@@ -12,7 +12,7 @@ namespace clawSoft.clawPDF.Core.Printer
 
     public class PrinterPortReader : IPrinterPortReader
     {
-        private const string DefaultTempFolderName = "clawPDF";
+        private const string DefaultTempFolderName = "ButeoPDF";
         private const string RegistryBaseKey = @"SYSTEM\CurrentControlSet\Control\Print\Monitors\CLAWMON\CLAWMON:\";
 
         private static readonly IPathSafe PathSafe = new PathWrapSafe();

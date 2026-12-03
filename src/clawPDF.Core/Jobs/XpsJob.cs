@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading;
 using clawSoft.clawPDF.Core.Settings;
@@ -12,7 +12,7 @@ namespace clawSoft.clawPDF.Core.Jobs
         public XpsJob(IJobInfo jobInfo, ConversionProfile profile, JobTranslations jobTranslations)
             : base(jobInfo, profile, jobTranslations)
         {
-            JobTempFolder = Path.Combine(Path.Combine(Path.GetTempPath(), "clawPDF\\Temp"),
+            JobTempFolder = Path.Combine(Path.Combine(Path.GetTempPath(), "ButeoPDF\\Temp"),
                 "Job_" + Path.GetFileNameWithoutExtension(Path.GetRandomFileName()));
             JobTempOutputFolder = Path.Combine(JobTempFolder, "tempoutput");
             Directory.CreateDirectory(JobTempFolder);

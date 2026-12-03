@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -23,7 +23,7 @@ namespace clawSoft.clawPDF.Shared.Helper
             var printers = new List<string>();
 
             foreach (var printer in printerInfos)
-                if (printer.pDriverName.Equals("clawPDF Virtual Printer", StringComparison.OrdinalIgnoreCase))
+                if (printer.pDriverName.Equals("ButeoPDF Virtual Printer", StringComparison.OrdinalIgnoreCase))
                     printers.Add(printer.pPrinterName);
 
             printers.Sort();
@@ -80,7 +80,7 @@ namespace clawSoft.clawPDF.Shared.Helper
         /// </summary>
         public void PrintWindowsTestPage()
         {
-            PrintWindowsTestPage("clawPDF");
+            PrintWindowsTestPage("ButeoPDF");
         }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace clawSoft.clawPDF.Shared.Helper
                     clawPDFPrinter = printer;
 
                 if (!isDefaultPrinter)
-                    if (printer.Equals("clawPDF", StringComparison.OrdinalIgnoreCase))
+                    if (printer.Equals("ButeoPDF", StringComparison.OrdinalIgnoreCase))
                         clawPDFPrinter = printer;
 
                 if (printer.Equals(defaultPrinter, StringComparison.OrdinalIgnoreCase))

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using clawSoft.clawPDF.Core.Actions;
 using clawSoft.clawPDF.Core.Helper;
@@ -130,7 +130,7 @@ namespace clawSoft.clawPDF.Workflow
             WorkflowStep = WorkflowStep.Init;
 
             Logger.Debug("Starting conversion...");
-            Logger.Debug("clawPDF Version: " + VersionHelper.Instance.FormatWithBuildNumber());
+            Logger.Debug("ButeoPDF Version: " + VersionHelper.Instance.FormatWithBuildNumber());
             Logger.Debug("OSVersion: " + new OsHelper().GetWindowsVersion());
 
             var originalMetadata = JobInfo.Metadata.Copy();

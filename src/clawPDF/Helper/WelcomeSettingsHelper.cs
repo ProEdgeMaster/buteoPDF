@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using clawSoft.clawPDF.Shared.Helper;
 using SystemInterface.Microsoft.Win32;
 using SystemWrapper.Microsoft.Win32;
@@ -7,7 +7,7 @@ namespace clawSoft.clawPDF.Helper
 {
     internal class WelcomeSettingsHelper
     {
-        public const string RegistryKeyForWelcomeSettings = @"HKEY_CURRENT_USER\Software\clawSoft\clawPDF";
+        public const string RegistryKeyForWelcomeSettings = @"HKEY_CURRENT_USER\Software\buteoPDF";
         public const string RegistryValueForWelcomeVersion = @"LatestWelcomeVersion";
 
         private readonly IRegistry _registryWrap;

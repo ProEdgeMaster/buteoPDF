@@ -1,4 +1,4 @@
-﻿using System.Security;
+using System.Security;
 using clawSoft.clawPDF.Utilities.Registry;
 using SystemInterface.Microsoft.Win32;
 using SystemWrapper.Microsoft.Win32;
@@ -6,16 +6,16 @@ using SystemWrapper.Microsoft.Win32;
 namespace clawSoft.clawPDF.Helper
 {
     /// <summary>
-    ///     It is good practice to store Registry settings under HKEY_CURRENT_USER\Software\CompanyName\ProductName
+    ///     It is good practice to store Registry settings under HKEY_CURRENT_USER\Software\ProductName
     ///     In the past, we stored them under HKEY_CURRENT_USER\Software\clawPDF.net
-    ///     They are now stored under HKEY_CURRENT_USER\Software\clawSoft\clawPDF
+    ///     They are now stored under HKEY_CURRENT_USER\Software\buteoPDF
     ///     This class checks if old settings exist, if they need to be moved to the new location
     ///     and performs the move if required.
     /// </summary>
     public class SettingsMover
     {
         private const string OldRegistryPath = @"Software\clawPDF.Net";
-        private const string NewRegistryPath = @"Software\clawSoft\clawPDF";
+        private const string NewRegistryPath = @"Software\buteoPDF";
         private readonly RegistryUtility _registryUtility;
         private readonly IRegistry _registryWrap;
 

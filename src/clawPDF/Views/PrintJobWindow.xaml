@@ -1,8 +1,8 @@
-﻿<ui:FluentWindow x:Class="clawSoft.clawPDF.Views.PrintJobWindow"
+<ui:FluentWindow x:Class="clawSoft.clawPDF.Views.PrintJobWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-        Title="clawPDF"
+        Title="ButeoPDF"
         MinHeight="510"
         SizeToContent="Height"
         Width="465"
@@ -18,7 +18,7 @@
         WindowCornerPreference="Round"
         Background="{DynamicResource ApplicationBackgroundBrush}"
         Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-        AutomationProperties.Name="clawPDF"
+        AutomationProperties.Name="ButeoPDF"
         x:ClassModifier="internal">
     <!-- WPF UI (Fluent) look, scoped to this window; light/dark is selected in code. -->
     <ui:FluentWindow.Resources>
@@ -78,7 +78,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar x:Name="WindowTitleBar" Grid.Row="0" Title="clawPDF" ShowMaximize="False" ShowMinimize="True"
+        <ui:TitleBar x:Name="WindowTitleBar" Grid.Row="0" Title="ButeoPDF" ShowMaximize="False" ShowMinimize="True"
                      CloseWindowByDoubleClickOnIcon="True">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="../clawPDF.ico" />

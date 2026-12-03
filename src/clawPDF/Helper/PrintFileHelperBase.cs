@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using clawSoft.clawPDF.PrintFile;
@@ -85,7 +85,7 @@ namespace clawSoft.clawPDF.Helper
         {
             if (string.IsNullOrEmpty(_clawPdfPrinter))
             {
-                _logger.Error("No clawPDF is installed.");
+                _logger.Error("No ButeoPDF is installed.");
                 return false;
             }
 

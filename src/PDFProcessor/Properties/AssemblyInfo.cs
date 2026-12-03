@@ -1,14 +1,14 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.InteropServices;
 
 // Allgemeine Informationen über eine Assembly werden über die folgenden
 // Attribute gesteuert. Ändern Sie diese Attributwerte, um die Informationen zu ändern,
 // die mit einer Assembly verknüpft sind.
-[assembly: AssemblyTitle("clawPDF.PDFProcessor")]
-[assembly: AssemblyDescription("clawPDF PDFProcessor")]
+[assembly: AssemblyTitle("ButeoPDF.PDFProcessor")]
+[assembly: AssemblyDescription("ButeoPDF PDFProcessor")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andrew Hess // clawSoft")]
-[assembly: AssemblyProduct("clawPDF.PDFProcessor")]
+[assembly: AssemblyProduct("ButeoPDF.PDFProcessor")]
 [assembly: AssemblyCopyright("Copyright © 2023 Andrew Hess // clawSoft")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

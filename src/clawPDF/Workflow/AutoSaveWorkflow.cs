@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using clawSoft.clawPDF.Core.Actions;
@@ -31,14 +31,14 @@ namespace clawSoft.clawPDF.Workflow
 
         protected override void QueryTargetFile()
         {
-            var outputPath = RegistryUtility.ReadRegistryValue(@"Software\clawSoft\clawPDF\Batch", "OutputPath") ?? "";
+            var outputPath = RegistryUtility.ReadRegistryValue(@"Software\buteoPDF\Batch", "OutputPath") ?? "";
             var tr = Job.TokenReplacer;
             string outputFolder;
 
             if (!string.IsNullOrEmpty(outputPath))
             {
                 outputFolder = FileUtil.Instance.MakeValidFolderName(tr.ReplaceTokens(outputPath));
-                RegistryUtility.DeleteRegistryValue(@"Software\clawSoft\clawPDF\Batch", "OutputPath");
+                RegistryUtility.DeleteRegistryValue(@"Software\buteoPDF\Batch", "OutputPath");
             }
             else
             {

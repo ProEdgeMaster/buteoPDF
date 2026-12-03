@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using clawSoft.clawPDF.Shared.Helper;
 using NLog;
 
@@ -10,7 +10,7 @@ namespace clawSoft.clawPDF.Startup
 
         private string _newInfFile;
 
-        public NewPsJobStart(string newPsFile, string printerName = "clawPDF")
+        public NewPsJobStart(string newPsFile, string printerName = "ButeoPDF")
         {
             NewPsFile = newPsFile;
             PrinterName = printerName;

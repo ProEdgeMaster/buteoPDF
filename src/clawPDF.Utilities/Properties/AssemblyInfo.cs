@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Resources;
 using System.Runtime.InteropServices;
 
@@ -6,11 +6,11 @@ using System.Runtime.InteropServices;
 // Attribute gesteuert. Ändern Sie diese Attributwerte, um die Informationen zu ändern,
 // die mit einer Assembly verknüpft sind.
 
-[assembly: AssemblyTitle("clawPDF.Utilities")]
-[assembly: AssemblyDescription("clawPDF Utilities")]
+[assembly: AssemblyTitle("ButeoPDF.Utilities")]
+[assembly: AssemblyDescription("ButeoPDF Utilities")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andrew Hess // clawSoft")]
-[assembly: AssemblyProduct("clawPDF.Utilities")]
+[assembly: AssemblyProduct("ButeoPDF.Utilities")]
 [assembly: AssemblyCopyright("Copyright © 2023 Andrew Hess // clawSoft")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

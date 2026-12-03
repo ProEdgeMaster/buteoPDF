@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -82,12 +82,12 @@ namespace clawSoft.clawPDF.Startup
 
                 settings.ApplicationSettings.LastUsedProfileGuid = profileName;
 
-                RegistryUtility.WriteRegistryValue(@"Software\clawSoft\clawPDF\Batch", "DefaultProfileGuid", lastProfile ?? "");
-                RegistryUtility.WriteRegistryValue(@"Software\clawSoft\clawPDF\Batch", "PrinterDefaultProfileGuid", printerDefaultProfileGuid ?? "");
+                RegistryUtility.WriteRegistryValue(@"Software\buteoPDF\Batch", "DefaultProfileGuid", lastProfile ?? "");
+                RegistryUtility.WriteRegistryValue(@"Software\buteoPDF\Batch", "PrinterDefaultProfileGuid", printerDefaultProfileGuid ?? "");
 
                 if(!string.IsNullOrEmpty(outputPath))
                 {
-                    RegistryUtility.WriteRegistryValue(@"Software\clawSoft\clawPDF\Batch", "OutputPath", outputPath ?? "");
+                    RegistryUtility.WriteRegistryValue(@"Software\buteoPDF\Batch", "OutputPath", outputPath ?? "");
                 }
 
                 SettingsHelper.ApplySettings(settings);
@@ -140,6 +140,11 @@ namespace clawSoft.clawPDF.Startup
                 return new NewPsJobStart(newJob, printerName);
             }
 
+            if (commandLineParser.HasArgument("Background"))
+            {
+                return new BackgroundStart();
+            }
+
             // ...nope!? We have a MainWindowStart
             return new MainWindowStart();
         }
@@ -156,7 +161,7 @@ namespace clawSoft.clawPDF.Startup
             if (!commandLineParser.HasArgument("InfoDataFile"))
                 return null;
 
-            _logger.Info("Launched clawPDF with InfoDataFile parameter.");
+            _logger.Info("Launched ButeoPDF with InfoDataFile parameter.");
             infFile = commandLineParser.GetArgument("InfoDataFile");
 
             _logger.Debug("Recevied \"" + infFile + "\" as command line parameter.");
@@ -171,7 +176,7 @@ namespace clawSoft.clawPDF.Startup
             if (!commandlineParser.HasArgument("PsFile"))
                 return null;
 
-            _logger.Info("Launched clawPDF with PsFile parameter.");
+            _logger.Info("Launched ButeoPDF with PsFile parameter.");
             psFile = commandlineParser.GetArgument("PsFile");
 
             _logger.Debug("Recevied \"" + psFile + "\" as command line parameter.");
@@ -186,7 +191,7 @@ namespace clawSoft.clawPDF.Startup
             if (!commandlineParser.HasArgument("PdfFile"))
                 return null;
 
-            _logger.Info("Launched clawPDF with PdfFile parameter.");
+            _logger.Info("Launched ButeoPDF with PdfFile parameter.");
             pdfFile = commandlineParser.GetArgument("PdfFile");
 
             _logger.Debug("Recevied \"" + pdfFile + "\" as command line parameter.");

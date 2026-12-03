@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using clawSoft.clawPDF.Shared.Helper;
 using clawSoft.clawPDF.Shared.ViewModels;
@@ -15,7 +15,7 @@ namespace clawSoft.clawPDF.Assistants
         public bool TryRepairSpoolPath()
         {
             Logger.Error(
-                "The spool folder is not accessible due to a permission problem. clawPDF will not work this way");
+                "The spool folder is not accessible due to a permission problem. ButeoPDF will not work this way");
 
             var tempFolder = Path.GetFullPath(Path.Combine(JobInfoQueue.Instance.SpoolFolder, ".."));
             var username = Environment.UserName;
@@ -26,7 +26,7 @@ namespace clawSoft.clawPDF.Assistants
                 "SpoolFolderAccessDenied", "Access Denied");
             var message = TranslationHelper.Instance.TranslatorInstance.GetFormattedTranslation("Application",
                 "SpoolFolderAskToRepair",
-                "The temporary path where clawPDF stores the print jobs can't be accessed. This is a configuration problem on your machine and needs to be fixed. Do you want clawPDF to attempt repairing it?\r\nYour spool folder is: {0}",
+                "The temporary path where ButeoPDF stores the print jobs can't be accessed. This is a configuration problem on your machine and needs to be fixed. Do you want ButeoPDF to attempt repairing it?\r\nYour spool folder is: {0}",
                 tempFolder);
 
             Logger.Debug("Asking to start repair..");
@@ -48,7 +48,7 @@ namespace clawSoft.clawPDF.Assistants
                         "RepairToolNotFound", "RepairTool not found");
                     message = TranslationHelper.Instance.TranslatorInstance.GetFormattedTranslation("Application",
                         "SetupFileMissing",
-                        "An important clawPDF file is missing ('{0}'). Please reinstall clawPDF!",
+                        "An important ButeoPDF file is missing ('{0}'). Please reinstall ButeoPDF!",
                         Path.GetFileName(repairToolPath));
 
                     MessageWindow.ShowTopMost(message, title, MessageWindowButtons.OK, MessageWindowIcon.Error);
@@ -69,7 +69,7 @@ namespace clawSoft.clawPDF.Assistants
                     "SpoolFolderAccessDenied", "Access Denied");
                 message = TranslationHelper.Instance.TranslatorInstance.GetFormattedTranslation("Application",
                     "SpoolFolderUnableToRepair",
-                    "clawPDF was not able to repair your spool folder. Please contact your administrator or the support to assist you in changing the permissions of the path '{0}'.",
+                    "ButeoPDF was not able to repair your spool folder. Please contact your administrator or the support to assist you in changing the permissions of the path '{0}'.",
                     tempFolder);
 
                 MessageWindow.ShowTopMost(message, title, MessageWindowButtons.OK, MessageWindowIcon.Exclamation);

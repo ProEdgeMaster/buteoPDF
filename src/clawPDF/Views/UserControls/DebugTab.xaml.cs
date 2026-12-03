@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -111,7 +111,7 @@ namespace clawSoft.clawPDF.Views.UserControls
             saveFileDialog.Filter = TranslationHelper.Instance.TranslatorInstance.GetTranslation(
                 "ApplicationSettingsWindow",
                 "IniFileFilter", "INI files (*.ini)|*.ini");
-            saveFileDialog.FileName = "clawPDF.ini";
+            saveFileDialog.FileName = "ButeoPDF.ini";
 
             if (saveFileDialog.ShowDialog() != true)
                 return;
@@ -127,7 +127,7 @@ namespace clawSoft.clawPDF.Views.UserControls
             openFileDialog.Filter = TranslationHelper.Instance.TranslatorInstance.GetTranslation(
                 "ApplicationSettingsWindow",
                 "IniFileFilter", "INI files (*.ini)|*.ini");
-            openFileDialog.FileName = "clawPDF.ini";
+            openFileDialog.FileName = "ButeoPDF.ini";
 
             if (openFileDialog.ShowDialog() != true)
                 return;
@@ -151,7 +151,7 @@ namespace clawSoft.clawPDF.Views.UserControls
             {
                 message = TranslationHelper.Instance.TranslatorInstance.GetTranslation("ApplicationSettingsWindow",
                     "InvalidSettingsWarning",
-                    "The file does not appear to contain valid clawPDF settings.");
+                    "The file does not appear to contain valid ButeoPDF settings.");
                 caption = TranslationHelper.Instance.TranslatorInstance.GetTranslation("ApplicationSettingsWindow",
                     "InvalidSettings",
                     "Invalid settings");

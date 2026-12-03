@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "log.h"
 #include <string>
 #include <Shlobj.h>
+#include <Knownfolders.h>
 #include <limits.h>
 #include "..\common\autoclean.h"
 #include "..\common\defs.h"
@@ -67,6 +68,111 @@ static BOOL EnablePrivilege(
 	}
 
 	return TRUE;
+}
+
+//-------------------------------------------------------------------------------------
+// Extracts the executable path from a command line for explicit CreateProcessW lpApplicationName.
+static std::wstring ExtractExecutablePath(LPCWSTR cmdLine)
+{
+	if (!cmdLine)
+		return std::wstring();
+
+	while (*cmdLine == L' ' || *cmdLine == L'\t')
+		++cmdLine;
+
+	if (*cmdLine == L'"')
+	{
+		++cmdLine;
+		LPCWSTR endQuote = wcschr(cmdLine, L'"');
+		if (endQuote)
+			return std::wstring(cmdLine, endQuote - cmdLine);
+		return std::wstring(cmdLine);
+	}
+
+	if (GetFileAttributesW(cmdLine) != INVALID_FILE_ATTRIBUTES)
+		return std::wstring(cmdLine);
+
+	LPCWSTR end = cmdLine;
+	while (*end && *end != L' ' && *end != L'\t')
+		++end;
+	std::wstring firstToken(cmdLine, end - cmdLine);
+	if (!firstToken.empty() && GetFileAttributesW(firstToken.c_str()) != INVALID_FILE_ATTRIBUTES)
+		return firstToken;
+
+	return std::wstring();
+}
+
+//-------------------------------------------------------------------------------------
+static bool ReadPipeLine(HANDLE hPipe, std::string& outLine)
+{
+	outLine.clear();
+	char ch = 0;
+	DWORD bytesRead = 0;
+	while (outLine.size() < 4096)
+	{
+		if (!ReadFile(hPipe, &ch, 1, &bytesRead, NULL) || bytesRead == 0)
+			return !outLine.empty();
+		if (ch == '\n')
+			break;
+		if (ch != '\r')
+			outLine.push_back(ch);
+	}
+	return true;
+}
+
+//-------------------------------------------------------------------------------------
+// Fast path: if ButeoPDF.exe is already running in the user's session, send the job
+// directly over its Named Pipe instead of spawning ButeoPDF.Bridge.exe + ButeoPDF.exe.
+static bool TryNotifyRunningInstanceViaPipe(HANDLE utoken, LPCWSTR infFilePath)
+{
+	if (!infFilePath || !*infFilePath)
+		return false;
+
+	DWORD sessionId = 0xFFFFFFFF;
+	DWORD retLen = 0;
+	if (utoken && GetTokenInformation(utoken, TokenSessionId, &sessionId, sizeof(sessionId), &retLen))
+	{
+		// Resolved user session ID from token
+	}
+	else
+	{
+		sessionId = WTSGetActiveConsoleSessionId();
+	}
+
+	if (sessionId == 0xFFFFFFFF)
+		return false;
+
+	std::wstring pipePath = L"\\\\.\\pipe\\ButeoPDF-" + std::to_wstring(sessionId);
+	if (!WaitNamedPipeW(pipePath.c_str(), 150))
+		return false;
+
+	HANDLE hPipe = CreateFileW(pipePath.c_str(), GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0, NULL);
+	if (hPipe == INVALID_HANDLE_VALUE)
+		return false;
+
+	bool notified = false;
+	std::string greeting;
+	if (ReadPipeLine(hPipe, greeting) && _strnicmp(greeting.c_str(), "HELLO", 5) == 0)
+	{
+		std::wstring msgW = std::wstring(L"NewJob|") + infFilePath + L"\r\n";
+		int utf8Len = WideCharToMultiByte(CP_UTF8, 0, msgW.c_str(), static_cast<int>(msgW.size()), NULL, 0, NULL, NULL);
+		if (utf8Len > 0)
+		{
+			std::string msgUtf8(utf8Len, '\0');
+			WideCharToMultiByte(CP_UTF8, 0, msgW.c_str(), static_cast<int>(msgW.size()), &msgUtf8[0], utf8Len, NULL, NULL);
+			DWORD bytesWritten = 0;
+			if (WriteFile(hPipe, msgUtf8.data(), static_cast<DWORD>(msgUtf8.size()), &bytesWritten, NULL))
+			{
+				FlushFileBuffers(hPipe);
+				std::string answer;
+				if (ReadPipeLine(hPipe, answer) && _stricmp(answer.c_str(), "OK") == 0)
+					notified = true;
+			}
+		}
+	}
+
+	CloseHandle(hPipe);
+	return notified;
 }
 
 //-------------------------------------------------------------------------------------
@@ -514,16 +620,13 @@ DWORD CPort::CreateOutputFile()
 			CreateEnvironmentBlock(&environment, utoken, FALSE);
 
 			//create child process - give up in case of failure since we need to write to process
-			BOOL bRes;
-			//if (m_hToken && !m_bRunAsPUser)
-			//	bRes = CreateProcessAsUser(m_hToken, NULL, m_pUserCommand->Value(), NULL, NULL,
-			//		TRUE, CREATE_UNICODE_ENVIRONMENT, environment, (*m_szExecPath) ? m_szExecPath : NULL, &si, &m_procInfo);
-			//else if (m_bRunAsPUser)
-			//	bRes = CreateProcessAsUser(utoken, NULL, m_pUserCommand->Value(), NULL, NULL,
-			//		TRUE, CREATE_UNICODE_ENVIRONMENT, environment, (*m_szExecPath) ? m_szExecPath : NULL, &si, &m_procInfo);
-			//else
-			bRes = CreateProcessW(NULL, m_pUserCommand->Value(), NULL, NULL,
-				TRUE, 0, NULL, (*m_szExecPath) ? m_szExecPath : NULL, &si, &m_procInfo);
+			std::wstring cmdLine(m_pUserCommand->Value() ? m_pUserCommand->Value() : L"");
+			std::wstring appPath = ExtractExecutablePath(cmdLine.c_str());
+			BOOL bRes = CreateProcessW(
+				appPath.empty() ? NULL : appPath.c_str(),
+				cmdLine.empty() ? NULL : &cmdLine[0],
+				NULL, NULL, TRUE, 0, NULL,
+				(*m_szExecPath) ? m_szExecPath : NULL, &si, &m_procInfo);
 
 			DWORD dwErr = GetLastError();
 
@@ -734,14 +837,22 @@ BOOL CPort::EndJob()
 
 		WriteControlFile();
 
-		wchar_t t1UserCommand[MAX_PATH];
-		wcscpy_s(t1UserCommand, MAX_PATH, m_pUserCommand->Value());
-		wcscat_s(t1UserCommand, MAX_PATH, L" /INFODATAFILE=\"");
-		wcscat_s(t1UserCommand, MAX_PATH, infpath);
-		wcscat_s(t1UserCommand, MAX_PATH, L"\"");
+		if (!TryNotifyRunningInstanceViaPipe(utoken, infpath))
+		{
+			std::wstring userCmd(m_pUserCommand->Value() ? m_pUserCommand->Value() : L"");
+			std::wstring appPath = ExtractExecutablePath(userCmd.c_str());
+			std::wstring fullCmd = userCmd + L" /INFODATAFILE=\"" + infpath + L"\"";
 
-		CreateProcessW(NULL, t1UserCommand, NULL, NULL,
-			FALSE, 0, NULL, (*m_szExecPath) ? m_szExecPath : NULL, &si, &m_procInfo);
+			if (!CreateProcessW(
+				appPath.empty() ? NULL : appPath.c_str(),
+				&fullCmd[0],
+				NULL, NULL, FALSE, 0, NULL,
+				(*m_szExecPath) ? m_szExecPath : NULL, &si, &m_procInfo))
+			{
+				DWORD dwErr = GetLastError();
+				g_pLog->Log(LOGLEVEL_ERRORS, this, L"CPort::EndDocPort: CreateProcessW failed (%i)", dwErr);
+			}
+		}
 	}
 
 	//maybe wait and close handles to child process
@@ -1140,35 +1251,25 @@ void CPort::SetFileName()
 
 void CPort::SetInfPath()
 {
-	WCHAR t1[261];
-	WCHAR t2[261];
-	WCHAR t3[261];
+	std::wstring path(m_szOutputPath);
+	if (!path.empty() && path.back() != L'\\')
+		path += L'\\';
+	path += m_nszFileName;
+	path += L".inf";
 
-	wcsncpy_s(t1, 261, m_nszFileName, _TRUNCATE);
-	wcsncat_s(t1, 261, L".inf", _TRUNCATE);
-
-	wcsncpy_s(t2, 261, m_szOutputPath, _TRUNCATE);
-	wcsncat_s(t2, 261, L"\\", _TRUNCATE);
-	wcsncat_s(t2, 261, t1, _TRUNCATE);
-
-	wcsncpy_s(infpath, 261, t2, _TRUNCATE);
+	wcsncpy_s(infpath, LENGTHOF(infpath), path.c_str(), _TRUNCATE);
 }
 
 void CPort::SetPsPath()
 {
-	WCHAR t1[261];
-	WCHAR t2[261];
-	WCHAR t3[261];
+	std::wstring path(m_szOutputPath);
+	if (!path.empty() && path.back() != L'\\')
+		path += L'\\';
+	path += m_nszFileName;
+	path += L".ps";
 
-	wcsncpy_s(t1, 261, m_nszFileName, _TRUNCATE);
-	wcsncat_s(t1, 261, L".ps", _TRUNCATE);
-
-	wcsncpy_s(t2, 261, m_szOutputPath, _TRUNCATE);
-	wcsncat_s(t2, 261, L"\\", _TRUNCATE);
-	wcsncat_s(t2, 261, t1, _TRUNCATE);
-
-	wcsncpy_s(pspath, 261, t2, _TRUNCATE);
-	wcsncpy_s(m_szFileName, 261, pspath, _TRUNCATE);
+	wcsncpy_s(pspath, LENGTHOF(pspath), path.c_str(), _TRUNCATE);
+	wcsncpy_s(m_szFileName, LENGTHOF(m_szFileName), pspath, _TRUNCATE);
 }
 
 void CPort::WriteControlFile()
@@ -1207,6 +1308,31 @@ void CPort::WriteControlFile()
 	WriteToIniFile(_T("0"), _T("JobCounter"), _T("0"), infpath);
 }
 
+static std::wstring GetEnvVarString(LPCWSTR name)
+{
+	DWORD len = GetEnvironmentVariableW(name, NULL, 0);
+	if (len == 0)
+		return std::wstring();
+	std::wstring val(len, L'\0');
+	DWORD copied = GetEnvironmentVariableW(name, &val[0], len);
+	if (copied == 0)
+		return std::wstring();
+	val.resize(copied);
+	return val;
+}
+
+static std::wstring BuildFallbackSpoolDir(LPCWSTR userName)
+{
+	std::wstring dir = GetEnvVarString(L"TEMP");
+	if (!dir.empty() && dir.back() != L'\\')
+		dir += L'\\';
+	dir += L"ButeoPDF_";
+	if (userName)
+		dir += userName;
+	dir += L"\\Spool\\";
+	return dir;
+}
+
 void CPort::SetHomeDirectory(HANDLE hToken)
 {
 	wchar_t hostname[256];
@@ -1227,47 +1353,35 @@ void CPort::SetHomeDirectory(HANDLE hToken)
 
 	int result = wcscmp(jobhostname, hostname);
 
+	std::wstring tempDir;
 	if (result == 0)
 	{
-		WCHAR szHomeDirBuf[MAX_PATH] = { 0 };
-		HRESULT hr = SHGetFolderPath(NULL, CSIDL_PROFILE, hToken, 0, szHomeDirBuf);
-		if (hr == S_OK)
+		PWSTR pszLocalAppData = NULL;
+		HRESULT hr = SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, hToken, &pszLocalAppData);
+		if (SUCCEEDED(hr) && pszLocalAppData)
 		{
 			g_pLog->Log(LOGLEVEL_ALL, L" Local Print Job");
-			WCHAR szTempDir[MAX_PATH] = { 0 };
-			wcsncpy_s(szTempDir, MAX_PATH, szHomeDirBuf, _TRUNCATE);
-			wcsncat_s(szTempDir, MAX_PATH, L"\\AppData\\Local\\Temp\\clawPDF\\Spool", _TRUNCATE);
-			wcsncpy_s(m_szOutputPath, MAX_PATH, szTempDir, _TRUNCATE);
-			wcsncpy_s(m_nszOutputPath, MAX_PATH, szTempDir, _TRUNCATE);
-			g_pLog->Log(LOGLEVEL_ALL, L" TempDirectory:         %s", szTempDir);
+			tempDir = pszLocalAppData;
+			CoTaskMemFree(pszLocalAppData);
+			if (!tempDir.empty() && tempDir.back() != L'\\')
+				tempDir += L'\\';
+			tempDir += L"Temp\\ButeoPDF\\Spool";
 		}
 		else
 		{
+			if (pszLocalAppData)
+				CoTaskMemFree(pszLocalAppData);
 			g_pLog->Log(LOGLEVEL_ALL, L" Fallback Temp Folder");
-			WCHAR szTempDir[MAX_PATH] = { 0 };
-			WCHAR temp[MAX_PATH] = { 0 };
-			GetEnvironmentVariableW(L"TEMP", temp, MAX_PATH);
-			wcsncpy_s(szTempDir, MAX_PATH, temp, _TRUNCATE);
-			wcsncat_s(szTempDir, MAX_PATH, L"\\clawPDF_", _TRUNCATE);
-			wcsncat_s(szTempDir, MAX_PATH, UserName(), _TRUNCATE);
-			wcsncat_s(szTempDir, MAX_PATH, L"\\Spool\\", _TRUNCATE);
-			wcsncpy_s(m_szOutputPath, MAX_PATH, szTempDir, _TRUNCATE);
-			wcsncpy_s(m_nszOutputPath, MAX_PATH, szTempDir, _TRUNCATE);
-			g_pLog->Log(LOGLEVEL_ALL, L" TempDirectory:         %s", szTempDir);
+			tempDir = BuildFallbackSpoolDir(UserName());
 		}
 	}
 	else
 	{
 		g_pLog->Log(LOGLEVEL_ALL, L" Network Print Job");
-		WCHAR szTempDir[MAX_PATH] = { 0 };
-		WCHAR temp[MAX_PATH] = { 0 };
-		GetEnvironmentVariableW(L"TEMP", temp, MAX_PATH);
-		wcsncpy_s(szTempDir, MAX_PATH, temp, _TRUNCATE);
-		wcsncat_s(szTempDir, MAX_PATH, L"\\clawPDF_", _TRUNCATE);
-		wcsncat_s(szTempDir, MAX_PATH, UserName(), _TRUNCATE);
-		wcsncat_s(szTempDir, MAX_PATH, L"\\Spool\\", _TRUNCATE);
-		wcsncpy_s(m_szOutputPath, MAX_PATH, szTempDir, _TRUNCATE);
-		wcsncpy_s(m_nszOutputPath, MAX_PATH, szTempDir, _TRUNCATE);
-		g_pLog->Log(LOGLEVEL_ALL, L" TempDirectory:         %s", szTempDir);
+		tempDir = BuildFallbackSpoolDir(UserName());
 	}
+
+	wcsncpy_s(m_szOutputPath, LENGTHOF(m_szOutputPath), tempDir.c_str(), _TRUNCATE);
+	wcsncpy_s(m_nszOutputPath, LENGTHOF(m_nszOutputPath), tempDir.c_str(), _TRUNCATE);
+	g_pLog->Log(LOGLEVEL_ALL, L" TempDirectory:         %s", tempDir.c_str());
 }

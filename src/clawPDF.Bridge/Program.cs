@@ -1,4 +1,4 @@
-﻿using clawSoft.clawPDF.Utilities;
+using clawSoft.clawPDF.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -118,10 +118,10 @@ namespace clawPDF.Bridge
 
         private static void Usage()
         {
-            Console.WriteLine("clawPDF.Bridge " + Assembly.GetExecutingAssembly().GetName().Version);
+            Console.WriteLine("ButeoPDF.Bridge " + Assembly.GetExecutingAssembly().GetName().Version);
             Console.WriteLine();
             Console.WriteLine("usage:");
-            Console.WriteLine("clawPDF.Bridge.exe [/Networkprinter=Enable|Disable /Username=user [/Domain=domain]]");
+            Console.WriteLine("ButeoPDF.Bridge.exe [/Networkprinter=Enable|Disable /Username=user [/Domain=domain]]");
         }
 
         private static string GetPassword()
@@ -227,7 +227,7 @@ namespace clawPDF.Bridge
         {
             Dictionary<string, Dictionary<string, string>> iniData = ReadIniFile(infFile);
             string username = iniData["0"]["Username"];
-            StartProcessAsUser(username, Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "clawPDF.exe", Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "clawPDF.exe" + " /INFODATAFILE=" + "\"" + infFile + "\"", Path.GetDirectoryName(Application.ExecutablePath), true);
+            StartProcessAsUser(username, Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "ButeoPDF.exe", Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "ButeoPDF.exe" + " /INFODATAFILE=" + "\"" + infFile + "\"", Path.GetDirectoryName(Application.ExecutablePath), true);
         }
 
         private static void StartAsNetworkPrinter(string infFile)
@@ -270,7 +270,7 @@ namespace clawPDF.Bridge
 
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.LoadUserProfile = true;
-                startInfo.FileName = Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "clawPDF.exe";
+                startInfo.FileName = Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "ButeoPDF.exe";
                 startInfo.Arguments = "/INFODATAFILE=" + "\"" + infFile + "\"";
                 startInfo.UseShellExecute = false;
                 startInfo.WorkingDirectory = Path.GetDirectoryName(Application.ExecutablePath);

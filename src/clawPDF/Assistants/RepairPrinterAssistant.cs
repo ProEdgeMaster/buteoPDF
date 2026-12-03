@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -25,12 +25,12 @@ namespace clawSoft.clawPDF.Assistants
         public bool TryRepairPrinter(IEnumerable<string> printerNames)
         {
             Logger.Error(
-                "It looks like the printers are broken. This needs to be fixed to allow clawPDF to work properly");
+                "It looks like the printers are broken. This needs to be fixed to allow ButeoPDF to work properly");
 
             var title = _translator.GetTranslation("Application", "RepairPrinterNoPrintersInstalled",
                 "No printers installed");
             var message = _translator.GetFormattedTranslation("Application", "RepairPrinterAskUser",
-                "You do not have any clawPDF printers installed. Most likely there was a problem during the setup or the installation has been altered afterwards.\r\nDo you want to fix this by reinstalling the clawPDF printers?\r\n\r\nNote: You might be asked twice to grant admin privileges while fixing the problem.");
+                "You do not have any ButeoPDF printers installed. Most likely there was a problem during the setup or the installation has been altered afterwards.\r\nDo you want to fix this by reinstalling the ButeoPDF printers?\r\n\r\nNote: You might be asked twice to grant admin privileges while fixing the problem.");
 
             Logger.Debug("Asking to start repair..");
 
@@ -45,7 +45,7 @@ namespace clawSoft.clawPDF.Assistants
                     Logger.Error("SetupHelper.exe does not exist!");
                     title = _translator.GetTranslation("Application", "Error", "Error");
                     message = _translator.GetFormattedTranslation("Application", "SetupFileMissing",
-                        "An important clawPDF file is missing ('{0}'). Please reinstall clawPDF!",
+                        "An important ButeoPDF file is missing ('{0}'). Please reinstall ButeoPDF!",
                         _pathSafe.GetFileName(printerHelperPath));
 
                     MessageWindow.ShowTopMost(message, title, MessageWindowButtons.OK, MessageWindowIcon.Error);
@@ -56,7 +56,7 @@ namespace clawSoft.clawPDF.Assistants
                 Logger.Debug("Reinstalling Printers...");
 
                 CallProgramAsAdmin(printerHelperPath, "/Driver=Add");
-                var installResult = CallProgramAsAdmin(printerHelperPath, "/Printer=Add /Name=clawPDF");
+                var installResult = CallProgramAsAdmin(printerHelperPath, "/Printer=Add /Name=ButeoPDF");
                 Logger.Debug("Done: {0}", installResult);
             }
 
@@ -68,7 +68,7 @@ namespace clawSoft.clawPDF.Assistants
                 Logger.Info("The printer could not be repaired.");
                 title = _translator.GetTranslation("Application", "Error", "Error");
                 message = _translator.GetFormattedTranslation("Application", "RepairPrinterFailed",
-                    "clawPDF was not able to repair your printers. Please contact your administrator or the support to assist you in with this problem.");
+                    "ButeoPDF was not able to repair your printers. Please contact your administrator or the support to assist you in with this problem.");
 
                 MessageWindow.ShowTopMost(message, title, MessageWindowButtons.OK, MessageWindowIcon.Exclamation);
                 return false;
@@ -106,7 +106,7 @@ namespace clawSoft.clawPDF.Assistants
             var printers = printerNames.ToList();
 
             if (!printers.Any())
-                printers.Add("clawPDF");
+                printers.Add("ButeoPDF");
 
             return string.Join(" ", printers.Select(printerName => "\"" + printerName + "\""));
         }

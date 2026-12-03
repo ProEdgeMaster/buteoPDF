@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using Microsoft.Win32;
@@ -134,6 +135,33 @@ namespace clawSoft.clawPDF.SetupHelper
                 }
             }
 
+            if (clp.HasArgument("Ngen"))
+            {
+                showUsage = false;
+                try
+                {
+                    switch (clp.GetArgument("Ngen").ToLower())
+                    {
+                        case "install":
+                            InstallNgenImages();
+                            break;
+
+                        case "uninstall":
+                            UninstallNgenImages();
+                            break;
+
+                        default:
+                            showUsage = true;
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex);
+                    Environment.ExitCode = 1;
+                }
+            }
+
             if (showUsage)
                 Usage();
         }
@@ -143,7 +171,7 @@ namespace clawSoft.clawPDF.SetupHelper
             Console.WriteLine("SetupHelper " + Assembly.GetExecutingAssembly().GetName().Version);
             Console.WriteLine();
             Console.WriteLine("usage:");
-            Console.WriteLine("SetupHelper.exe [/Printer=Add|Remove /Name=Printer] [/FileExtensions=Add|Remove] [/ComInterface=Register|Unregister]");
+            Console.WriteLine("SetupHelper.exe [/Printer=Add|Remove /Name=Printer] [/FileExtensions=Add|Remove] [/ComInterface=Register|Unregister] [/Ngen=Install|Uninstall]");
         }
 
         private static void AddExplorerIntegration()
@@ -168,18 +196,18 @@ namespace clawSoft.clawPDF.SetupHelper
         {
             if (Environment.Is64BitOperatingSystem)
             {
-                CallRegAsmForShellWow6432("clawPDF.exe", "/codebase /tlb");
+                CallRegAsmForShellWow6432("ButeoPDF.exe", "/codebase /tlb");
             }
-            CallRegAsmForShell("clawPDF.exe", "/codebase /tlb");
+            CallRegAsmForShell("ButeoPDF.exe", "/codebase /tlb");
         }
 
         private static void UnregisterComInterface()
         {
             if (Environment.Is64BitOperatingSystem)
             {
-                CallRegAsmForShellWow6432("clawPDF.exe", "/unregister");
+                CallRegAsmForShellWow6432("ButeoPDF.exe", "/unregister");
             }
-            CallRegAsmForShell("clawPDF.exe", "/unregister");
+            CallRegAsmForShell("ButeoPDF.exe", "/unregister");
         }
 
         private static void CallRegAsmForShellWow6432(string fileName, string parameters)
@@ -214,23 +242,65 @@ namespace clawSoft.clawPDF.SetupHelper
             Console.WriteLine(result.ToString());
         }
 
+        private static void InstallNgenImages()
+        {
+            RunNgenForAssemblies("install");
+        }
+
+        private static void UninstallNgenImages()
+        {
+            RunNgenForAssemblies("uninstall");
+        }
+
+        private static void RunNgenForAssemblies(string action)
+        {
+            var ngenPath = GetDotNetFrameworkToolPath("ngen.exe");
+            if (!File.Exists(ngenPath))
+            {
+                Console.WriteLine("ngen.exe not found at: " + ngenPath);
+                return;
+            }
+
+            var appDir = GetApplicationDirectory();
+            var targets = new[] { "ButeoPDF.exe", "ButeoPDF.Bridge.exe" };
+
+            foreach (var target in targets)
+            {
+                var fullPath = Path.Combine(appDir, target);
+                if (!File.Exists(fullPath))
+                    continue;
+
+                var psi = new ProcessStartInfo
+                {
+                    FileName = ngenPath,
+                    Arguments = $"{action} \"{fullPath}\" /nologo",
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+
+                Console.WriteLine($"{ngenPath} {psi.Arguments}");
+                using (var proc = Process.Start(psi))
+                {
+                    proc?.WaitForExit(120000);
+                }
+            }
+        }
+
         private static string GetRegAsmPathWow6432()
         {
-            var regPath = @"HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\.NETFramework";
-
-            Console.WriteLine(regPath);
-
-            var dotNetPath = Registry.GetValue(regPath, "InstallRoot", null)?.ToString();
-
-            if (string.IsNullOrEmpty(dotNetPath))
-                throw new InvalidOperationException("Cannot find .Net Framework in HKLM\\" + regPath);
-
-            return Path.Combine(dotNetPath, "v4.0.30319\\RegAsm.exe");
+            return GetDotNetFrameworkToolPath("RegAsm.exe", wow6432: true);
         }
 
         private static string GetRegAsmPath()
         {
-            var regPath = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework";
+            return GetDotNetFrameworkToolPath("RegAsm.exe", wow6432: false);
+        }
+
+        private static string GetDotNetFrameworkToolPath(string toolName, bool wow6432 = false)
+        {
+            var regPath = wow6432
+                ? @"HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\.NETFramework"
+                : @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework";
 
             Console.WriteLine(regPath);
 
@@ -239,7 +309,7 @@ namespace clawSoft.clawPDF.SetupHelper
             if (string.IsNullOrEmpty(dotNetPath))
                 throw new InvalidOperationException("Cannot find .Net Framework in HKLM\\" + regPath);
 
-            return Path.Combine(dotNetPath, "v4.0.30319\\RegAsm.exe");
+            return Path.Combine(dotNetPath, "v4.0.30319", toolName);
         }
 
         private static string GetApplicationDirectory()

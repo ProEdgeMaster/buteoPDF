@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using clawSoft.clawPDF.Core.Jobs;
@@ -26,7 +26,7 @@ namespace clawSoft.clawPDF.COM
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.None)]
     [Guid("496229AE-E777-44EA-873D-4BC5AE0B3DC4")]
-    [ProgId("clawPDF.clawPDFObj")]
+    [ProgId("ButeoPDF.ButeoPDFObj")]
     public class ClawPdfObj : IClawPdf
     {
         /// <summary>
@@ -35,12 +35,12 @@ namespace clawSoft.clawPDF.COM
         public Printers GetclawPdfPrinters => new Printers();
 
         /// <summary>
-        ///     Checks if clawPDF is running
+        ///     Checks if ButeoPDF is running
         /// </summary>
         public bool IsInstanceRunning => PipeServer.SessionServerInstanceRunning(ThreadManager.PipeName);
 
         /// <summary>
-        ///     Prints a file to the clawPDF printer without switching the default printer.
+        ///     Prints a file to the ButeoPDF printer without switching the default printer.
         /// </summary>
         /// <param name="path">Path of the file to be printed</param>
         public void PrintFile(string path)

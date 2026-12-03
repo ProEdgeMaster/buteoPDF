@@ -1,14 +1,14 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.InteropServices;
 
 // Allgemeine Informationen über eine Assembly werden über die folgenden
 // Attribute gesteuert. Ändern Sie diese Attributwerte, um die Informationen zu ändern,
 // die einer Assembly zugeordnet sind.
-[assembly: AssemblyTitle("clawPDF.Bridge")]
-[assembly: AssemblyDescription("clawPDF Bridge")]
+[assembly: AssemblyTitle("ButeoPDF.Bridge")]
+[assembly: AssemblyDescription("ButeoPDF Bridge")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andrew Hess // clawSoft")]
-[assembly: AssemblyProduct("clawPDF.Bridge")]
+[assembly: AssemblyProduct("ButeoPDF.Bridge")]
 [assembly: AssemblyCopyright("Copyright ©  2023")]
 [assembly: AssemblyTrademark("Copyright © 2023 Andrew Hess // clawSoft")]
 [assembly: AssemblyCulture("")]

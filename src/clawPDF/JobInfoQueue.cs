@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -190,7 +190,7 @@ namespace clawSoft.clawPDF
             sb.AppendLine("Username=" + Environment.UserName);
             sb.AppendLine("ClientComputer=" + Environment.MachineName);
             sb.AppendLine("SpoolFileName=testpage.ps");
-            sb.AppendLine("PrinterName=clawPDF");
+            sb.AppendLine("PrinterName=ButeoPDF");
             sb.AppendLine("JobId=1");
             sb.AppendLine("TotalPages=1");
             sb.AppendLine("Copies=1");
@@ -228,7 +228,7 @@ namespace clawSoft.clawPDF
             var printerPort = portReader.ReadPrinterPort(PrinterPortName);
 
             if (printerPort == null)
-                return "clawPDF";
+                return "ButeoPDF";
 
             return printerPort.TempFolderName;
         }

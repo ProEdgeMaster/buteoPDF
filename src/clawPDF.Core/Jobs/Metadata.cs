@@ -1,4 +1,4 @@
-﻿using clawSoft.clawPDF.Utilities;
+using clawSoft.clawPDF.Utilities;
 
 namespace clawSoft.clawPDF.Core.Jobs
 {
@@ -47,7 +47,7 @@ namespace clawSoft.clawPDF.Core.Jobs
         /// <summary>
         ///     Name of the application that produced the document
         /// </summary>
-        public string Producer => "clawPDF " + _assemblyHelper.GetCurrentAssemblyVersion();
+        public string Producer => "ButeoPDF " + _assemblyHelper.GetCurrentAssemblyVersion();
 
         /// <summary>
         ///     Create an exact copy of this object. Changes to the copy will not affect the original and vice versa

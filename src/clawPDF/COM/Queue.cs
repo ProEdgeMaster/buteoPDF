@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -50,7 +50,7 @@ namespace clawSoft.clawPDF.COM
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.None)]
     [Guid("4655FAF4-5973-47C7-A7FC-417D105DDEA0")]
-    [ProgId("clawPDF.JobQueue")]
+    [ProgId("ButeoPDF.JobQueue")]
     public class Queue : IQueue
     {
         private static readonly Logger ComLogger = LogManager.GetCurrentClassLogger();
@@ -114,9 +114,9 @@ namespace clawSoft.clawPDF.COM
 
             if (IsServerInstanceRunning)
                 throw new InvalidOperationException(
-                    "Access forbidden. An instance of clawPDF is currently running.");
+                    "Access forbidden. An instance of ButeoPDF is currently running.");
 
-            LoggingHelper.InitFileLogger("clawPDF", LoggingLevel.Error);
+            LoggingHelper.InitFileLogger("ButeoPDF", LoggingLevel.Error);
             SettingsHelper.Init();
 
             ComLogger.Trace("COM: Starting pipe server thread");

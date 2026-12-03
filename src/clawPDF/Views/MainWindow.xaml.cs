@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -68,7 +68,7 @@ namespace clawSoft.clawPDF.Views
             TranslationHelper.Instance.TranslatorInstance.Translate(this);
             SetIconButtonNames();
 
-            ApplicationNameText.Text = "clawPDF " + VersionHelper.Instance.FormatWithThreeDigits();
+            ApplicationNameText.Text = "ButeoPDF " + VersionHelper.Instance.FormatWithThreeDigits();
 
             var welcomeSettingsHelper = new WelcomeSettingsHelper();
             if (welcomeSettingsHelper.IsFirstRun())
@@ -81,9 +81,9 @@ namespace clawSoft.clawPDF.Views
         private void SetIconButtonNames()
         {
             var translator = TranslationHelper.Instance.TranslatorInstance;
-            SetButtonName(InfoButton, translator.GetTranslation("MainWindow", "InfoButtonName", "About clawPDF"));
+            SetButtonName(InfoButton, translator.GetTranslation("MainWindow", "InfoButtonName", "About ButeoPDF"));
             SetButtonName(HelpButton, translator.GetTranslation("MainWindow", "HelpButtonName", "Help"));
-            SetButtonName(HeartButton, translator.GetTranslation("MainWindow", "HeartButtonName", "Support clawPDF"));
+            SetButtonName(HeartButton, translator.GetTranslation("MainWindow", "HeartButtonName", "Support ButeoPDF"));
         }
 
         private static void SetButtonName(System.Windows.Controls.Button button, string name)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -35,9 +35,9 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
         #endregion Printer Driver Win32 API Constants
 
         private const string ENVIRONMENT = null;
-        private const string PRINTERNAME = "clawPDF";
-        private const string DRIVERNAME = "clawPDF Virtual Printer";
-        private const string HARDWAREID = "clawPDF_Driver";
+        private const string PRINTERNAME = "ButeoPDF";
+        private const string DRIVERNAME = "ButeoPDF Virtual Printer";
+        private const string HARDWAREID = "ButeoPDF_Driver";
         private const string PORTMONITOR = "CLAWMON";
         private const string MONITORDLL = "clawmon.dll";
         private const string MONITORUIDLL = "clawmonui.dll";
@@ -777,7 +777,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
             printerDriverInstalled = NativeMethods.AddPrinterDriver(null, 6, ref printerDriverInfo);
             if (printerDriverInstalled == false)
             {
-                Console.WriteLine("Could not add clawPDF printer driver. " +
+                Console.WriteLine("Could not add ButeoPDF printer driver. " +
                                           String.Format(WIN32ERROR, Marshal.GetLastWin32Error().ToString()));
             }
             return printerDriverInstalled;
@@ -792,7 +792,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
             bool driverRemoved = NativeMethods.DeletePrinterDriverEx(null, ENVIRONMENT, DRIVERNAME, DPD_DELETE_UNUSED_FILES, 3);
             if (!driverRemoved)
             {
-                Console.WriteLine("Could not remove clawPDF printer driver. " +
+                Console.WriteLine("Could not remove ButeoPDF printer driver. " +
                                           String.Format(WIN32ERROR, Marshal.GetLastWin32Error().ToString()));
             }
             return driverRemoved;
@@ -820,7 +820,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
             }
             else
             {
-                Console.WriteLine("Could not add clawPDF virtual printer. " +
+                Console.WriteLine("Could not add ButeoPDF virtual printer. " +
                                           String.Format(WIN32ERROR, Marshal.GetLastWin32Error().ToString()));
             }
             return printerAdded;
@@ -848,7 +848,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
             }
             else
             {
-                Console.WriteLine("Could not add clawPDF virtual printer. " +
+                Console.WriteLine("Could not add ButeoPDF virtual printer. " +
                                   String.Format(WIN32ERROR, Marshal.GetLastWin32Error().ToString()));
             }
             return printerAdded;
@@ -873,7 +873,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
                 }
                 else
                 {
-                    Console.WriteLine("Could not delete clawPDF virtual printer. " +
+                    Console.WriteLine("Could not delete ButeoPDF virtual printer. " +
                                               String.Format(WIN32ERROR, Marshal.GetLastWin32Error().ToString()));
                 }
             }
@@ -903,7 +903,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
                 }
                 else
                 {
-                    Console.WriteLine("Could not delete clawPDF virtual printer. " +
+                    Console.WriteLine("Could not delete ButeoPDF virtual printer. " +
                                       String.Format(WIN32ERROR, Marshal.GetLastWin32Error().ToString()));
                 }
             }
@@ -977,8 +977,8 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
                 portConfiguration.SetValue("User", "", RegistryValueKind.String);
                 portConfiguration.SetValue("WaitTermination", 0, RegistryValueKind.DWord);
                 portConfiguration.SetValue("WaitTimeout", 0, RegistryValueKind.DWord);
-                portConfiguration.SetValue("Description", "clawPDF", RegistryValueKind.String);
-                portConfiguration.SetValue("UserCommand", "\"" + Path.GetDirectoryName(Application.ExecutablePath) + @"\clawPDF.Bridge.exe" + "\"", RegistryValueKind.String);
+                portConfiguration.SetValue("Description", "ButeoPDF", RegistryValueKind.String);
+                portConfiguration.SetValue("UserCommand", "\"" + Path.GetDirectoryName(Application.ExecutablePath) + @"\ButeoPDF.Bridge.exe" + "\"", RegistryValueKind.String);
                 portConfiguration.SetValue("Printer", PRINTERNAME, RegistryValueKind.String);
                 registryChangesMade = true;
             }

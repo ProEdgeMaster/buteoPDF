@@ -50,7 +50,8 @@ namespace clawSoft.clawPDF.Shared.Helper.Logging
             _loggingRule = new LoggingRule("*", logLevel, _fileTarget);
             LogManager.Configuration.LoggingRules.Add(_loggingRule);
 
-            LogManager.Configuration.Reload();
+            // Loggers that already exist keep the levels they were created with until they are reconfigured.
+            LogManager.ReconfigExistingLoggers();
         }
 
         public string GetLogPath()

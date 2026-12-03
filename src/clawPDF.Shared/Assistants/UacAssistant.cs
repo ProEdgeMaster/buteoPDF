@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Reflection;
 using clawSoft.clawPDF.Shared.Helper;
@@ -43,7 +43,7 @@ namespace clawSoft.clawPDF.Shared.Assistants
             {
                 var message = TranslationHelper.Instance.TranslatorInstance.GetFormattedTranslation("Application",
                     "SetupFileMissing",
-                    "An important clawPDF file is missing ('{0}'). Please reinstall clawPDF!",
+                    "An important ButeoPDF file is missing ('{0}'). Please reinstall ButeoPDF!",
                     Path.GetFileName(setupHelperPath));
                 var caption =
                     TranslationHelper.Instance.TranslatorInstance.GetTranslation("ApplicationSettingsWindow", "Error",
@@ -111,7 +111,7 @@ namespace clawSoft.clawPDF.Shared.Assistants
             {
                 var message = TranslationHelper.Instance.TranslatorInstance.GetFormattedTranslation("Application",
                     "SetupFileMissing",
-                    "An important clawPDF file is missing ('{0}'). Please reinstall clawPDF!",
+                    "An important ButeoPDF file is missing ('{0}'). Please reinstall ButeoPDF!",
                     Path.GetFileName(printerHelperPath));
                 var caption =
                     TranslationHelper.Instance.TranslatorInstance.GetTranslation("ApplicationSettingsWindow", "Error",

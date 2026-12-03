@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Windows;
@@ -19,7 +19,7 @@ namespace clawSoft.clawPDF.Threading
         /// <summary>
         ///     The name of the pipe
         /// </summary>
-        public const string PipeName = "clawPDF";
+        public const string PipeName = "ButeoPDF";
 
         private static readonly object LockObject = new object();
 

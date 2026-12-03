@@ -99,9 +99,6 @@ namespace clawSoft.clawPDF.Helper
             // Text colour for links: accent colour moved until it has at least 4.5:1 on the window background.
             var background = dark ? Color.FromRgb(0x20, 0x20, 0x20) : Color.FromRgb(0xFA, 0xFA, 0xFA);
             SetBrush(window, "ClawLinkForeground", AdjustAgainst(accent, background, dark));
-
-            // Black line art (logo) needs a light surface in the dark theme.
-            SetBrush(window, "ClawLogoBackground", dark ? Color.FromRgb(0xF2, 0xF2, 0xF2) : Color.FromArgb(0, 255, 255, 255));
         }
 
         private static Color AdjustAgainst(Color accent, Color background, bool towardsWhite)

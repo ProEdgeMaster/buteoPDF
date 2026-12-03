@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using clawSoft.clawPDF.Core.Settings;
@@ -74,9 +74,9 @@ namespace clawSoft.clawPDF.Views.ActionControls
             try
             {
                 var tempFolder = Path.GetTempPath();
-                var tmpTestFolder = Path.Combine(tempFolder, "clawPDF-Test\\SendSmtpTestmail");
+                var tmpTestFolder = Path.Combine(tempFolder, "ButeoPDF-Test\\SendSmtpTestmail");
                 Directory.CreateDirectory(tmpTestFolder);
-                var tmpFile = Path.Combine(tmpTestFolder, "clawPDF Mail Client Test.pdf");
+                var tmpFile = Path.Combine(tmpTestFolder, "ButeoPDF Mail Client Test.pdf");
                 File.WriteAllText(tmpFile, "");
                 eMail.Attachments.Add(new Attachment(tmpFile));
 

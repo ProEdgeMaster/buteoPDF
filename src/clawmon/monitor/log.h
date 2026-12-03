@@ -21,6 +21,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #define __LOG_H
 
 #include <windows.h>
+#include <queue>
+#include <string>
 
 #define MAXLOGLINE 2048
 
@@ -46,9 +48,15 @@ public:
 	DWORD GetLogLevel() const { return m_nLogLevel; }
 
 private:
+	static DWORD WINAPI WriterThreadProc(LPVOID lpParam);
+	void WriterLoop();
+
 	DWORD m_nLogLevel;
 	HANDLE m_hLogFile;
-	WCHAR m_szBuffer[MAXLOGLINE];
+	HANDLE m_hWakeEvent;
+	HANDLE m_hLogThread;
+	bool m_bShutdown;
+	std::queue<std::wstring> m_logQueue;
 	CRITICAL_SECTION m_CSLog;
 };
 

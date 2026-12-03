@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -114,7 +114,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
                     clawmonpath = Path.GetDirectoryName(Application.ExecutablePath) + @"\clawmon\x64\";
                 }
 
-                if (installer.InstallclawPDFPrinter(clawmonpath, "clawPDF.exe"))
+                if (installer.InstallclawPDFPrinter(clawmonpath, "ButeoPDF.exe"))
                     printerInstalled = true;
                 else
                     printerInstalled = false;

@@ -32,6 +32,9 @@ CMfmLog* g_pLog = NULL;
 
 CMfmLog::CMfmLog()
 	: m_nLogLevel(LOGLEVEL_NONE)
+	, m_hWakeEvent(NULL)
+	, m_hLogThread(NULL)
+	, m_bShutdown(false)
 {
 	m_hLogFile = CreateFileW(L"clawmon.log", GENERIC_READ | GENERIC_WRITE,
 		FILE_SHARE_READ, NULL, CREATE_ALWAYS, 0, NULL);
@@ -43,12 +46,70 @@ CMfmLog::CMfmLog()
 	}
 
 	InitializeCriticalSection(&m_CSLog);
+	m_hWakeEvent = CreateEventW(NULL, FALSE, FALSE, NULL);
+	if (m_hWakeEvent)
+		m_hLogThread = CreateThread(NULL, 0, WriterThreadProc, this, 0, NULL);
 }
 
 CMfmLog::~CMfmLog()
 {
-	CloseHandle(m_hLogFile);
+	if (m_hLogThread)
+	{
+		EnterCriticalSection(&m_CSLog);
+		m_bShutdown = true;
+		LeaveCriticalSection(&m_CSLog);
+		if (m_hWakeEvent)
+			SetEvent(m_hWakeEvent);
+		WaitForSingleObject(m_hLogThread, 5000);
+		CloseHandle(m_hLogThread);
+		m_hLogThread = NULL;
+	}
+	if (m_hWakeEvent)
+	{
+		CloseHandle(m_hWakeEvent);
+		m_hWakeEvent = NULL;
+	}
+	if (m_hLogFile != INVALID_HANDLE_VALUE)
+	{
+		CloseHandle(m_hLogFile);
+		m_hLogFile = INVALID_HANDLE_VALUE;
+	}
 	DeleteCriticalSection(&m_CSLog);
+}
+
+DWORD WINAPI CMfmLog::WriterThreadProc(LPVOID lpParam)
+{
+	static_cast<CMfmLog*>(lpParam)->WriterLoop();
+	return 0;
+}
+
+void CMfmLog::WriterLoop()
+{
+	for (;;)
+	{
+		WaitForSingleObject(m_hWakeEvent, INFINITE);
+
+		std::queue<std::wstring> batch;
+		EnterCriticalSection(&m_CSLog);
+		batch.swap(m_logQueue);
+		bool shutdown = m_bShutdown;
+		LeaveCriticalSection(&m_CSLog);
+
+		if (m_hLogFile != INVALID_HANDLE_VALUE && !batch.empty())
+		{
+			while (!batch.empty())
+			{
+				const std::wstring& line = batch.front();
+				DWORD wri = 0;
+				WriteFile(m_hLogFile, line.c_str(), static_cast<DWORD>(line.size() * sizeof(WCHAR)), &wri, NULL);
+				batch.pop();
+			}
+			FlushFileBuffers(m_hLogFile);
+		}
+
+		if (shutdown)
+			break;
+	}
 }
 
 void CMfmLog::SetLogLevel(DWORD nLevel)
@@ -89,7 +150,6 @@ void CMfmLog::Log(DWORD nLevel, LPCWSTR szFormat, ...)
 	{
 		SYSTEMTIME st;
 		WCHAR szBuf[MAXLOGLINE - 25];
-		DWORD wri;
 		va_list args;
 
 		va_start(args, szFormat);
@@ -100,18 +160,27 @@ void CMfmLog::Log(DWORD nLevel, LPCWSTR szFormat, ...)
 
 		GetLocalTime(&st);
 
-		EnterCriticalSection(&m_CSLog);
-
-		int len = swprintf_s(m_szBuffer, LENGTHOF(m_szBuffer), L"%02i/%02i/%04i %02i:%02i:%02i.%03i %s\r\n",
+		WCHAR szLine[MAXLOGLINE];
+		int len = swprintf_s(szLine, LENGTHOF(szLine), L"%02i/%02i/%04i %02i:%02i:%02i.%03i %s\r\n",
 			st.wMonth, st.wDay, st.wYear, st.wHour, st.wMinute, st.wSecond, st.wMilliseconds, szBuf);
 
 		if (len > 0)
 		{
-			WriteFile(m_hLogFile, m_szBuffer, len * sizeof(WCHAR), &wri, NULL);
-
-			FlushFileBuffers(m_hLogFile);
+			if (m_hLogThread)
+			{
+				EnterCriticalSection(&m_CSLog);
+				m_logQueue.emplace(szLine, static_cast<size_t>(len));
+				LeaveCriticalSection(&m_CSLog);
+				SetEvent(m_hWakeEvent);
+			}
+			else
+			{
+				DWORD wri = 0;
+				EnterCriticalSection(&m_CSLog);
+				WriteFile(m_hLogFile, szLine, static_cast<DWORD>(len * sizeof(WCHAR)), &wri, NULL);
+				FlushFileBuffers(m_hLogFile);
+				LeaveCriticalSection(&m_CSLog);
+			}
 		}
-
-		LeaveCriticalSection(&m_CSLog);
 	}
 }

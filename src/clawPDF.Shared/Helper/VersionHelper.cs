@@ -74,7 +74,7 @@ namespace clawSoft.clawPDF.Shared.Helper
             var v = ApplicationVersion;
             var currentVersionString = string.Format("v{0}.{1}.{2}", v.Major, v.Minor, v.Build);
             if (v.Revision == 0)
-                currentVersionString += @" (Alpaca)";
+                currentVersionString += @" (Bútio)";
             else
                 currentVersionString += string.Format(" Build {0}", v.Revision);
 

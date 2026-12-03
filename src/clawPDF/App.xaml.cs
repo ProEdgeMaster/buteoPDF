@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.ServiceProcess;
 using System.Threading;
@@ -30,7 +30,7 @@ namespace clawSoft.clawPDF
 
         private void App_OnStartup(object sender, StartupEventArgs e)
         {
-            var globalMutex = new GlobalMutex("clawPDF-137a7751-1070-4db4-a407-83c1625762c7");
+            var globalMutex = new GlobalMutex("ButeoPDF-137a7751-1070-4db4-a407-83c1625762c7");
             globalMutex.Acquire();
 
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
@@ -39,33 +39,33 @@ namespace clawSoft.clawPDF
 
             try
             {
-                LoggingHelper.InitFileLogger("clawPDF", LoggingLevel.Error);
+                LoggingHelper.InitFileLogger("ButeoPDF", LoggingLevel.Error);
                 ThemeHelper.CurrentTheme = SettingsHelper.Settings.ApplicationSettings.Theme;
                 ThemeHelper.ChangeTheme();
                 RunApplication(e.Args);
             }
             catch (Exception ex)
             {
-                Logger.Error(ex, "There was an error while starting clawPDF");
+                Logger.Error(ex, "There was an error while starting ButeoPDF");
             }
             finally
             {
                 if (string.Join(" ", e.Args).ToLower().Contains("/printfile="))
                 {
-                    var defaultProfile = RegistryUtility.ReadRegistryValue(@"Software\clawSoft\clawPDF\Batch", "DefaultProfileGuid");
+                    var defaultProfile = RegistryUtility.ReadRegistryValue(@"Software\buteoPDF\Batch", "DefaultProfileGuid");
 
                     globalMutex.Release();
-                    Logger.Debug("Ending clawPDF");
+                    Logger.Debug("Ending ButeoPDF");
 
                     if (!string.IsNullOrEmpty(defaultProfile))
                     {
                         Thread.Sleep(5000);
                         var settings = SettingsHelper.Settings;
-                        var printerDefaultProfileGuid = RegistryUtility.ReadRegistryValue(@"Software\clawSoft\clawPDF\Batch", "PrinterDefaultProfileGuid");
+                        var printerDefaultProfileGuid = RegistryUtility.ReadRegistryValue(@"Software\buteoPDF\Batch", "PrinterDefaultProfileGuid");
                         var primaryPrinter = settings.ApplicationSettings.PrimaryPrinter;
                         settings.ApplicationSettings.LastUsedProfileGuid = defaultProfile;
-                        RegistryUtility.DeleteRegistryValue(@"Software\clawSoft\clawPDF\Batch", "DefaultProfileGuid");
-                        RegistryUtility.DeleteRegistryValue(@"Software\clawSoft\clawPDF\Batch", "PrinterDefaultProfileGuid");
+                        RegistryUtility.DeleteRegistryValue(@"Software\buteoPDF\Batch", "DefaultProfileGuid");
+                        RegistryUtility.DeleteRegistryValue(@"Software\buteoPDF\Batch", "PrinterDefaultProfileGuid");
 
                         foreach (var printer in settings.ApplicationSettings.PrinterMappings)
                         {
@@ -104,7 +104,7 @@ namespace clawSoft.clawPDF
                 return;
             }
 
-            Logger.Debug("Starting clawPDF");
+            Logger.Debug("Starting ButeoPDF");
 
             if (commandLineArguments.Length > 0)
                 Logger.Info("Command Line parameters: \r\n" + string.Join(" ", commandLineArguments));
@@ -127,7 +127,7 @@ namespace clawSoft.clawPDF
                 Logger.Error("Spooler service is not running. Exiting...");
                 var message =
                     "The Windows spooler service is not running. Please start the spooler first.\r\n\r\nProgram exiting now.";
-                const string caption = @"clawPDF";
+                const string caption = @"ButeoPDF";
                 MessageBox.Show(message, caption, MessageBoxButton.OK, MessageBoxImage.Error);
                 Environment.Exit(1);
             }
@@ -150,7 +150,7 @@ namespace clawSoft.clawPDF
         {
             if (TranslationHelper.Instance.TranslationPath == null)
             {
-                MessageBox.Show(@"Could not find any translation. Please reinstall clawPDF.",
+                MessageBox.Show(@"Could not find any translation. Please reinstall ButeoPDF.",
                     @"Translations missing");
                 Shutdown(1);
             }

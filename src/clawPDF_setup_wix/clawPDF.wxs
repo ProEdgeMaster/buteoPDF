@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  clawPDF installer (WiX Toolset 5), 64-bit, per machine.
+  It reproduces the Visual Studio installer project clawPDF_setup.vdproj: the same upgrade code, install folder,
+  Start menu shortcut, launch conditions and SetupHelper actions. The file list is generated into Files.wxs.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="ButeoPDF $(var.ProductVersion)"
+           Manufacturer="Andrew Hess // clawSoft"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="7D6DE248-9C3E-416C-8141-8178A480E45A"
+           Scope="perMachine"
+           InstallerVersion="500"
+           Language="1033">
+
+    <SummaryInformation Description="ButeoPDF $(var.ProductVersion) - Virtual PDF/OCR/Image Printer" />
+
+    <!-- Same behaviour as the .vdproj: remove previous versions, refuse to downgrade. -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="clawPDF.ico" SourceFile="$(var.SrcDir)\clawPDF\clawPDF.ico" />
+    <Property Id="ARPPRODUCTICON" Value="clawPDF.ico" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/clawsoftware/clawPDF/" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/clawsoftware/clawPDF" />
+    <Property Id="ARPCONTACT" Value="Andrew Hess // clawSoft" />
+    <Property Id="ARPCOMMENTS" Value="Virtual PDF/OCR/Image Printer" />
+
+    <!-- Launch conditions: .NET Framework 4.8.1 or later (registry Release >= 533320) and the Visual C++ 14 runtime. -->
+    <Property Id="NETFXRELEASE">
+      <RegistrySearch Id="NetfxRelease" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"
+                      Name="Release" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR (NETFXRELEASE &gt;= &quot;#533320&quot;)"
+            Message="ButeoPDF requires the Microsoft .NET Framework 4.8.1 or later. Install it from https://dotnet.microsoft.com/download/dotnet-framework and run this installer again." />
+
+    <Property Id="VC14EXISTS">
+      <DirectorySearch Id="System64" Path="[System64Folder]" Depth="0">
+        <FileSearch Id="VcRuntime140" Name="vcruntime140.dll" />
+      </DirectorySearch>
+    </Property>
+    <Launch Condition="Installed OR VC14EXISTS"
+            Message="To properly execute this program, you must have the Visual C++ Redistributable 14 (x64) installed. You can download vc_redist.x64.exe from https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist" />
+
+    <!-- Folders -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="ButeoPDF">
+        <Directory Id="DIR_languages" Name="languages" />
+        <Directory Id="DIR_clawmon" Name="clawmon">
+          <Directory Id="DIR_clawmon_x64" Name="x64" />
+        </Directory>
+        <Directory Id="DIR_fonts" Name="fonts" />
+        <Directory Id="DIR_docs" Name="docs">
+          <Directory Id="DIR_licenses" Name="licenses" />
+        </Directory>
+        <Directory Id="DIR_tessdata" Name="tessdata" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- Start menu shortcut (all users) -->
+    <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder" Guid="*">
+      <Shortcut Id="clawPDFShortcut" Name="ButeoPDF" Description="Open Source PDFPrinter"
+                Target="[INSTALLFOLDER]ButeoPDF.exe" WorkingDirectory="INSTALLFOLDER" Icon="clawPDF.ico" />
+      <!-- The Start menu is a user-profile location: the key path of its component must be under HKCU (ICE38/ICE43). -->
+      <RegistryValue Root="HKCU" Key="Software\buteoPDF\Setup" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Machine-wide startup (common to all users) -->
+    <Component Id="MachineStartup" Directory="INSTALLFOLDER" Guid="B4E7E0F1-6C5A-4B9E-8F1D-2A3C4D5E6F70" Bitness="always64">
+      <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+                     Name="ButeoPDF" Type="string" Value="&quot;[INSTALLFOLDER]ButeoPDF.exe&quot; /Background" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="ButeoPDF" Level="1" ConfigurableDirectory="INSTALLFOLDER" AllowAbsent="no">
+      <ComponentGroupRef Id="ProductFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="MachineStartup" />
+    </Feature>
+
+    <!-- Actions of the installer project: all of them run SetupHelper.exe from the installed files. -->
+    <CustomAction Id="Install_RemoveDriver"   FileRef="SetupHelperExe" ExeCommand="/Driver=Remove"            Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="Install_AddDriver"      FileRef="SetupHelperExe" ExeCommand="/Driver=Add"               Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="Install_RegisterCom"    FileRef="SetupHelperExe" ExeCommand="/ComInterface=Register"    Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="Install_Ngen"           FileRef="SetupHelperExe" ExeCommand="/Ngen=Install"             Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Rollback_RemoveDriver"  FileRef="SetupHelperExe" ExeCommand="/Driver=Remove"            Execute="rollback" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Rollback_UnregisterCom" FileRef="SetupHelperExe" ExeCommand="/ComInterface=Unregister"  Execute="rollback" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Rollback_Ngen"          FileRef="SetupHelperExe" ExeCommand="/Ngen=Uninstall"           Execute="rollback" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Uninstall_RemoveDriver" FileRef="SetupHelperExe" ExeCommand="/Driver=Remove"            Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Uninstall_UnregisterCom" FileRef="SetupHelperExe" ExeCommand="/ComInterface=Unregister" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Uninstall_Ngen"         FileRef="SetupHelperExe" ExeCommand="/Ngen=Uninstall"           Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <!-- install / repair: the rollback actions are scheduled first, so they run in reverse order on failure -->
+      <Custom Action="Rollback_Ngen"          After="InstallFiles"          Condition="NOT REMOVE" />
+      <Custom Action="Rollback_UnregisterCom" After="Rollback_Ngen"         Condition="NOT REMOVE" />
+      <Custom Action="Rollback_RemoveDriver"  After="Rollback_UnregisterCom" Condition="NOT REMOVE" />
+      <Custom Action="Install_RemoveDriver"   After="Rollback_RemoveDriver"  Condition="NOT REMOVE" />
+      <Custom Action="Install_AddDriver"      After="Install_RemoveDriver"   Condition="NOT REMOVE" />
+      <Custom Action="Install_RegisterCom"    After="Install_AddDriver"      Condition="NOT REMOVE" />
+      <Custom Action="Install_Ngen"           After="Install_RegisterCom"    Condition="NOT REMOVE" />
+      <!-- uninstall: before the files are removed -->
+      <Custom Action="Uninstall_RemoveDriver"    Before="RemoveFiles"            Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="Uninstall_UnregisterCom"   After="Uninstall_RemoveDriver"  Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="Uninstall_Ngen"            After="Uninstall_UnregisterCom" Condition="REMOVE=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
+
+    <!-- Wizard: welcome, license, install folder, confirm, progress, finish -->
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.SrcDir)\clawPDF\license.rtf" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+  </Package>
+</Wix>

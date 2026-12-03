@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows;
 using System.Windows.Controls;
@@ -125,7 +125,7 @@ namespace clawSoft.clawPDF.Shared.Views.UserControls
                     var message = TranslationHelper.TranslatorInstance.GetTranslation("ProfileSettingsWindow",
                         "FontFileNotSupported",
                         "The selected font is not supported. Please select a different font.");
-                    MessageWindow.ShowTopMost(message, "clawPDF", MessageWindowButtons.OK,
+                    MessageWindow.ShowTopMost(message, "ButeoPDF", MessageWindowButtons.OK,
                         MessageWindowIcon.Warning);
                     return;
                 }

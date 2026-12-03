@@ -1,7 +1,7 @@
-﻿<Window x:Class="clawSoft.clawPDF.Views.ConversionProgressWindow"
+<Window x:Class="clawSoft.clawPDF.Views.ConversionProgressWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="clawPDF"
+        Title="ButeoPDF"
         Width="440"
         SizeToContent="Height"
         ResizeMode="NoResize"
@@ -11,7 +11,7 @@
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display"
         Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
-        AutomationProperties.Name="clawPDF"
+        AutomationProperties.Name="ButeoPDF"
         x:ClassModifier="internal">
     <!--
         Uses system colours only (no application theme brushes): this window runs on its own UI thread, and

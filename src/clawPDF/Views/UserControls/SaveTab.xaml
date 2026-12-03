@@ -1,12 +1,12 @@
-﻿<UserControl x:Class="clawSoft.clawPDF.Views.UserControls.SaveTab"
+<UserControl x:Class="clawSoft.clawPDF.Views.UserControls.SaveTab"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
-             xmlns:userControls1="clr-namespace:clawSoft.clawPDF.Shared.ViewModels.UserControls;assembly=clawPDF.Shared"
-             xmlns:converter1="clr-namespace:clawSoft.clawPDF.Shared.Converter;assembly=clawPDF.Shared"
-             xmlns:userControls="clr-namespace:clawSoft.clawPDF.Shared.Views.UserControls;assembly=clawPDF.Shared"
+             xmlns:userControls1="clr-namespace:clawSoft.clawPDF.Shared.ViewModels.UserControls;assembly=ButeoPDF.Shared"
+             xmlns:converter1="clr-namespace:clawSoft.clawPDF.Shared.Converter;assembly=ButeoPDF.Shared"
+             xmlns:userControls="clr-namespace:clawSoft.clawPDF.Shared.Views.UserControls;assembly=ButeoPDF.Shared"
              mc:Ignorable="d"
              Name="This" x:ClassModifier="internal">
 

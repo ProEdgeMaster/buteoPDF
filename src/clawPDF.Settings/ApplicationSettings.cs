@@ -56,7 +56,7 @@ namespace clawSoft.clawPDF.Core.Settings
             LoggingLevel = LoggingLevel.Error;
             PrinterDialogTopMost = true;
             Theme = Theme.System;
-            PrimaryPrinter = "clawPDF";
+            PrimaryPrinter = "ButeoPDF";
             UpdateInterval = UpdateInterval.Weekly;
         }
 
@@ -166,7 +166,7 @@ namespace clawSoft.clawPDF.Core.Settings
             }
             catch
             {
-                PrimaryPrinter = "clawPDF";
+                PrimaryPrinter = "ButeoPDF";
             }
 
             try
