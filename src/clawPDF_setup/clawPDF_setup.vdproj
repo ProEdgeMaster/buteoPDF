@@ -1468,11 +1468,6 @@
                     "Name" = "8:Visual C++ \"14\" Runtime Libraries (x64)"
                     "ProductCode" = "8:Microsoft.Visual.C++.14.0.x64"
                     }
-                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.Visual.C++.14.0.x86"
-                    {
-                    "Name" = "8:Visual C++ \"14\" Runtime Libraries (x86)"
-                    "ProductCode" = "8:Microsoft.Visual.C++.14.0.x86"
-                    }
                 }
             }
         }
@@ -4285,7 +4280,7 @@
             }
             "{3C67513D-01DD-4637-8A68-80971EB9504F}:_6D653F6EE3324579B145A191268F8DEA"
             {
-            "DefaultLocation" = "8:[ProgramFilesFolder]clawpdf"
+            "DefaultLocation" = "8:[ProgramFiles64Folder]clawpdf"
             "Name" = "8:#1925"
             "AlwaysCreate" = "11:FALSE"
             "Condition" = "8:"
@@ -4421,7 +4416,7 @@
             "{39E1837C-0DB9-45A2-89C8-438377A77565}:_1B750CFBEBC944D4B92C00686C7F9FAB"
             {
             "Name" = "8:VC14"
-            "Folder" = "8:[SystemFolder]"
+            "Folder" = "8:[System64Folder]"
             "Depth" = "2:0"
             "FileName" = "8:vcruntime140.dll"
             "MinVesion" = "8:"
@@ -4465,7 +4460,7 @@
         "ARPIconIndex" = "3:0"
         "SearchPath" = "8:"
         "UseSystemSearchPath" = "11:TRUE"
-        "TargetPlatform" = "3:0"
+        "TargetPlatform" = "3:1"
         "PreBuildEvent" = "8:"
         "PostBuildEvent" = "8:"
         "RunPostBuildEvent" = "3:0"
