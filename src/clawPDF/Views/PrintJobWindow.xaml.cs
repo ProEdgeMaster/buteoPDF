@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
-using System.Windows.Interop;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Core.Settings.Enums;
 using clawSoft.clawPDF.Helper;
@@ -14,6 +13,7 @@ using clawSoft.clawPDF.Shared.Views;
 using clawSoft.clawPDF.ViewModels;
 using clawSoft.clawPDF.WindowsApi;
 using pdfforge.DynamicTranslator;
+using Wpf.Ui.Appearance;
 
 namespace clawSoft.clawPDF.Views
 {
@@ -24,9 +24,12 @@ namespace clawSoft.clawPDF.Views
         private static readonly TranslationHelper TranslationHelper = TranslationHelper.Instance;
         private static System.Windows.Media.Brush TabColor;
 
+        private readonly ApplicationTheme _fluentTheme;
+
         public PrintJobWindow()
         {
             InitializeComponent();
+            _fluentTheme = FluentWindowHelper.ApplyTheme(this);
             TabColor = PasswordTab.Background;
             vm = new PrintJobViewModel();
             DataContext = vm;
@@ -61,8 +64,7 @@ namespace clawSoft.clawPDF.Views
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            IntPtr hWnd = new WindowInteropHelper(GetWindow(this)).EnsureHandle();
-            ThemeHelper.ChangeTitleBar(hWnd);
+            FluentWindowHelper.ApplyBackdrop(this, _fluentTheme);
 
             TranslationHelper.Instance.TranslatorInstance.Translate(this);
             FlashWindow.Flash(this, 3);
