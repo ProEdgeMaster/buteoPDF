@@ -46,7 +46,6 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
-src/lib/PresentationFramework.Aero2.dll filter=lfs diff=lfs merge=lfs -text
 src/clawPDF/gsdll32.dll filter=lfs diff=lfs merge=lfs -text
 src/clawPDF/gsdll64.dll filter=lfs diff=lfs merge=lfs -text
 src/clawPDF/gsdll32.dll !text !filter !merge !diff

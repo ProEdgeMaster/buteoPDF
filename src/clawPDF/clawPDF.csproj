@@ -594,7 +594,6 @@ xcopy "$(SolutionDir)src\lib\clawmon\Win32\" "$(TargetDir)clawmon\Win32\" /Y
 xcopy "$(SolutionDir)src\lib\clawmon\Win64\" "$(TargetDir)clawmon\x64\" /Y
 xcopy "$(SolutionDir)src\lib\clawmon\ARM64\" "$(TargetDir)clawmon\ARM64\" /Y
 xcopy "$(SolutionDir)src\lib\tessdata\" "$(TargetDir)tessdata\" /Y
-xcopy "$(SolutionDir)src\lib\PresentationFramework.Aero2.dll" "$(TargetDir)" /Y
 echo dummy &gt; "$(TargetDir)clawPDF.tlb"</PostBuildEvent>
   </PropertyGroup>
 </Project>

@@ -22,18 +22,12 @@ Update this file whenever one of them is replaced.
 To verify a DLL: download the installer, check its SHA-256 against the table above, extract the DLL and compare
 its SHA-256 with the one in the first table.
 
-## PresentationFramework.Aero2.dll
+## PresentationFramework.Aero2.dll (no longer bundled)
 
-| File | Location | SHA-256 |
-|---|---|---|
-| `PresentationFramework.Aero2.dll` | `src/lib/PresentationFramework.Aero2.dll` | `13d6a6efe20663ca114ed560144b2fb1eaedc097a45e3636ac9a718a3e326ee7` |
-
-- Version 4.0.0.0 (Microsoft, .NET Framework WPF theme assembly), 250784 bytes.
-- Origin: added in the upstream commit `514cd0f` (0.9.2.3). The exact source is not documented there; it is a copy
-  of the Microsoft assembly and was not verified against a Microsoft download.
-- It is copied next to `clawPDF.exe` by the post-build step. Because the .NET Framework loads an assembly from the
-  application folder before the GAC, this copy overrides the one installed with Windows. It differs from the
-  Windows 11 version (250680 bytes), so review whether it is still needed.
+Earlier versions shipped a copy of this Microsoft WPF theme assembly next to `clawPDF.exe`. It was removed in 0.9.4:
+the application now requires .NET Framework 4.8.1 (Windows 10 or later), where the assembly is always present in the
+GAC. The themes only use `SystemDropShadowChrome` from it, and a bundled copy overrides the one that Windows
+updates, which can cause version mismatches.
 
 ## Installer packages
 
