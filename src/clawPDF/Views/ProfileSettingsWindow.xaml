@@ -107,7 +107,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="DocumentTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="DocumentTabText" Text="Document">
-                        <ContentControl Margin="4 1 4 4" Content="{StaticResource DocumentSettings}" />
+                        <ContentControl Content="{StaticResource DocumentSettings}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls1:DocumentTab x:Name="DocumentTabUserControl" />
@@ -115,7 +115,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="SaveTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="SaveTabText" Text="Save">
-                        <ContentControl Margin="3" Foreground="White" Content="{StaticResource Save}" />
+                        <ContentControl Content="{StaticResource Save}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls:SaveTab x:Name="SaveTabUserControl" />
@@ -124,8 +124,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="AutoSaveTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="AutoSaveTabText" Text="Autosave">
-                        <ContentControl Content="{StaticResource AutoSaveIcon}" Margin="2 -2 2 0" />
-                        <!--Margin="-1 -3 -1 0"-->
+                        <ContentControl Content="{StaticResource AutoSaveIcon}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls:AutosaveTab x:Name="AutosaveTabUserControl" />
@@ -134,7 +133,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="ActionsTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="ActionsTabText" Text="Actions">
-                        <ContentControl Foreground="White" Content="{StaticResource GeneralSettings}" />
+                        <ContentControl Content="{StaticResource GeneralSettings}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls1:ActionsTab x:Name="ActionsTabUserControl" Margin="0,0,0,0" />
@@ -143,7 +142,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="ImageFormatsTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="ImageFormatsTabText" Text="Image Formats">
-                        <ContentControl Margin="3" Foreground="White" Content="{StaticResource ImageSettings}" />
+                        <ContentControl Content="{StaticResource ImageSettings}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls1:ImageFormatsTab x:Name="ImageFormatsTabUserControl" />
@@ -152,7 +151,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="PdfTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="PdfTabText" Text="PDF">
-                        <ContentControl Margin="4 1 4 4" Foreground="White" Content="{StaticResource PdfSettings}" />
+                        <ContentControl Content="{StaticResource PdfSettings}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls1:PdfTab x:Name="PdfTabUserControl" />
@@ -161,7 +160,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" x:Name="OCRTab">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="OCRTabText" Text="OCR">
-                        <ContentControl Margin="4 1 4 4" Foreground="White" Content="{StaticResource OCRSettings}" />
+                        <ContentControl Content="{StaticResource OCRSettings}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls1:OCRTab x:Name="OCRTabUserControl" />

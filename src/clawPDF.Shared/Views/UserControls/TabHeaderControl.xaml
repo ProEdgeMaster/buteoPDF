@@ -9,21 +9,13 @@
              Name="This">
     <UserControl.ContentTemplate>
         <DataTemplate>
-            <DockPanel Margin="3" LastChildFill="True">
-                <Canvas Height="48" Width="48" Margin="0 0 10 0">
-                    <Ellipse
-                        Height="48"
-                        Width="48"
-                        Stroke="{StaticResource WindowBorderColour}"
-                        Fill="Transparent" />
-                    <Ellipse
-                        Height="34"
-                        Width="34"
-                        Margin="7"
-                        Fill="{StaticResource WindowBorderColour}" />
-
-                    <ContentPresenter Margin="12" Width="24" Content="{TemplateBinding Content}" />
-                </Canvas>
+            <DockPanel Margin="0" LastChildFill="True">
+                <!-- Icon without the old circle; the icon paths use the theme foreground colour. -->
+                <Grid Height="24" Width="24" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <Viewbox Stretch="Uniform">
+                        <ContentPresenter Content="{TemplateBinding Content}" />
+                    </Viewbox>
+                </Grid>
                 <TextBlock
                     Name="GeneralTabText"
                     VerticalAlignment="Center"

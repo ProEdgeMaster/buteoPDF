@@ -8,7 +8,7 @@
             </Grid.ColumnDefinitions>
             <Border Grid.Column="0">
                 <TabPanel IsItemsHost="True" Name="HeaderPanel" Panel.ZIndex="1" KeyboardNavigation.TabIndex="1"
-                          Margin="0 1 0 0" />
+                          Margin="0 1 8 0" />
             </Border>
             <Border Panel.ZIndex="-1" BorderThickness="{TemplateBinding Border.BorderThickness}"
                     BorderBrush="{TemplateBinding Border.BorderBrush}" Background="{TemplateBinding Panel.Background}"
@@ -34,39 +34,43 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    <!--
+        Left navigation item (Fluent style): rounded item, accent indicator on the selected item, subtle hover fill and a
+        solid keyboard-focus ring. The colours are the WPF UI brushes (and ClawLinkForeground, a contrast-checked accent)
+        that the windows using this template provide; they are only used by the Profile and Application settings windows.
+    -->
     <ControlTemplate x:Key="FancyTabItem" TargetType="TabItem" xmlns:s="clr-namespace:System;assembly=mscorlib"
                      x:Shared="False">
-        <Grid SnapsToDevicePixels="True" Margin="0 -1 -1 0">
-            <Grid.Resources>
-                <Style TargetType="TextBlock">
-                    <Setter Property="TextWrapping" Value="Wrap" />
-                </Style>
-            </Grid.Resources>
-            <Border BorderThickness="2 0 0 0" CornerRadius="1" Name="RedBorder">
-                <Border BorderThickness="1,1,0,1" Padding="{TemplateBinding Control.Padding}"
-                        BorderBrush="{TemplateBinding Border.BorderBrush}" Background="Transparent" Name="Bd">
-                    <ContentPresenter RecognizesAccessKey="True"
+        <Grid SnapsToDevicePixels="True" Margin="0,0,0,2" Background="Transparent">
+            <Border x:Name="Bd" CornerRadius="6" BorderThickness="2" BorderBrush="Transparent" MinHeight="48"
+                    Padding="{TemplateBinding Control.Padding}" Background="Transparent">
+                <Grid>
+                    <Border x:Name="Indicator" Width="3" Height="20" CornerRadius="2"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-1,0,0,0"
+                            Background="{DynamicResource ClawLinkForeground}" Visibility="Collapsed" />
+                    <ContentPresenter RecognizesAccessKey="True" x:Name="Content"
                                       Content="{TemplateBinding HeaderedContentControl.Header}"
                                       ContentTemplate="{TemplateBinding HeaderedContentControl.HeaderTemplate}"
                                       ContentStringFormat="{TemplateBinding HeaderedContentControl.HeaderStringFormat}"
-                                      ContentSource="Header" Name="Content" HorizontalAlignment="Stretch"
-                                      VerticalAlignment="Stretch"
+                                      ContentSource="Header" Margin="8,0,4,0" HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Center"
                                       SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
-                </Border>
+                </Grid>
             </Border>
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="UIElement.IsMouseOver" Value="True">
-                <Setter Property="BorderBrush" TargetName="RedBorder" Value="{StaticResource ControlDefaultForeground}"></Setter>
+                <Setter Property="Background" TargetName="Bd" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
             </Trigger>
             <Trigger Property="Selector.IsSelected" Value="True">
-                <Setter Property="BorderBrush" TargetName="RedBorder" Value="{StaticResource ContainerBorder}"></Setter>
-                <Setter Property="Panel.ZIndex">
-                    <Setter.Value>
-                        <s:Int32>1</s:Int32>
-                    </Setter.Value>
-                </Setter>
-                <Setter Property="Panel.Background" TargetName="Bd" Value="{StaticResource BackgroundColour}"></Setter>
+                <Setter Property="Background" TargetName="Bd" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                <Setter Property="Visibility" TargetName="Indicator" Value="Visible" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" TargetName="Bd" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="UIElement.IsEnabled" Value="False">
+                <Setter Property="Opacity" TargetName="Bd" Value="0.45" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

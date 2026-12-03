@@ -99,7 +99,7 @@
             <TabItem Template="{StaticResource FancyTabItem}" Name="TitleTab" IsEnabled="{Binding TitleTabIsEnabled}">
                 <TabItem.Header>
                     <userControls1:TabHeaderControl x:Name="TitleTabText" Text="Title">
-                        <ContentControl Margin="2" Content="{StaticResource TitleSettings}" />
+                        <ContentControl Content="{StaticResource TitleSettings}" />
                     </userControls1:TabHeaderControl>
                 </TabItem.Header>
                 <userControls1:TitleTab x:Name="TitleTabUserControl" />
