@@ -99,8 +99,7 @@
                         </CheckBox>
                         <StackPanel Orientation="Horizontal"
                                     IsEnabled="{Binding ElementName=StampFontAsOutlineCheckBox, Path=IsChecked}">
-                            <Label Margin="5,0,5,0">-</Label>
-                            <Label Name="StampOutlineWidthLabel">Width:</Label>
+                            <Label Name="StampOutlineWidthLabel" Margin="16,0,0,0">Width:</Label>
                             <TextBox Text="{Binding CurrentProfile.Stamping.FontOutlineWidth}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}"
                                      VerticalAlignment="Center" Margin="5 0 0 0" Width="40" />
                         </StackPanel>
