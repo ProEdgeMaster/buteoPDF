@@ -14,15 +14,15 @@
     <SolidColorBrush x:Key="ControlMOSelectForeground" Color="#FF040404" />
 
     <SolidColorBrush x:Key="ControlDarkerBackground" Color="#FFC7C7C7" />
-    <SolidColorBrush x:Key="ControlDarkerBorderBrush" Color="#FFBEBEBE" />
+    <SolidColorBrush x:Key="ControlDarkerBorderBrush" Color="#FF7A7A7A" />
     <SolidColorBrush x:Key="ControlDefaultBackground" Color="#FFE1E1E1" />
-    <SolidColorBrush x:Key="ControlDefaultBorderBrush" Color="#FFAFAFAF" />
+    <SolidColorBrush x:Key="ControlDefaultBorderBrush" Color="#FF7A7A7A" />
     <SolidColorBrush x:Key="ControlBrightDefaultBackground" Color="#FFCDCDCD" />
-    <SolidColorBrush x:Key="ControlBrightDefaultBorderBrush" Color="#FFAFAFAF" />
+    <SolidColorBrush x:Key="ControlBrightDefaultBorderBrush" Color="#FF6E6E6E" />
     <SolidColorBrush x:Key="ControlDisabledBackground" Color="#FFB4B4B4" />
     <SolidColorBrush x:Key="ControlDisabledBorderBrush" Color="#FF8C8C8C" />
     <SolidColorBrush x:Key="ControlMouseOverBackground" Color="#FFD2D2D2" />
-    <SolidColorBrush x:Key="ControlMouseOverBorderBrush" Color="#FFBEBEBE" />
+    <SolidColorBrush x:Key="ControlMouseOverBorderBrush" Color="#FF5F5F5F" />
     <SolidColorBrush x:Key="ControlSelectedBackground" Color="#FFE0E0E0" />
     <SolidColorBrush x:Key="ControlSelectedBorderBrush" Color="#FFCCCCCC" />
     <SolidColorBrush x:Key="ControlSelectedMouseOverBackground" Color="Gainsboro" />
@@ -34,10 +34,10 @@
 
     <!-- Colourful theme  Colours -->
 
-    <SolidColorBrush x:Key="ControlPrimaryColourBackground" Color="#FF2084E8" />
-    <SolidColorBrush x:Key="ControlPrimaryColourBorderBrush" Color="#FF3294E8" />
-    <SolidColorBrush x:Key="ControlBrightPrimaryColourBackground" Color="#FF3296FA" />
-    <SolidColorBrush x:Key="ControlBrightPrimaryColourBorderBrush" Color="#FF50A4FA" />
+    <SolidColorBrush x:Key="ControlPrimaryColourBackground" Color="#FF1D6FCF" />
+    <SolidColorBrush x:Key="ControlPrimaryColourBorderBrush" Color="#FF1558A8" />
+    <SolidColorBrush x:Key="ControlBrightPrimaryColourBackground" Color="#FF1A62B8" />
+    <SolidColorBrush x:Key="ControlBrightPrimaryColourBorderBrush" Color="#FF1558A8" />
 
     <!-- Setup Stuff -->
 
@@ -46,11 +46,10 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle StrokeDashArray="1 2"
-                               StrokeThickness="1"
-                               Stroke="{StaticResource ControlBrightPrimaryColourBorderBrush}"
+                    <Rectangle StrokeThickness="2"
+                               Stroke="{DynamicResource ControlDefaultForeground}"
                                SnapsToDevicePixels="true"
-                               Margin="2" />
+                               Margin="1" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
