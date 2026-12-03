@@ -65,6 +65,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BackgroundAdder.cs" />
+    <Compile Include="DotNetExternalSignature.cs" />
     <Compile Include="Encrypter.cs" />
     <Compile Include="FontPathHelper.cs" />
     <Compile Include="PDFProcessor.cs" />
@@ -89,11 +90,14 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="itext7">
-      <Version>7.2.5</Version>
+    <PackageReference Include="itext">
+      <Version>9.8.1.1</Version>
     </PackageReference>
-    <PackageReference Include="itext7.commons">
-      <Version>7.2.5</Version>
+    <PackageReference Include="itext.commons">
+      <Version>9.8.1.1</Version>
+    </PackageReference>
+    <PackageReference Include="itext.bouncy-castle-adapter">
+      <Version>9.8.1.1</Version>
     </PackageReference>
     <PackageReference Include="NLog">
       <Version>5.1.4</Version>

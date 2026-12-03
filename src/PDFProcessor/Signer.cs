@@ -1,5 +1,8 @@
 ﻿using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Core.Settings.Enums;
+using iText.Bouncycastleconnector;
+using iText.Commons.Bouncycastle.Cert;
+using iText.Forms.Form.Element;
 using iText.Kernel.Colors;
 using iText.Kernel.Exceptions;
 using iText.Kernel.Font;
@@ -7,8 +10,6 @@ using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Signatures;
 using NLog;
-using Org.BouncyCastle.Crypto;
-using Org.BouncyCastle.Pkcs;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,7 +17,6 @@ using System.Linq;
 using System.Net;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using X509Certificate = Org.BouncyCastle.X509.X509Certificate;
 
 namespace clawSoft.clawPDF.PDFProcessing
 {
@@ -109,39 +109,36 @@ namespace clawSoft.clawPDF.PDFProcessing
 
         private IOcspClient BuildOcspClient()
         {
-            var verifier = new OCSPVerifier(null, null);
-            return new OcspClientBouncyCastle(verifier);
+            return new OcspClientBouncyCastle();
         }
 
+        /// <summary>
+        ///     Builds the signature appearance and the signer properties (iText 8/9 API: SignerProperties replaces
+        ///     PdfSignatureAppearance) and applies them to the signer.
+        /// </summary>
         private void BuildSignatureAppearance(PdfSigner signer, Signature signing, string signatureSubjectName)
         {
-            // Creating the appearance
-            PdfSignatureAppearance appearance = signer.GetSignatureAppearance();
-
-            appearance.SetRenderingMode(PdfSignatureAppearance.RenderingMode.DESCRIPTION);
-            appearance.SetReason(signing.SignReason);
-            appearance.SetContact(signing.SignContact);
-            appearance.SetLocation(signing.SignLocation);
-
             var signatureText = BuildSignatureText(signing, signatureSubjectName);
-
-            appearance.SetLayer2Text(signatureText);
 
             var fontPath = FontPathHelper.TryGetFontPath(FontPathHelper.DEFAULT_FONT_FILE);
             var font = PdfFontFactory.CreateFont(fontPath, PdfName.WinAnsiEncoding.GetValue());
-            appearance.SetLayer2Font(font);
 
-            var color = new DeviceRgb(0, 0, 0);
-            appearance.SetLayer2FontColor(color);
+            var appearance = new SignatureFieldAppearance(SignerProperties.IGNORED_ID);
+            appearance.SetContent(signatureText);
+            appearance.SetFont(font);
+            appearance.SetFontColor(new DeviceRgb(0, 0, 0));
 
             //if (!signing.FitTextToSignatureSize)
-            //    appearance.SetLayer2FontSize(signing.FontSize);
+            //    appearance.SetFontSize(signing.FontSize);
+
+            var properties = new SignerProperties()
+                .SetReason(signing.SignReason)
+                .SetContact(signing.SignContact)
+                .SetLocation(signing.SignLocation)
+                .SetSignatureAppearance(appearance);
 
             if (!signing.AllowMultiSigning)
-            {
-                signer.SetCertificationLevel(PdfSigner.CERTIFIED_FORM_FILLING_AND_ANNOTATIONS);
-                appearance.SetCertificate(signer.GetSignatureAppearance().GetCertificate());
-            }
+                properties.SetCertificationLevel(AccessPermissions.ANNOTATION_MODIFICATION);
 
             if (signing.DisplaySignatureInDocument)
             {
@@ -151,10 +148,11 @@ namespace clawSoft.clawPDF.PDFProcessing
                 var width = signing.RightX - left;
                 var height = signing.RightY - bottom;
 
-                var rect = new Rectangle(left, bottom, width, height);
-                appearance.SetPageRect(rect);
-                appearance.SetPageNumber(signPage);
+                properties.SetPageRect(new Rectangle(left, bottom, width, height));
+                properties.SetPageNumber(signPage);
             }
+
+            signer.SetSignerProperties(properties);
         }
 
         private ITSAClient BuildTimeServerClient(Signature signing)
@@ -169,71 +167,73 @@ namespace clawSoft.clawPDF.PDFProcessing
 
         private bool CertificateHasPrivateKey(string certificateFilename, string certificatePassword)
         {
-            var cert = new X509Certificate2(certificateFilename, certificatePassword);
-            if (cert.HasPrivateKey)
-                return true;
-            return false;
+            using (var cert = new X509Certificate2(certificateFilename, certificatePassword))
+            {
+                return cert.HasPrivateKey;
+            }
         }
 
         private void DoSignPdfFile(PdfSigner signer, Signature signing, JobPasswords jobPasswords)
         {
-            Pkcs12Store store = GetCertificateStore(signing.CertificateFile, jobPasswords.PdfSignaturePassword);
-            var certificateAlias = GetCertificateAlias(store);
-            var pk = GetPrivateKey(store, certificateAlias);
-
-            // Creating the signature
-            IExternalSignature pks = new PrivateKeySignature(pk, DigestAlgorithms.SHA512);
-            var chain = GetCertificateChain(store, certificateAlias).ToArray();
-            var ocspClient = BuildOcspClient();
-            var tsaClient = BuildTimeServerClient(signing);
-
-            var signatureSubjectName = chain.First().SubjectDN.ToString().Replace("CN=", "");
-
-            BuildSignatureAppearance(signer, signing, signatureSubjectName);
-
-            var cryptoStandard = PdfSigner.CryptoStandard.CADES;
-            signer.SignDetached(pks, chain, null, ocspClient, tsaClient, 0, cryptoStandard);
-        }
-
-        private string GetCertificateAlias(Pkcs12Store store)
-        {
-            foreach (string al in store.Aliases)
+            // The certificate is read with the .NET X509Certificate2; the private key never leaves the .NET crypto provider.
+            using (var certificate = new X509Certificate2(signing.CertificateFile, jobPasswords.PdfSignaturePassword))
             {
-                if (store.IsKeyEntry(al) && store.GetKey(al).Key.IsPrivate)
-                {
-                    return al;
-                }
-            }
+                var chain = BuildCertificateChain(certificate, signing.CertificateFile, jobPasswords.PdfSignaturePassword);
+                var pks = new DotNetExternalSignature(certificate, DIGEST_ALGORITHM);
+                var ocspClient = BuildOcspClient();
+                var tsaClient = BuildTimeServerClient(signing);
 
-            throw new CryptographicException("Could not find a private key in the certificate");
-        }
+                // Common name of the certificate (falls back to the whole subject if it has none)
+                var signatureSubjectName = certificate.GetNameInfo(X509NameType.SimpleName, false);
+                if (string.IsNullOrWhiteSpace(signatureSubjectName))
+                    signatureSubjectName = certificate.Subject.Replace("CN=", "");
 
-        private IList<X509Certificate> GetCertificateChain(Pkcs12Store store, string alias)
-        {
-            return store.GetCertificateChain(alias)
-                .Select(x => x.Certificate)
-                .ToList();
-        }
+                BuildSignatureAppearance(signer, signing, signatureSubjectName);
 
-        private Pkcs12Store GetCertificateStore(string certificateFile, string password)
-        {
-            using (var fsCert = new FileStream(certificateFile, FileMode.Open, FileAccess.Read))
-            {
-                return new Pkcs12Store(fsCert, password.ToCharArray());
+                var cryptoStandard = PdfSigner.CryptoStandard.CADES;
+                signer.SignDetached(pks, chain, null, ocspClient, tsaClient, 0, cryptoStandard);
             }
         }
 
-        private ICipherParameters GetPrivateKey(Pkcs12Store store, string alias)
+        private const string DIGEST_ALGORITHM = "SHA-512";
+
+        /// <summary>
+        ///     Chain of the signing certificate (leaf first): the certificates stored in the PKCS#12 file are used to
+        ///     complete it, without any revocation check (that is done by the OCSP / time server clients).
+        /// </summary>
+        private static IX509Certificate[] BuildCertificateChain(X509Certificate2 certificate, string file, string password)
         {
-            return store.GetKey(alias).Key;
+            var factory = BouncyCastleFactoryCreator.GetFactory();
+
+            var extra = new X509Certificate2Collection();
+            extra.Import(file, password, X509KeyStorageFlags.DefaultKeySet);
+
+            var chain = new X509Chain();
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.VerificationFlags = X509VerificationFlags.AllowUnknownCertificateAuthority;
+            chain.ChainPolicy.ExtraStore.AddRange(extra);
+            chain.Build(certificate);
+
+            var result = new List<IX509Certificate>();
+            foreach (var element in chain.ChainElements)
+                using (var stream = new MemoryStream(element.Certificate.RawData))
+                    result.Add(factory.CreateX509Certificate(stream));
+
+            if (result.Count == 0)
+                using (var stream = new MemoryStream(certificate.RawData))
+                    result.Add(factory.CreateX509Certificate(stream));
+
+            return result.ToArray();
         }
 
         private bool IsValidCertificatePassword(string certificateFilename, string certificatePassword)
         {
             try
             {
-                _ = new X509Certificate2(certificateFilename, certificatePassword);
-                return true;
+                using (new X509Certificate2(certificateFilename, certificatePassword))
+                {
+                    return true;
+                }
             }
             catch (CryptographicException)
             {
