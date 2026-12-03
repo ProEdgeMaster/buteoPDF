@@ -1,19 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
-using System.Windows.Interop;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
 using clawSoft.clawPDF.ViewModels;
+using Wpf.Ui.Appearance;
 
 namespace clawSoft.clawPDF.Views
 {
-    internal partial class ApplicationSettingsWindow : Window
+    internal partial class ApplicationSettingsWindow
     {
+        private readonly ApplicationTheme _fluentTheme;
+
         public ApplicationSettingsWindow()
         {
             InitializeComponent();
+            _fluentTheme = FluentWindowHelper.ApplyTheme(this);
         }
 
         public ApplicationSettingsWindow(ApplicationSettings applicationSettings,
@@ -57,8 +60,7 @@ namespace clawSoft.clawPDF.Views
 
         private void ApplicationSettingsWindow_OnLoaded(object sender, RoutedEventArgs e)
         {
-            IntPtr hWnd = new WindowInteropHelper(GetWindow(this)).EnsureHandle();
-            ThemeHelper.ChangeTitleBar(hWnd);
+            FluentWindowHelper.ApplyBackdrop(this, _fluentTheme);
 
             TranslationHelper.Instance.TranslatorInstance.Translate(this);
         }

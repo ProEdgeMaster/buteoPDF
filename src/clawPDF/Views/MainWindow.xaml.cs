@@ -8,8 +8,6 @@ using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
 using clawSoft.clawPDF.Shared.Helper.Logging;
 using Wpf.Ui.Appearance;
-using Wpf.Ui.Controls;
-using Wpf.Ui.Markup;
 
 namespace clawSoft.clawPDF.Views
 {
@@ -20,24 +18,9 @@ namespace clawSoft.clawPDF.Views
         public MainWindow()
         {
             // WPF UI (Fluent) resources are scoped to this window only; they must be merged before the XAML is loaded.
-            _fluentTheme = IsDarkThemeSelected() ? ApplicationTheme.Dark : ApplicationTheme.Light;
-            Resources.MergedDictionaries.Add(new ThemesDictionary { Theme = _fluentTheme });
-            Resources.MergedDictionaries.Add(new ControlsDictionary());
+            _fluentTheme = FluentWindowHelper.AddResources(this);
 
             InitializeComponent();
-        }
-
-        private static bool IsDarkThemeSelected()
-        {
-            switch (ThemeHelper.CurrentTheme)
-            {
-                case Core.Settings.Enums.Theme.Dark:
-                    return true;
-                case Core.Settings.Enums.Theme.System:
-                    return ThemeHelper.GetCurrentWindowsTheme() == ThemeHelper.WindowsTheme.Dark;
-                default:
-                    return false;
-            }
         }
 
         private void AppSettingsButton_OnClick(object sender, RoutedEventArgs e)
@@ -80,7 +63,7 @@ namespace clawSoft.clawPDF.Views
         private void MainWindow_OnLoaded(object sender, RoutedEventArgs e)
         {
             // Mica backdrop and the matching light/dark title bar
-            WindowBackgroundManager.UpdateBackground(this, _fluentTheme, WindowBackdropType.Mica);
+            FluentWindowHelper.ApplyBackdrop(this, _fluentTheme);
 
             TranslationHelper.Instance.TranslatorInstance.Translate(this);
             SetIconButtonNames();

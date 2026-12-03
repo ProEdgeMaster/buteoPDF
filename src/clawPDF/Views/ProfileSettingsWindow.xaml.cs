@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
-using System.Windows.Interop;
+using System.Windows.Automation;
 using clawSoft.clawPDF.Core.Actions;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Helper;
@@ -14,6 +14,7 @@ using clawSoft.clawPDF.Shared.Views.ActionControls;
 using clawSoft.clawPDF.Utilities.Tokens;
 using clawSoft.clawPDF.ViewModels;
 using clawSoft.clawPDF.Views.ActionControls;
+using Wpf.Ui.Appearance;
 
 namespace clawSoft.clawPDF.Views
 {
@@ -22,9 +23,12 @@ namespace clawSoft.clawPDF.Views
         private static readonly TranslationHelper TranslationHelper = TranslationHelper.Instance;
         private readonly TokenReplacer _tokenReplacer = TokenHelper.TokenReplacerWithPlaceHolders;
 
+        private readonly ApplicationTheme _fluentTheme;
+
         public ProfileSettingsWindow(clawPDFSettings settings)
         {
             InitializeComponent();
+            _fluentTheme = FluentWindowHelper.ApplyTheme(this);
             ViewModel = CreateViewModel(settings);
 
             ViewModel.ConversionProfilesView.CurrentChanged += OnConversionProfilesViewOnCurrentChanged;
@@ -156,14 +160,34 @@ namespace clawSoft.clawPDF.Views
 
         private void ProfileSettingsWindow_OnLoaded(object sender, RoutedEventArgs e)
         {
-            IntPtr hWnd = new WindowInteropHelper(GetWindow(this)).EnsureHandle();
-            ThemeHelper.ChangeTitleBar(hWnd);
+            FluentWindowHelper.ApplyBackdrop(this, _fluentTheme);
 
             TranslationHelper.TranslatorInstance.Translate(this);
+            SetProfileButtonNames();
 
             ViewModel.CurrentProfilePropertyChanged();
 
             ActionsTabUserControl.ViewModel.SelectFirstEnabledOrFirstAction();
+        }
+
+        /// <summary>
+        ///     The icon-only profile buttons need a text for screen readers and tooltips (WCAG 4.1.2).
+        /// </summary>
+        private void SetProfileButtonNames()
+        {
+            var translator = TranslationHelper.TranslatorInstance;
+            SetButtonName(RenameProfileButton,
+                translator.GetTranslation("ProfileSettingsWindow", "RenameProfileButtonName", "Rename profile"));
+            SetButtonName(AddProfileButton,
+                translator.GetTranslation("ProfileSettingsWindow", "AddProfileButtonName", "Add profile"));
+            SetButtonName(DeleteProfileButton,
+                translator.GetTranslation("ProfileSettingsWindow", "DeleteProfileButtonName", "Delete profile"));
+        }
+
+        private static void SetButtonName(System.Windows.Controls.Button button, string name)
+        {
+            AutomationProperties.SetName(button, name);
+            button.ToolTip = name;
         }
 
         private static bool QueryDiscardUnsavedChanges()

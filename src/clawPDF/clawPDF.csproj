@@ -163,6 +163,7 @@
     <Compile Include="Converter\GuidToProfileConverter.cs" />
     <Compile Include="Converter\IdentityConverter.cs" />
     <Compile Include="Exceptions\ManagePrintJobsException.cs" />
+    <Compile Include="Helper\FluentWindowHelper.cs" />
     <Compile Include="Helper\DataUpgrader.cs" />
     <Compile Include="Helper\DpiHelper.cs" />
     <Compile Include="Helper\DragAndDropHelper.cs" />
