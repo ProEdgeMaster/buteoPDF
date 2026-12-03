@@ -172,6 +172,12 @@ namespace clawSoft.clawPDF.PDFProcessing
                 AddEncryption(preProcessFile, pdfFile, profile, jobPasswords);
                 AddBackground(preProcessFile, pdfFile, profile, jobPasswords);
                 SignEncryptConvertAndWriteFile(preProcessFile, pdfFile, profile, jobPasswords);
+
+                // The original file was moved to the preprocess file and only the steps above write the output again.
+                // If none of them did (for example PDF/A without encryption, background or signature), restore it;
+                // otherwise the finally block below would delete the only copy of the document.
+                if (!File.Exists(pdfFile))
+                    File.Copy(preProcessFile, pdfFile);
             }
             finally
             {
@@ -263,9 +269,11 @@ namespace clawSoft.clawPDF.PDFProcessing
 
             Logger.Debug("Start processing of " + pdfFile);
 
-            if (!File.Exists(pdfFile))
+            // The signed output is written from the preprocess file; the output file itself does not exist yet when
+            // signing is the only step (it was moved to the preprocess file).
+            if (!File.Exists(preProcessFile))
             {
-                throw new ProcessingException("_file in PdfProcessor does not exist: " + pdfFile, 1);
+                throw new ProcessingException("_file in PdfProcessor does not exist: " + preProcessFile, 1);
             }
 
             const int retryCount = 5;
