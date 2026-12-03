@@ -325,7 +325,7 @@ namespace clawSoft.clawPDF.Helper
             pdfOCR24Profile.Guid = ProfileGuids.PDFOCR24_PROFILE_GUID;
 
             pdfOCR24Profile.OutputFormat = OutputFormat.PdfOCR24;
-            pdfOCR24Profile.OCRSettings.OCRLanguage = "eng+deu";
+            pdfOCR24Profile.OCRSettings.OCRLanguage = "por+eng";
             pdfOCR24Profile.PdfSettings.CompressColorAndGray.Enabled = true;
             pdfOCR24Profile.PdfSettings.CompressColorAndGray.Compression = CompressionColorAndGray.Automatic;
             pdfOCR24Profile.PdfSettings.CompressMonochrome.Enabled = true;
@@ -340,7 +340,7 @@ namespace clawSoft.clawPDF.Helper
             ocrTextProfile.Guid = ProfileGuids.OCRText_PROFILE_GUID;
 
             ocrTextProfile.OutputFormat = OutputFormat.OCRTxt;
-            ocrTextProfile.OCRSettings.OCRLanguage = "eng+deu";
+            ocrTextProfile.OCRSettings.OCRLanguage = "por+eng";
 
             SetDefaultProperties(ocrTextProfile, true);
             settings.ConversionProfiles.Add(ocrTextProfile);

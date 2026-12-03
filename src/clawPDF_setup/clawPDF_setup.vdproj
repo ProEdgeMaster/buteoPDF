@@ -93,6 +93,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_0F978724B3F646E1BE6D313CC26DC103"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_191D098448EE4FF89292EEF2F2816A41"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1717,6 +1723,26 @@
             {
             "SourcePath" = "8:..\\_Build\\Release\\tessdata\\fra.traineddata"
             "TargetName" = "8:fra.traineddata"
+            "Tag" = "8:"
+            "Folder" = "8:_CCCC55184D6D412FA13E5383B18703C9"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0F978724B3F646E1BE6D313CC26DC103"
+            {
+            "SourcePath" = "8:..\\_Build\\Release\\tessdata\\por.traineddata"
+            "TargetName" = "8:por.traineddata"
             "Tag" = "8:"
             "Folder" = "8:_CCCC55184D6D412FA13E5383B18703C9"
             "Condition" = "8:"
