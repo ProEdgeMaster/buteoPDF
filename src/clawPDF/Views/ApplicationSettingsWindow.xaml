@@ -15,7 +15,7 @@
         Icon="../clawPDF.ico"
         Background="{DynamicResource ApplicationBackgroundBrush}"
         ExtendsContentIntoTitleBar="True"
-        WindowBackdropType="Mica"
+        WindowBackdropType="None"
         WindowCornerPreference="Round"
         Foreground="{DynamicResource TextFillColorPrimaryBrush}"
         xmlns:viewModels="clr-namespace:clawSoft.clawPDF.ViewModels">
@@ -37,6 +37,20 @@
         </ResourceDictionary>
     </ui:FluentWindow.Resources>
     <Grid>
+        <!-- The tab pages set fixed heights (24) on text boxes and combo boxes; the Fluent padding would clip the text. -->
+        <Grid.Resources>
+            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Padding" Value="8,0" />
+            </Style>
+            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Padding" Value="8,0,0,0" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+        </Grid.Resources>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -103,6 +117,14 @@
             <ui:Button Name="CancelButton" DockPanel.Dock="Right" MinWidth="150" Height="40" Margin="10,0,0,0" Appearance="Secondary" IsCancel="True" TabIndex="0">Cancel</ui:Button>
             <ui:Button Name="SaveButton" DockPanel.Dock="Right" MinWidth="150" Height="40" Margin="10,0,0,0" Appearance="Primary" Click="SaveButton_Click"
                     TabIndex="1">
+                <ui:Button.ContentTemplate>
+                    <!-- The application theme sets a fixed TextBlock colour that does not reach inside control templates;
+                         the text colour chosen for the accent button is set here. -->
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+                    </DataTemplate>
+                </ui:Button.ContentTemplate>
                 Save
             </ui:Button>
         </DockPanel>

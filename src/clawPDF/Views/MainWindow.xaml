@@ -12,7 +12,7 @@
                  Closed="MainWindow_OnClose"
                  Icon="../clawPDF.ico"
                  ExtendsContentIntoTitleBar="True"
-                 WindowBackdropType="Mica"
+                 WindowBackdropType="None"
                  WindowCornerPreference="Round"
                  WindowStartupLocation="CenterScreen"
                  Background="{DynamicResource ApplicationBackgroundBrush}"
@@ -99,7 +99,16 @@
                            Appearance="Primary"
                            MinWidth="170" Height="44"
                            Icon="{ui:SymbolIcon DocumentEdit24}"
-                           Click="ProfileSettingsButton_OnClick" />
+                           Click="ProfileSettingsButton_OnClick">
+                    <ui:Button.ContentTemplate>
+                        <!-- The application theme sets a fixed TextBlock colour that does not reach inside control templates;
+                             the text colour chosen for the accent button is set here. -->
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+                        </DataTemplate>
+                    </ui:Button.ContentTemplate>
+                </ui:Button>
             </StackPanel>
         </Grid>
     </Grid>
