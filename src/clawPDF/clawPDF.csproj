@@ -323,6 +323,9 @@
     <None Include="languages\Portuguese %28Brazil%29.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="languages\Portuguese %28Portugal%29.ini">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="languages\Russian.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
