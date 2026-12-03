@@ -318,19 +318,31 @@ namespace clawSoft.clawPDF.PDFProcessing
             using (PdfWriter pdfWriter = new PdfWriter(docContext.TempFileName))
             {
                 var signer = new PdfSigner(pdfReader, pdfWriter, new StampingProperties().PreserveEncryption().UseAppendMode());
-                using (signer.GetDocument())
+                try
                 {
+                    new Signer().SignPdfFile(signer, profile, jobPasswords);
+                }
+                catch (ProcessingException)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    // An unexpected failure must never end with an unsigned or damaged file and no error.
+                    Logger.Error(ex, "Unexpected error while signing the document.");
+                    throw new ProcessingException(
+                        ex.GetType() + " while signing:" + Environment.NewLine + ex.Message, 12999);
+                }
+                finally
+                {
+                    // Closing the document after a successful signature may fail harmlessly; it must not hide the result.
                     try
                     {
-                        new Signer().SignPdfFile(signer, profile, jobPasswords);
-                    }
-                    catch (ProcessingException)
-                    {
-                        throw;
+                        signer.GetDocument().Close();
                     }
                     catch (Exception ex)
                     {
-                        Logger.Warn($"Could not close iText pdf stamper.\r\n{ex}");
+                        Logger.Warn("Could not close the iText pdf document: " + ex);
                     }
                 }
             }
