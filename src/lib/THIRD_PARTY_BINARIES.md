@@ -1,6 +1,6 @@
 # Third-party binaries
 
-Binary files that are stored in this repository (via Git LFS) and not built from source here.
+Binary files that are stored in this repository (as regular files, not Git LFS) and not built from source here.
 Update this file whenever one of them is replaced.
 
 ## Ghostscript 10.08.0

@@ -167,7 +167,7 @@ powershell -File src\clawPDF_setup_wix\Build-Msi.ps1
 
 The file list (`Files.wxs`) is generated from the build output by `Update-WixFiles.ps1`; the MSI is written to `src\_MSI`. The older Visual Studio installer project (`src\clawPDF_setup`) is not maintained.
 
-Large binaries (Ghostscript, OCR data) are stored with Git LFS; see [`src/lib/THIRD_PARTY_BINARIES.md`](src/lib/THIRD_PARTY_BINARIES.md) for their origin and checksums.
+The Ghostscript DLLs and the OCR data are regular files in the repository (the repository is a GitHub fork, which cannot store new Git LFS objects); see [`src/lib/THIRD_PARTY_BINARIES.md`](src/lib/THIRD_PARTY_BINARIES.md) for their origin and checksums.
 
 # Third-party
 
