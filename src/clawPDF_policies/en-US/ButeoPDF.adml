@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources revision="1.0" schemaVersion="1.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>ButeoPDF</displayName>
+  <description>Group Policy settings for ButeoPDF</description>
+  <resources>
+    <stringTable>
+      <string id="SUPPORTED_ButeoPDF_0_9_4">ButeoPDF 0.9.4 or later</string>
+      <string id="Cat_ButeoPDF">ButeoPDF</string>
+      <string id="Cat_General">Application</string>
+      <string id="Cat_Security">Security restrictions</string>
+      <string id="Cat_Output">Output and compliance</string>
+      <string id="Language">Interface language</string>
+      <string id="Language_Explain">Sets the interface language for all users. Enter the name of a language file of the application, for example: English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each user chooses the language.</string>
+      <string id="Theme">Appearance (theme)</string>
+      <string id="Theme_Explain">Sets the colour theme of the application windows. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each user chooses the theme.</string>
+      <string id="Theme_System">Follow Windows</string>
+      <string id="Theme_Light">Light</string>
+      <string id="Theme_Dark">Dark</string>
+      <string id="LoggingLevel">Logging level</string>
+      <string id="LoggingLevel_Explain">Sets how much detail the application writes to its log file. Use Debug or Trace only while troubleshooting: the log can then contain file names and document titles. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the user can change the level on the Debug tab.</string>
+      <string id="LoggingLevel_Off">Off</string>
+      <string id="LoggingLevel_Fatal">Fatal</string>
+      <string id="LoggingLevel_Error">Error (default)</string>
+      <string id="LoggingLevel_Warn">Warning</string>
+      <string id="LoggingLevel_Info">Information</string>
+      <string id="LoggingLevel_Debug">Debug</string>
+      <string id="LoggingLevel_Trace">Trace (very detailed)</string>
+      <string id="AskSwitchDefaultPrinter">Ask before changing the default printer</string>
+      <string id="AskSwitchDefaultPrinter_Explain">Enabled: the application asks before it temporarily changes the default printer to convert a file. Disabled: it changes the default printer without asking. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you do not configure this policy, the user decides.</string>
+      <string id="PrinterDialogTopMost">Keep the print dialog on top of other windows</string>
+      <string id="PrinterDialogTopMost_Explain">Enabled: the print dialog is always shown above other windows, so it is not hidden behind the program that started the print job. Disabled: it behaves like a normal window. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you do not configure this policy, the user decides.</string>
+      <string id="DisableScripting">Disable post-conversion scripts</string>
+      <string id="DisableScripting_Explain">Enabled: the "Run script" action is removed and no script is started after a conversion, even if a profile asks for it. This blocks a user-defined program from running with the user's rights. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="DisableCustomGhostscriptParameters">Disable custom Ghostscript parameters</string>
+      <string id="DisableCustomGhostscriptParameters_Explain">Enabled: additional Ghostscript command-line parameters stored in profiles are cleared and ignored. Free-form parameters can change how documents are processed and can be used to read or write files. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="DisableFtp">Disable upload by FTP</string>
+      <string id="DisableFtp_Explain">Enabled: the "Upload by FTP" action is removed and documents are never sent by FTP. FTP sends data and passwords without encryption. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="DisableSmtp">Disable sending by e-mail (SMTP)</string>
+      <string id="DisableSmtp_Explain">Enabled: the "Send by e-mail (SMTP)" action is removed and documents are never sent directly to an SMTP server. This also prevents SMTP account passwords from being stored in profiles. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="DisableEmailClient">Disable opening the e-mail program</string>
+      <string id="DisableEmailClient_Explain">Enabled: the "Open e-mail program" action is removed and the application never starts the e-mail client with the document attached. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="LockProfileManagement">Prevent users from adding, renaming or deleting profiles</string>
+      <string id="LockProfileManagement_Explain">Enabled: the buttons to add, rename and delete conversion profiles are disabled. Combine this with the other policies to give users a fixed set of profiles. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="OutputFolder">Mandatory output folder</string>
+      <string id="OutputFolder_Explain">Every document is saved automatically in this folder; the save dialog is skipped and the profile's own folder is replaced. You can use environment variables such as %USERPROFILE% or %USERNAME%, and a network path such as \\server\share\%USERNAME%. The folder must exist and users need write permission on it. Do not store passwords in this path. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each profile uses its own folder.</string>
+      <string id="OutputFormat">Mandatory output format</string>
+      <string id="OutputFormat_Explain">All conversion profiles produce this format, for example PDF/A for long-term archiving. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each profile uses its own format.</string>
+      <string id="OutputFormat_Pdf">PDF</string>
+      <string id="OutputFormat_PdfA1B">PDF/A-1b (archive)</string>
+      <string id="OutputFormat_PdfA2B">PDF/A-2b (archive)</string>
+      <string id="OutputFormat_PdfA3B">PDF/A-3b (archive)</string>
+      <string id="OutputFormat_PdfX">PDF/X (print)</string>
+      <string id="OutputFormat_PdfOCR24">PDF with OCR (RGB)</string>
+      <string id="OutputFormat_Jpeg">JPEG</string>
+      <string id="OutputFormat_Png">PNG</string>
+      <string id="OutputFormat_Tif">TIFF</string>
+      <string id="OcrLanguage">Text recognition (OCR) language</string>
+      <string id="OcrLanguage_Explain">Sets the language used for text recognition. Use the Tesseract language codes of the installed data files, joined with a plus sign, for example: por+eng (Portuguese and English), eng, spa, fra. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each profile uses its own language.</string>
+      <string id="DisableOpenViewer">Do not open the document after conversion</string>
+      <string id="DisableOpenViewer_Explain">Enabled: the converted document is not opened in the default viewer. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="Language"><textBox refId="LanguageValue"><label>Language name:</label></textBox></presentation>
+      <presentation id="Theme"><dropdownList refId="ThemeValue" noSort="true" defaultItem="0">Theme:</dropdownList></presentation>
+      <presentation id="LoggingLevel"><dropdownList refId="LoggingLevelValue" noSort="true" defaultItem="0">Level:</dropdownList></presentation>
+      <presentation id="OutputFolder"><textBox refId="OutputFolderValue"><label>Folder:</label></textBox></presentation>
+      <presentation id="OutputFormat"><dropdownList refId="OutputFormatValue" noSort="true" defaultItem="0">Format:</dropdownList></presentation>
+      <presentation id="OcrLanguage"><textBox refId="OcrLanguageValue"><label>Language codes:</label></textBox></presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

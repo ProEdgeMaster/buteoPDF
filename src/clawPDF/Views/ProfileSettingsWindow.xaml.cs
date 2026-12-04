@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using clawSoft.clawPDF.Core.Actions;
+using clawSoft.clawPDF.Core.Policies;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
@@ -76,10 +77,17 @@ namespace clawSoft.clawPDF.Views
             AddAction(new CoverActionControl());
             AddAction(new AttachmentActionControl());
             AddAction(new PrintActionControl());
-            AddAction(new EmailClientActionControl());
-            AddAction(new EmailSmtpActionControl());
-            AddAction(new ScriptActionControl());
-            AddAction(new FtpActionControl(_tokenReplacer));
+            var policies = PolicyManager.Current;
+
+            // features switched off by Group Policy are not offered at all
+            if (!policies.IsFeatureDisabled(PolicyNames.DisableEmailClient))
+                AddAction(new EmailClientActionControl());
+            if (!policies.IsFeatureDisabled(PolicyNames.DisableSmtp))
+                AddAction(new EmailSmtpActionControl());
+            if (!policies.IsFeatureDisabled(PolicyNames.DisableScripting))
+                AddAction(new ScriptActionControl());
+            if (!policies.IsFeatureDisabled(PolicyNames.DisableFtp))
+                AddAction(new FtpActionControl(_tokenReplacer));
         }
 
         private void AddAction(ActionControl action)
@@ -164,6 +172,10 @@ namespace clawSoft.clawPDF.Views
 
             TranslationHelper.TranslatorInstance.Translate(this);
             SetProfileButtonNames();
+
+            PolicyUiHelper.LockIfManaged(ProfileManagement, PolicyNames.LockProfileManagement);
+            PolicyUiHelper.LockIfManaged(AutosaveTabUserControl, PolicyNames.OutputFolder);
+            PolicyUiHelper.LockIfManaged(OCRTabUserControl, PolicyNames.OcrLanguage);
 
             ViewModel.CurrentProfilePropertyChanged();
 

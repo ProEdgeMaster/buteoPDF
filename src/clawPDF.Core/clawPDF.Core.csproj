@@ -73,6 +73,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Actions\ActionResult.cs" />
+    <Compile Include="Policies\PolicyManager.cs" />
+    <Compile Include="Policies\PolicyNames.cs" />
     <Compile Include="Actions\EMailClientAction.cs" />
     <Compile Include="Actions\FtpAction.cs" />
     <Compile Include="Actions\ICheckable.cs" />

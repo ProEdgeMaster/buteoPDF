@@ -1,4 +1,5 @@
 using System;
+using clawSoft.clawPDF.Core.Policies;
 using System.Threading;
 using clawSoft.clawPDF.Core.Actions;
 using clawSoft.clawPDF.Core.Helper;
@@ -155,6 +156,9 @@ namespace clawSoft.clawPDF.Workflow
 
             if (Cancel)
                 return;
+
+            // Group Policy is enforced again here: the profile may come from the print dialog, COM or the command line
+            PolicyManager.Current.ApplyTo(Job.Profile);
 
             var preCheck = ProfileChecker.ProfileCheck(Job.Profile);
             if (!EvaluateActionResult(preCheck))

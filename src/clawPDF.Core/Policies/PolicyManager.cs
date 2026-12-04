@@ -1,0 +1,198 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using clawSoft.clawPDF.Core.Settings;
+using clawSoft.clawPDF.Core.Settings.Enums;
+using Microsoft.Win32;
+using NLog;
+
+namespace clawSoft.clawPDF.Core.Policies
+{
+    /// <summary>
+    ///     Reads the Group Policy settings of ButeoPDF and applies them to the settings objects.
+    ///     Policies live under SOFTWARE\Policies\ButeoPDF; the computer policy (HKLM) wins over the user policy (HKCU).
+    ///     Policies are only ever read: nothing here writes to a policy key.
+    /// </summary>
+    public class PolicyManager
+    {
+        /// <summary>Registry key (below HKLM and HKCU) written by the Group Policy templates.</summary>
+        public const string PolicyKey = @"SOFTWARE\Policies\ButeoPDF";
+
+        private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+        private readonly Func<string, object> _reader;
+
+        /// <summary>Creates a manager that reads from the registry.</summary>
+        public PolicyManager() : this(name => ReadFromRegistry(PolicyKey, name))
+        {
+        }
+
+        /// <summary>Creates a manager that reads from another registry key (used by the tests).</summary>
+        public PolicyManager(string policyKey) : this(name => ReadFromRegistry(policyKey, name))
+        {
+        }
+
+        /// <summary>Creates a manager with a custom value source (used by the tests).</summary>
+        public PolicyManager(Func<string, object> reader)
+        {
+            _reader = reader;
+        }
+
+        /// <summary>The manager used by the application.</summary>
+        public static PolicyManager Current { get; } = new PolicyManager();
+
+        /// <summary>True if at least one policy is configured for this computer or user.</summary>
+        public bool AnyPolicyConfigured
+        {
+            get
+            {
+                foreach (var name in PolicyNames.All)
+                    if (_reader(name) != null)
+                        return true;
+                return false;
+            }
+        }
+
+        private static object ReadFromRegistry(string policyKey, string name)
+        {
+            // computer policy first, then user policy
+            foreach (var hive in new[] { RegistryHive.LocalMachine, RegistryHive.CurrentUser })
+                try
+                {
+                    using (var baseKey = RegistryKey.OpenBaseKey(hive, RegistryView.Registry64))
+                    using (var key = baseKey.OpenSubKey(policyKey))
+                    {
+                        var value = key?.GetValue(name);
+                        if (value != null) return value;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.Warn(ex, "Could not read policy {0} from {1}", name, hive);
+                }
+
+            return null;
+        }
+
+        /// <summary>True if the policy is configured (and therefore managed by the organisation).</summary>
+        public bool IsManaged(string name)
+        {
+            return _reader(name) != null;
+        }
+
+        /// <summary>Reads a text policy. Empty values count as not configured.</summary>
+        public bool TryGetString(string name, out string value)
+        {
+            value = null;
+            var raw = _reader(name);
+            if (raw == null) return false;
+
+            var text = Convert.ToString(raw, CultureInfo.InvariantCulture)?.Trim();
+            if (string.IsNullOrEmpty(text)) return false;
+
+            value = Environment.ExpandEnvironmentVariables(text);
+            return true;
+        }
+
+        /// <summary>Reads a DWORD policy as a boolean (0 = false, anything else = true).</summary>
+        public bool TryGetBool(string name, out bool value)
+        {
+            value = false;
+            var raw = _reader(name);
+            if (raw == null) return false;
+
+            try
+            {
+                value = Convert.ToInt32(raw, CultureInfo.InvariantCulture) != 0;
+                return true;
+            }
+            catch (Exception ex) when (ex is FormatException || ex is InvalidCastException || ex is OverflowException)
+            {
+                Logger.Warn("Policy {0} has an invalid value and is ignored", name);
+                return false;
+            }
+        }
+
+        /// <summary>True if the policy switches a feature off.</summary>
+        public bool IsFeatureDisabled(string name)
+        {
+            return TryGetBool(name, out var disabled) && disabled;
+        }
+
+        /// <summary>Applies the application-wide policies.</summary>
+        public void ApplyTo(ApplicationSettings settings)
+        {
+            if (settings == null) return;
+
+            if (TryGetString(PolicyNames.Language, out var language))
+                settings.Language = language;
+
+            if (TryGetEnum<Theme>(PolicyNames.Theme, out var theme))
+                settings.Theme = theme;
+
+            if (TryGetEnum<LoggingLevel>(PolicyNames.LoggingLevel, out var level))
+                settings.LoggingLevel = level;
+
+            if (TryGetBool(PolicyNames.AskSwitchDefaultPrinter, out var ask))
+                settings.AskSwitchDefaultPrinter = ask;
+
+            if (TryGetBool(PolicyNames.PrinterDialogTopMost, out var topMost))
+                settings.PrinterDialogTopMost = topMost;
+        }
+
+        /// <summary>Applies the conversion policies to one profile.</summary>
+        public void ApplyTo(ConversionProfile profile)
+        {
+            if (profile == null) return;
+
+            if (IsFeatureDisabled(PolicyNames.DisableScripting)) profile.Scripting.Enabled = false;
+            if (IsFeatureDisabled(PolicyNames.DisableFtp)) profile.Ftp.Enabled = false;
+            if (IsFeatureDisabled(PolicyNames.DisableSmtp)) profile.EmailSmtp.Enabled = false;
+            if (IsFeatureDisabled(PolicyNames.DisableEmailClient)) profile.EmailClient.Enabled = false;
+            if (IsFeatureDisabled(PolicyNames.DisableOpenViewer)) profile.OpenViewer = false;
+            if (IsFeatureDisabled(PolicyNames.DisableCustomGhostscriptParameters))
+                profile.Ghostscript.AdditionalGsParameters = "";
+
+            if (TryGetString(PolicyNames.OutputFolder, out var folder))
+            {
+                profile.AutoSave.Enabled = true;
+                profile.AutoSave.TargetDirectory = folder;
+            }
+
+            if (TryGetEnum<OutputFormat>(PolicyNames.OutputFormat, out var format))
+                profile.OutputFormat = format;
+
+            if (TryGetString(PolicyNames.OcrLanguage, out var ocrLanguage))
+                profile.OCRSettings.OCRLanguage = ocrLanguage;
+        }
+
+        /// <summary>Applies all policies to the complete settings.</summary>
+        public void ApplyTo(clawPDFSettings settings)
+        {
+            if (settings == null) return;
+
+            ApplyTo(settings.ApplicationSettings);
+            foreach (var profile in settings.ConversionProfiles) ApplyTo(profile);
+        }
+
+        private bool TryGetEnum<T>(string name, out T value) where T : struct
+        {
+            value = default(T);
+            if (!TryGetString(name, out var text)) return false;
+
+            if (Enum.TryParse(text, true, out value) && Enum.IsDefined(typeof(T), value)) return true;
+
+            Logger.Warn("Policy {0} has the unknown value '{1}' and is ignored", name, text);
+            return false;
+        }
+
+        /// <summary>Names of the policies that are currently configured (for the log).</summary>
+        public IList<string> ConfiguredPolicies()
+        {
+            var list = new List<string>();
+            foreach (var name in PolicyNames.All)
+                if (_reader(name) != null)
+                    list.Add(name);
+            return list;
+        }
+    }
+}

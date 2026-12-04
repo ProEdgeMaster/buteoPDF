@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources revision="1.0" schemaVersion="1.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>ButeoPDF</displayName>
+  <description>Definições de Política de Grupo do ButeoPDF</description>
+  <resources>
+    <stringTable>
+      <string id="SUPPORTED_ButeoPDF_0_9_4">ButeoPDF 0.9.4 ou posterior</string>
+      <string id="Cat_ButeoPDF">ButeoPDF</string>
+      <string id="Cat_General">Aplicação</string>
+      <string id="Cat_Security">Restrições de segurança</string>
+      <string id="Cat_Output">Saída e conformidade</string>
+      <string id="Language">Idioma da interface</string>
+      <string id="Language_Explain">Define o idioma da interface para todos os utilizadores. Indique o nome de um ficheiro de idioma da aplicação, por exemplo: English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada utilizador escolhe o idioma.</string>
+      <string id="Theme">Aspeto (tema)</string>
+      <string id="Theme_Explain">Define o tema de cores das janelas da aplicação. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada utilizador escolhe o tema.</string>
+      <string id="Theme_System">Seguir o Windows</string>
+      <string id="Theme_Light">Claro</string>
+      <string id="Theme_Dark">Escuro</string>
+      <string id="LoggingLevel">Nível de registo</string>
+      <string id="LoggingLevel_Explain">Define o detalhe que a aplicação escreve no ficheiro de registo. Use Depuração ou Rastreio apenas na resolução de problemas: o registo passa a poder conter nomes de ficheiros e títulos de documentos. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, o utilizador pode alterar o nível no separador Depuração.</string>
+      <string id="LoggingLevel_Off">Desligado</string>
+      <string id="LoggingLevel_Fatal">Fatal</string>
+      <string id="LoggingLevel_Error">Erro (predefinição)</string>
+      <string id="LoggingLevel_Warn">Aviso</string>
+      <string id="LoggingLevel_Info">Informação</string>
+      <string id="LoggingLevel_Debug">Depuração</string>
+      <string id="LoggingLevel_Trace">Rastreio (muito detalhado)</string>
+      <string id="AskSwitchDefaultPrinter">Perguntar antes de mudar a impressora predefinida</string>
+      <string id="AskSwitchDefaultPrinter_Explain">Ativada: a aplicação pergunta antes de mudar temporariamente a impressora predefinida para converter um ficheiro. Desativada: muda a impressora predefinida sem perguntar. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se não configurar esta política, o utilizador decide.</string>
+      <string id="PrinterDialogTopMost">Manter a janela de impressão por cima das outras</string>
+      <string id="PrinterDialogTopMost_Explain">Ativada: a janela de impressão aparece sempre por cima das outras, para não ficar escondida atrás do programa que iniciou a impressão. Desativada: comporta-se como uma janela normal. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se não configurar esta política, o utilizador decide.</string>
+      <string id="DisableScripting">Desativar scripts após a conversão</string>
+      <string id="DisableScripting_Explain">Ativada: a ação "Executar script" é removida e nenhum script é iniciado após uma conversão, mesmo que um perfil o peça. Impede que um programa definido pelo utilizador seja executado com os direitos desse utilizador. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="DisableCustomGhostscriptParameters">Desativar parâmetros Ghostscript personalizados</string>
+      <string id="DisableCustomGhostscriptParameters_Explain">Ativada: os parâmetros adicionais de linha de comandos do Ghostscript guardados nos perfis são apagados e ignorados. Parâmetros livres podem alterar o processamento dos documentos e permitir ler ou escrever ficheiros. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="DisableFtp">Desativar o envio por FTP</string>
+      <string id="DisableFtp_Explain">Ativada: a ação "Enviar por FTP" é removida e os documentos nunca são enviados por FTP. O FTP envia dados e palavras-passe sem cifragem. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="DisableSmtp">Desativar o envio por e-mail (SMTP)</string>
+      <string id="DisableSmtp_Explain">Ativada: a ação "Enviar por e-mail (SMTP)" é removida e os documentos nunca são enviados diretamente para um servidor SMTP. Isto também impede que palavras-passe de contas SMTP fiquem guardadas nos perfis. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="DisableEmailClient">Desativar a abertura do programa de e-mail</string>
+      <string id="DisableEmailClient_Explain">Ativada: a ação "Abrir programa de e-mail" é removida e a aplicação nunca inicia o cliente de e-mail com o documento anexado. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="LockProfileManagement">Impedir que os utilizadores adicionem, mudem o nome ou eliminem perfis</string>
+      <string id="LockProfileManagement_Explain">Ativada: os botões para adicionar, mudar o nome e eliminar perfis de conversão ficam desativados. Combine com as outras políticas para dar aos utilizadores um conjunto fixo de perfis. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="OutputFolder">Pasta de saída obrigatória</string>
+      <string id="OutputFolder_Explain">Todos os documentos são guardados automaticamente nesta pasta; o diálogo de gravação é ignorado e a pasta do próprio perfil é substituída. Pode usar variáveis de ambiente como %USERPROFILE% ou %USERNAME% e um caminho de rede como \\servidor\partilha\%USERNAME%. A pasta tem de existir e os utilizadores precisam de permissão de escrita. Não coloque palavras-passe neste caminho. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada perfil usa a sua pasta.</string>
+      <string id="OutputFormat">Formato de saída obrigatório</string>
+      <string id="OutputFormat_Explain">Todos os perfis de conversão produzem este formato, por exemplo PDF/A para arquivo de longa duração. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada perfil usa o seu formato.</string>
+      <string id="OutputFormat_Pdf">PDF</string>
+      <string id="OutputFormat_PdfA1B">PDF/A-1b (arquivo)</string>
+      <string id="OutputFormat_PdfA2B">PDF/A-2b (arquivo)</string>
+      <string id="OutputFormat_PdfA3B">PDF/A-3b (arquivo)</string>
+      <string id="OutputFormat_PdfX">PDF/X (impressão)</string>
+      <string id="OutputFormat_PdfOCR24">PDF com OCR (RGB)</string>
+      <string id="OutputFormat_Jpeg">JPEG</string>
+      <string id="OutputFormat_Png">PNG</string>
+      <string id="OutputFormat_Tif">TIFF</string>
+      <string id="OcrLanguage">Idioma do reconhecimento de texto (OCR)</string>
+      <string id="OcrLanguage_Explain">Define o idioma usado no reconhecimento de texto. Use os códigos de idioma do Tesseract dos ficheiros de dados instalados, unidos por um sinal de mais, por exemplo: por+eng (português e inglês), eng, spa, fra. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada perfil usa o seu idioma.</string>
+      <string id="DisableOpenViewer">Não abrir o documento após a conversão</string>
+      <string id="DisableOpenViewer_Explain">Ativada: o documento convertido não é aberto no visualizador predefinido. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="Language"><textBox refId="LanguageValue"><label>Nome do idioma:</label></textBox></presentation>
+      <presentation id="Theme"><dropdownList refId="ThemeValue" noSort="true" defaultItem="0">Tema:</dropdownList></presentation>
+      <presentation id="LoggingLevel"><dropdownList refId="LoggingLevelValue" noSort="true" defaultItem="0">Nível:</dropdownList></presentation>
+      <presentation id="OutputFolder"><textBox refId="OutputFolderValue"><label>Pasta:</label></textBox></presentation>
+      <presentation id="OutputFormat"><dropdownList refId="OutputFormatValue" noSort="true" defaultItem="0">Formato:</dropdownList></presentation>
+      <presentation id="OcrLanguage"><textBox refId="OcrLanguageValue"><label>Códigos de idioma:</label></textBox></presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

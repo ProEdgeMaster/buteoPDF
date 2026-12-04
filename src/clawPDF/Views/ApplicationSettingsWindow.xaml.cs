@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
+using clawSoft.clawPDF.Core.Policies;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
@@ -63,6 +64,13 @@ namespace clawSoft.clawPDF.Views
             FluentWindowHelper.ApplyBackdrop(this, _fluentTheme);
 
             TranslationHelper.Instance.TranslatorInstance.Translate(this);
+
+            // settings set by Group Policy cannot be changed here
+            PolicyUiHelper.LockIfManaged(GeneralTabUserControl.LanguageBox, PolicyNames.Language);
+            PolicyUiHelper.LockIfManaged(GeneralTabUserControl.ChangeThemeComboBox, PolicyNames.Theme);
+            PolicyUiHelper.LockIfManaged(GeneralTabUserControl.ChangeDefaultPrinterComboBox, PolicyNames.AskSwitchDefaultPrinter);
+            PolicyUiHelper.LockIfManaged(GeneralTabUserControl.ChangePrinterDialogTopMostComboBox, PolicyNames.PrinterDialogTopMost);
+            PolicyUiHelper.LockIfManaged(DebugTabUserControl.LoggingLevelComboBox, PolicyNames.LoggingLevel);
         }
 
         private void ApplicationSettingsWindow_OnClosed(object sender, EventArgs e)

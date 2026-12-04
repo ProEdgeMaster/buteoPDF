@@ -1,4 +1,5 @@
 using System;
+using clawSoft.clawPDF.Core.Policies;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -79,6 +80,9 @@ namespace clawSoft.clawPDF.Helper
                     _settings.ApplicationSettings.Language = Path.GetFileNameWithoutExtension(language.FileName);
             }
 
+            // Group Policy always wins over what the user stored
+            ApplyPolicies(_settings);
+
             var applicationLanguage = Settings.ApplicationSettings.Language;
 
             TranslationHelper.Instance.InitTranslator(applicationLanguage);
@@ -90,6 +94,16 @@ namespace clawSoft.clawPDF.Helper
                 _logger.Trace("Profiles:");
                 foreach (var conversionProfile in _settings.ConversionProfiles) _logger.Trace(conversionProfile.Name);
             }
+        }
+
+        private static void ApplyPolicies(clawPDFSettings settings)
+        {
+            var policies = PolicyManager.Current;
+            var configured = policies.ConfiguredPolicies();
+            if (configured.Count == 0) return;
+
+            _logger.Info("Group Policy is active for: {0}", string.Join(", ", configured));
+            policies.ApplyTo(settings);
         }
 
         private static void CheckTitleReplacement()
@@ -172,6 +186,9 @@ namespace clawSoft.clawPDF.Helper
                 throw new NullReferenceException("The settings have not been loaded before");
 
             CheckGuids();
+
+            // managed values are never stored with a user change
+            ApplyPolicies(_settings);
 
             _logger.Debug("Saving settings");
             _settings.SaveData("");
