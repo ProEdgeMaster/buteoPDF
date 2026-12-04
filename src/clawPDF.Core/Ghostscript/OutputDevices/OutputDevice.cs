@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -78,6 +78,7 @@ namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
 
             parameters.Add("-dNOPAUSE");
             parameters.Add("-dBATCH");
+            parameters.Add("-dSAFER");
 
             if (!HasValidExtension(Job.OutputFilenameTemplate, Job.Profile.OutputFormat))
                 MakeValidExtension(Job.OutputFilenameTemplate, Job.Profile.OutputFormat);
