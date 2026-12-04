@@ -126,7 +126,9 @@
     <Compile Include="Jobs\SourceFileInfo.cs" />
     <Compile Include="Jobs\TitleReplacer.cs" />
     <Compile Include="OutputFormatHelper.cs" />
+    <Compile Include="Helper\ImportReviewer.cs" />
     <Compile Include="Printer\PortType.cs" />
+    <Compile Include="Helper\SecretsRemover.cs" />
     <Compile Include="Printer\PrinterPort.cs" />
     <Compile Include="Printer\PrinterPortReader.cs" />
     <Compile Include="Helper\ProfileChecker.cs" />

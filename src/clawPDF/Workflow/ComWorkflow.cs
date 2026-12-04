@@ -42,6 +42,14 @@ namespace clawSoft.clawPDF.Workflow
             return true;
         }
 
+        protected override bool QueryTimeServerPassword()
+        {
+            Job.Passwords.PdfTimeServerLoginName = Job.Profile.PdfSettings.Signature.TimeServerLoginName;
+            Job.Passwords.PdfTimeServerPassword = Job.Profile.PdfSettings.Signature.TimeServerPassword;
+
+            return true;
+        }
+
         protected override bool QueryEmailSmtpPassword()
         {
             Job.Passwords.SmtpPassword = Job.Profile.EmailSmtp.Password;

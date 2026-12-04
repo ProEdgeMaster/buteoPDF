@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Windows;
+using System.Linq;
+using clawSoft.clawPDF.Core.Helper;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
@@ -116,8 +118,20 @@ namespace clawSoft.clawPDF.Views.UserControls
             if (saveFileDialog.ShowDialog() != true)
                 return;
 
+            // The file is meant to be copied to other computers: it never carries passwords, not even protected ones.
+            var export = SettingsHelper.Settings.Copy();
+            SecretsRemover.RemoveSecrets(export);
+
             var ini = new IniStorage(Encoding.UTF8);
-            SettingsHelper.Settings.SaveData(ini, saveFileDialog.FileName);
+            export.SaveData(ini, saveFileDialog.FileName);
+
+            MessageWindow.ShowTopMost(
+                TranslationHelper.Instance.TranslatorInstance.GetTranslation("ApplicationSettingsWindow",
+                    "ExportWithoutPasswords",
+                    "The settings were exported without any passwords. Where a password is needed, ButeoPDF asks for it when the document is converted."),
+                TranslationHelper.Instance.TranslatorInstance.GetTranslation("ApplicationSettingsWindow",
+                    "ExportDone", "Settings exported"),
+                MessageWindowButtons.OK, MessageWindowIcon.Info);
         }
 
         private void LoadIniButton_OnClick(object sender, RoutedEventArgs e)
@@ -168,6 +182,43 @@ namespace clawSoft.clawPDF.Views.UserControls
             DataContext = null;
             viewModel.ApplicationSettings = settings.ApplicationSettings;
             DataContext = viewModel;
+
+            ShowImportReview(settings);
+        }
+
+        /// <summary>
+        ///     The imported file has no passwords. Tells the user which profiles can not work until a password is entered
+        ///     (profiles with automatic saving can not ask) and which certificate files are missing on this computer.
+        /// </summary>
+        private void ShowImportReview(clawPDFSettings settings)
+        {
+            var issues = ImportReviewer.Review(settings);
+            if (issues.Count == 0) return;
+
+            var translator = TranslationHelper.Instance.TranslatorInstance;
+            var sb = new StringBuilder();
+            sb.AppendLine(translator.GetTranslation("ApplicationSettingsWindow", "ImportReviewIntro",
+                "The settings were imported. Passwords are not stored in the file: ButeoPDF asks for them when a document is converted, but profiles with automatic saving cannot ask. These profiles need attention:"));
+            sb.AppendLine();
+
+            foreach (var group in issues.GroupBy(i => i.ProfileName))
+            {
+                sb.AppendLine("• " + group.Key);
+                foreach (var issue in group)
+                    if (issue.Kind == ImportIssueKind.AutoSavePasswordMissing)
+                        sb.AppendLine("    - " + translator.GetFormattedTranslation("ApplicationSettingsWindow",
+                                          "ImportReviewPassword",
+                                          "enter the {0} password in the profile settings (or turn off automatic saving)",
+                                          issue.Detail));
+                    else
+                        sb.AppendLine("    - " + translator.GetFormattedTranslation("ApplicationSettingsWindow",
+                                          "ImportReviewCertificate",
+                                          "the certificate file does not exist on this computer: {0}", issue.Detail));
+            }
+
+            MessageWindow.ShowTopMost(sb.ToString().TrimEnd(),
+                translator.GetTranslation("ApplicationSettingsWindow", "ImportReviewTitle", "Settings imported"),
+                MessageWindowButtons.OK, MessageWindowIcon.Info);
         }
     }
 }

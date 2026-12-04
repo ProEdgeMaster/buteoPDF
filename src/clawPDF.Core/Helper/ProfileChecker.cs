@@ -278,7 +278,8 @@ namespace clawSoft.clawPDF.Core.Helper
                         actionResult.Add(actionId, 102);
                     }
 
-                if (sign.TimeServerIsSecured)
+                // a person is asked for the time server login during the job; automatic saving can not ask
+                if (sign.TimeServerIsSecured && profile.AutoSave.Enabled)
                 {
                     if (string.IsNullOrEmpty(sign.TimeServerLoginName))
                     {

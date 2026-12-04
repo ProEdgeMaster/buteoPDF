@@ -43,6 +43,12 @@ namespace clawSoft.clawPDF.Shared.Views
 
         public TimeServerPasswordResponse Response => TimeServerPasswordViewModel.Response;
 
+        /// <summary>The login is only asked for the running job: there is nothing to remove then.</summary>
+        public void HideRemoveButton()
+        {
+            RemoveButton.Visibility = Visibility.Collapsed;
+        }
+
         private void OnPasswordChanged(object sender, RoutedEventArgs e)
         {
             TimeServerPasswordViewModel.TimeServerPassword = TimeServerPasswordBox.Password;

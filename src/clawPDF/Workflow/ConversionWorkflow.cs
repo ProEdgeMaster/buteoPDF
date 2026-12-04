@@ -82,6 +82,9 @@ namespace clawSoft.clawPDF.Workflow
         /// </summary>
         protected abstract bool QuerySignaturePassword();
 
+        /// <summary>Gets the login and password of a secured time server (the signature can only be timestamped with them).</summary>
+        protected abstract bool QueryTimeServerPassword();
+
         /// <summary>
         ///     Get the delegate that handles the requests to query the mail password during the conversion
         /// </summary>
@@ -234,6 +237,16 @@ namespace clawSoft.clawPDF.Workflow
                     {
                         Logger.Error("Canceled setting password for the digital signature. No PDF will be created.");
                         return false;
+                    }
+
+                    if (Job.Profile.PdfSettings.Signature.Enabled && Job.Profile.PdfSettings.Signature.TimeServerIsSecured)
+                    {
+                        Logger.Debug("Querying time server password");
+                        if (!QueryTimeServerPassword() || Cancel)
+                        {
+                            Logger.Error("Canceled setting the time server login. No PDF will be created.");
+                            return false;
+                        }
                     }
                 }
             }

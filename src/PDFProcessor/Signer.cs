@@ -155,13 +155,21 @@ namespace clawSoft.clawPDF.PDFProcessing
             signer.SetSignerProperties(properties);
         }
 
-        private ITSAClient BuildTimeServerClient(Signature signing)
+        private ITSAClient BuildTimeServerClient(Signature signing, JobPasswords jobPasswords)
         {
             if (string.IsNullOrWhiteSpace(signing.TimeServerUrl))
                 return null;
 
+            // a login that was typed during the job wins over the (possibly empty) one of the profile
+            var loginName = string.IsNullOrEmpty(jobPasswords?.PdfTimeServerLoginName)
+                ? signing.TimeServerLoginName
+                : jobPasswords.PdfTimeServerLoginName;
+            var password = string.IsNullOrEmpty(jobPasswords?.PdfTimeServerPassword)
+                ? signing.TimeServerPassword
+                : jobPasswords.PdfTimeServerPassword;
+
             return signing.TimeServerIsSecured
-                ? new TSAClientBouncyCastle(signing.TimeServerUrl, signing.TimeServerLoginName, signing.TimeServerPassword, 8192, "SHA-256")
+                ? new TSAClientBouncyCastle(signing.TimeServerUrl, loginName, password, 8192, "SHA-256")
                 : new TSAClientBouncyCastle(signing.TimeServerUrl, "", "", 8192, "SHA-256");
         }
 
@@ -181,7 +189,7 @@ namespace clawSoft.clawPDF.PDFProcessing
                 var chain = BuildCertificateChain(certificate, signing.CertificateFile, jobPasswords.PdfSignaturePassword);
                 var pks = new DotNetExternalSignature(certificate, DIGEST_ALGORITHM);
                 var ocspClient = BuildOcspClient();
-                var tsaClient = BuildTimeServerClient(signing);
+                var tsaClient = BuildTimeServerClient(signing, jobPasswords);
 
                 // Common name of the certificate (falls back to the whole subject if it has none)
                 var signatureSubjectName = certificate.GetNameInfo(X509NameType.SimpleName, false);

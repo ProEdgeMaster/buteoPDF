@@ -305,6 +305,38 @@ namespace clawSoft.clawPDF.Workflow
             return false;
         }
 
+        protected override bool QueryTimeServerPassword()
+        {
+            var signature = Job.Profile.PdfSettings.Signature;
+
+            // the profile has what is needed: nothing to ask
+            if (!string.IsNullOrEmpty(signature.TimeServerLoginName) &&
+                !string.IsNullOrEmpty(signature.TimeServerPassword))
+            {
+                Job.Passwords.PdfTimeServerLoginName = signature.TimeServerLoginName;
+                Job.Passwords.PdfTimeServerPassword = signature.TimeServerPassword;
+                return true;
+            }
+
+            var window = new TimeServerPasswordWindow();
+            window.HideRemoveButton();
+            window.TimeServerLoginName = signature.TimeServerLoginName;
+            window.TimeServerPassword = "";
+
+            if (window.ShowDialogTopMost() == TimeServerPasswordResponse.OK)
+            {
+                // kept for this job only, never written to the profile
+                Job.Passwords.PdfTimeServerLoginName = window.TimeServerLoginName;
+                Job.Passwords.PdfTimeServerPassword = window.TimeServerPassword;
+                return true;
+            }
+
+            Cancel = true;
+            Logger.Warn("Cancelled the time server login dialog. No PDF will be created.");
+            WorkflowStep = WorkflowStep.AbortedByUser;
+            return false;
+        }
+
         protected override bool QueryEmailSmtpPassword()
         {
             string recipient = "";
