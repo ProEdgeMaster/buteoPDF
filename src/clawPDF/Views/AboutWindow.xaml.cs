@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -21,6 +21,8 @@ namespace clawSoft.clawPDF.Views
             rt_license.IsReadOnly = true;
             rt_license.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;
             rt_license.Selection.Text =
+            "ButeoPDF Project Website: https://github.com/ProEdgeMaster/buteoPDF" + Environment.NewLine +
+            "clawPDF (https://github.com/clawsoftware/clawPDF), licensed under AGPL v3 license." + Environment.NewLine +
             "PDFCreator (https://github.com/pdfforge/PDFCreator), licensed under AGPL v3 license." + Environment.NewLine +
             "Pdftosvg.net (https://github.com/dmester/pdftosvg.net), licensed under MIT license." + Environment.NewLine +
             "iText7 (https://github.com/itext/itext7-dotnet), licensed under AGPL v3 license." + Environment.NewLine +
@@ -31,8 +33,6 @@ namespace clawSoft.clawPDF.Views
             "Ghostscript (https://www.ghostscript.com/download/gsdnld.html), licensed under AGPL v3 license." + Environment.NewLine +
             "SystemWrapper (https://github.com/jozefizso/SystemWrapper), licensed under Microsoft Public License." + Environment.NewLine +
             "FluentFTP (https://github.com/robinrodricks/FluentFTP), licensed under MIT license." + Environment.NewLine +
-            "DataStorage.dll, licensed under pdfforge Freeware License." + Environment.NewLine +
-            "DynamicTranslator.dll, licensed under pdfforge Freeware License." + Environment.NewLine +
             "Appbar_save (http://modernuiicons.com/), licensed under Attribution-NoDerivs 3.0 Unported." + Environment.NewLine +
             "Appbar_cogs (http://modernuiicons.com/), licensed under Attribution-NoDerivs 3.0 Unported." + Environment.NewLine +
             "Appbar_page_file_pdf (http://modernuiicons.com/), licensed under Attribution-NoDerivs 3.0 Unported";
@@ -40,6 +40,9 @@ namespace clawSoft.clawPDF.Views
 
         private void ShowUrlInBrowser(string url)
         {
+            if (string.IsNullOrWhiteSpace(url))
+                return;
+
             try
             {
                 Process.Start(url);
