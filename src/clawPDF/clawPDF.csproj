@@ -58,6 +58,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>clawPDF.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <PropertyGroup>
     <AssemblyOriginatorKeyFile>signClawPDF.pfx</AssemblyOriginatorKeyFile>
@@ -158,8 +159,8 @@
     <Compile Include="Converter\IdentityConverter.cs" />
     <Compile Include="Exceptions\ManagePrintJobsException.cs" />
     <Compile Include="Helper\FluentWindowHelper.cs" />
-    <Compile Include="Helper\DataUpgrader.cs" />
     <Compile Include="Helper\PolicyUiHelper.cs" />
+    <Compile Include="Helper\DataUpgrader.cs" />
     <Compile Include="Helper\DpiHelper.cs" />
     <Compile Include="Helper\DragAndDropHelper.cs" />
     <Compile Include="Assistants\PrintFileAssistant.cs" />
@@ -342,6 +343,7 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="app.manifest" />
     <None Include="languages\English.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

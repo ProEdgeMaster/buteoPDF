@@ -28,6 +28,7 @@ namespace clawSoft.clawPDF.Startup
         internal override bool StartApplication()
         {
             _logger.Debug("Starting background tray thread");
+            ThreadManager.Instance.IsBackgroundMode = true;
 
             var trayThread = new SynchronizedThread(RunTrayLoop)
             {

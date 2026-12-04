@@ -7,6 +7,7 @@ using System.Windows.Automation;
 using clawSoft.clawPDF.Helper;
 using clawSoft.clawPDF.Shared.Helper;
 using clawSoft.clawPDF.Shared.Helper.Logging;
+using clawSoft.clawPDF.Threading;
 using Wpf.Ui.Appearance;
 
 namespace clawSoft.clawPDF.Views
@@ -110,6 +111,9 @@ namespace clawSoft.clawPDF.Views
 
         private void ShowUrlInBrowser(string url)
         {
+            if (string.IsNullOrWhiteSpace(url))
+                return;
+
             try
             {
                 Process.Start(url);
@@ -140,7 +144,8 @@ namespace clawSoft.clawPDF.Views
 
         private void MainWindow_OnClose(object sender, EventArgs e)
         {
-            Environment.Exit(0);
+            if (!ThreadManager.Instance.IsBackgroundMode)
+                Environment.Exit(0);
         }
     }
 }

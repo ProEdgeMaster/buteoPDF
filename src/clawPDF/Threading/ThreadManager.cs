@@ -51,6 +51,8 @@ namespace clawSoft.clawPDF.Threading
 
         public PipeServer PipeServer { get; private set; }
 
+        public bool IsBackgroundMode { get; set; }
+
         public Action UpdateAfterShutdownAction { get; set; }
 
         /// <summary>

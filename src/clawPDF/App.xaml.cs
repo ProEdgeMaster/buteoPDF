@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using System.Linq;
+using System.Runtime;
 using System.ServiceProcess;
 using System.Threading;
 using System.Windows;
@@ -30,6 +32,13 @@ namespace clawSoft.clawPDF
 
         private void App_OnStartup(object sender, StartupEventArgs e)
         {
+            var profileDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "ButeoPDF", "JitProfile");
+            Directory.CreateDirectory(profileDir);
+            ProfileOptimization.SetProfileRoot(profileDir);
+            ProfileOptimization.StartProfile("ButeoPDF.profile");
+
             var globalMutex = new GlobalMutex("ButeoPDF-137a7751-1070-4db4-a407-83c1625762c7");
             globalMutex.Acquire();
 
