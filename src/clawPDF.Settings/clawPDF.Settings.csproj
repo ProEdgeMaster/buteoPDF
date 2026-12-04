@@ -79,6 +79,7 @@
     <Compile Include="ConversionProfile.cs" />
     <Compile Include="CoverPage.cs" />
     <Compile Include="EmailClient.cs" />
+    <Compile Include="EmailOutlook.cs" />
     <Compile Include="EmailSmtp.cs" />
     <Compile Include="Enums\ApiProvider.cs" />
     <Compile Include="Enums\FtpSecurity.cs" />

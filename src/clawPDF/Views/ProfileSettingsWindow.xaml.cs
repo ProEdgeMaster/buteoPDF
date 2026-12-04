@@ -81,7 +81,10 @@ namespace clawSoft.clawPDF.Views
 
             // features switched off by Group Policy are not offered at all
             if (!policies.IsFeatureDisabled(PolicyNames.DisableEmailClient))
+            {
+                AddAction(new OutlookActionControl());
                 AddAction(new EmailClientActionControl());
+            }
             if (!policies.IsFeatureDisabled(PolicyNames.DisableSmtp))
                 AddAction(new EmailSmtpActionControl());
             if (!policies.IsFeatureDisabled(PolicyNames.DisableScripting))

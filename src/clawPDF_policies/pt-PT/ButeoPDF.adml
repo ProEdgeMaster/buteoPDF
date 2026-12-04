@@ -74,6 +74,8 @@
       <string id="SmtpAuthMode_Integrated">Início de sessão do Windows (Kerberos, sem palavra-passe)</string>
       <string id="SmtpAuthMode_Password">Nome de utilizador e palavra-passe</string>
       <string id="SmtpAuthMode_Anonymous">Sem início de sessão (relay por endereço IP)</string>
+      <string id="OutlookAttachmentWarningMb">Avisar sobre anexos grandes em "Abrir no Outlook"</string>
+      <string id="OutlookAttachmentWarningMb_Explain">Ativada: antes de o e-mail ser aberto no Outlook, é pedida confirmação ao utilizador se os anexos forem maiores do que este número de megabytes (0 = nunca avisar). Defina um valor ligeiramente abaixo do limite de tamanho de mensagem do seu servidor de e-mail (o Exchange costuma permitir 10 a 35 MB). O valor substitui o do perfil e os utilizadores não o podem alterar. A definição é aplicada antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa o seu próprio valor (20 MB por omissão).</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Nome do idioma:</label></textBox></presentation>
@@ -91,6 +93,9 @@
         <checkBox refId="SmtpFallbackToPasswordValue" defaultChecked="true">Usar nome de utilizador e palavra-passe se o início de sessão do Windows não funcionar</checkBox>
         <checkBox refId="SmtpAllowNtlmValue">Permitir NTLM se o Kerberos não funcionar (menos seguro)</checkBox>
         <checkBox refId="SmtpEnforceValue">Impor estes valores (os utilizadores não os podem alterar)</checkBox>
+      </presentation>
+      <presentation id="OutlookAttachmentWarningMb">
+        <decimalTextBox refId="OutlookAttachmentWarningMbValue" defaultValue="20">Avisar acima de (MB, 0 = nunca):</decimalTextBox>
       </presentation>
     </presentationTable>
   </resources>

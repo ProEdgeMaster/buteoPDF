@@ -236,6 +236,9 @@
     <Compile Include="Views\ActionControls\EmailClientActionControl.xaml.cs">
       <DependentUpon>EmailClientActionControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\ActionControls\OutlookActionControl.xaml.cs">
+      <DependentUpon>OutlookActionControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\ApplicationSettingsWindow.xaml.cs">
       <DependentUpon>ApplicationSettingsWindow.xaml</DependentUpon>
     </Compile>
@@ -489,6 +492,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\ActionControls\EmailClientActionControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ActionControls\OutlookActionControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

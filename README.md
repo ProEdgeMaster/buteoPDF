@@ -139,6 +139,7 @@ FTP uses FluentFTP. New profiles use explicit TLS (FTPS): TLS 1.2 or later, encr
 - [email] Windows sign-in for SMTP (Kerberos through SSPI, optional NTLM, fallback to user name and password) for an on-premises Exchange server; no password needed
 - [enterprise] Group Policy *Configure e-mail sending (SMTP)* (defaults or enforced) and *Require an encrypted SMTP connection*; the SMTP settings window shows what is managed and has *Test connection*
 - [email] `<UserEmail>`, `<UserUPN>` and `<UserDisplayName>` (from Active Directory) for sender and recipients
+- [email] New action *Open in Outlook*: opens an unsent e-mail in Outlook (classic) with the documents attached, the Outlook signature and optional recipients; the user only adds the recipient and sends. Falls back to the default MAPI client; warns about large attachments (limit by profile or Group Policy); can send from a chosen account or shared mailbox and keep a copy of the documents; the e-mail button of the print dialog uses it when Outlook is installed. The *Open e-mail client* action also accepts the Active Directory tokens
 
 ## v0.9.4
 

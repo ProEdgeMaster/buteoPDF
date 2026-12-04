@@ -39,6 +39,21 @@ namespace clawSoft.clawPDF.Shared.Helper
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
                         "System could not open output file.");
                     break;
+                //Outlook Action
+                case 19100:
+                    errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
+                        "Outlook could not create the e-mail.");
+                    break;
+
+                case 19101:
+                    errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
+                        "Outlook is not installed and no other e-mail client was found.");
+                    break;
+
+                case 19102:
+                    errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
+                        "Canceled: the attachments are larger than the warning limit.");
+                    break;
                 //Email Client Action
                 case 11100:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,

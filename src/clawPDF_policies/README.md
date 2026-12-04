@@ -37,6 +37,7 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
 | `SmtpSecurity` | string | `StartTls`, `ImplicitTls`, `None` |
 | `SmtpAuthMode` | string | `Integrated`, `Password`, `Anonymous` |
 | `SmtpAllowNtlm`, `SmtpFallbackToPassword`, `SmtpEnforce` | DWORD | 1 = yes, 0 = no |
+| `OutlookAttachmentWarningMb` | DWORD | size in MB above which *Open in Outlook* asks for confirmation (0 = never) |
 
 Invalid values (unknown format, text in a DWORD, empty text) are ignored and logged as a warning.
 
@@ -64,6 +65,8 @@ workstation the organization's mail server. Typical setup for an **on-premises E
   to send as the signed-in user (default for their own mailbox).
 - **Outside the network** (no domain controller reachable, no VPN) Kerberos fails: keep the password fallback or use
   an authenticated relay.
+- `DisableEmailClient` also removes the *Open in Outlook* action.
+- *Open in Outlook*: the print dialog's e-mail button uses it when Outlook (classic) is installed (otherwise the MAPI client). *Send from* picks an Outlook account, or sends on behalf of a shared mailbox (needs the *Send on Behalf* permission). *Keep a copy* stores the documents in a folder before Outlook opens.
 - *Test connection* in the SMTP action of the settings window shows which sign-in method worked.
 
 ## Changing a policy / Alterar uma política

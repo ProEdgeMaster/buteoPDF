@@ -4,6 +4,7 @@ using clawSoft.clawPDF.Core;
 using clawSoft.clawPDF.Core.Actions;
 using clawSoft.clawPDF.Core.Ghostscript.OutputDevices;
 using clawSoft.clawPDF.Core.Jobs;
+using clawSoft.clawPDF.Core.Policies;
 using clawSoft.clawPDF.Core.Settings;
 using clawSoft.clawPDF.Core.Settings.Enums;
 using clawSoft.clawPDF.Exceptions;
@@ -42,9 +43,43 @@ namespace clawSoft.clawPDF.Workflow
             job.OnActionAdded += job_OnActionAdded;
             job.OnRetypeOutputFilename += RetypeOutputFilename;
 
+            // a person is there: ask before a very large mail is opened in Outlook
+            OutlookAction.ConfirmLargeAttachments = (sizeMb, limitMb) =>
+                MessageWindow.ShowTopMost(
+                    _translator.GetFormattedTranslation("OutlookActionSettings", "LargeAttachments",
+                        "The attachments are {0:0.0} MB, more than the limit of {1} MB. Many mail servers refuse messages this large.\r\n\r\nOpen the e-mail anyway?",
+                        sizeMb, limitMb),
+                    _translator.GetTranslation("OutlookActionSettings", "DisplayName", "Open in Outlook"),
+                    MessageWindowButtons.YesNo, MessageWindowIcon.Warning) == MessageWindowResponse.Yes;
+
             JobInfo = job.JobInfo;
             Job = job;
             Settings = settings;
+        }
+
+        /// <summary>
+        ///     The "e-mail" button of the print dialog opens the mail in Outlook (classic) if it is installed, with the
+        ///     texts and recipients of the e-mail client action; otherwise in the default MAPI client as before.
+        ///     Automatic recognition of recipients only exists in the MAPI action, so it keeps that one.
+        /// </summary>
+        private static void EnableEmailButtonAction(ConversionProfile profile)
+        {
+            var client = profile.EmailClient;
+            var outlook = profile.EmailOutlook;
+
+            var useOutlook = !client.Autodetect && OutlookAction.IsOutlookInstalled() &&
+                             !PolicyManager.Current.IsFeatureDisabled(PolicyNames.DisableEmailClient);
+            if (!useOutlook)
+            {
+                client.Enabled = true;
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(outlook.Subject)) outlook.Subject = client.Subject;
+            if (string.IsNullOrWhiteSpace(outlook.Content)) outlook.Content = client.Content;
+            if (string.IsNullOrWhiteSpace(outlook.Recipients)) outlook.Recipients = client.Recipients;
+            outlook.Enabled = true;
+            client.Enabled = false;
         }
 
         protected override void QueryTargetFile()
@@ -74,7 +109,7 @@ namespace clawSoft.clawPDF.Workflow
                 if (model.PrintJobAction == PrintJobAction.EMail)
                 {
                     Job.SkipSaveFileDialog = true;
-                    Job.Profile.EmailClient.Enabled = true;
+                    EnableEmailButtonAction(Job.Profile);
                     Job.Profile.AutoSave.Enabled = false;
                     Job.Profile.OpenViewer = false;
                 }

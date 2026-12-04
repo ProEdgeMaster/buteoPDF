@@ -61,6 +61,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="PresentationCore" />
+    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.DirectoryServices.AccountManagement" />
@@ -76,6 +77,7 @@
     <Compile Include="Actions\EMailClientAction.cs" />
     <Compile Include="Actions\FtpAction.cs" />
     <Compile Include="Actions\ICheckable.cs" />
+    <Compile Include="Actions\OutlookAction.cs" />
     <Compile Include="Actions\SmtpMailAction.cs" />
     <Compile Include="Actions\Smtp\SaslMechanismGssapi.cs" />
     <Compile Include="Actions\Smtp\SspiContext.cs" />

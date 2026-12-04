@@ -1,0 +1,39 @@
+<actionControls:ActionControl x:Class="clawSoft.clawPDF.Views.ActionControls.OutlookActionControl"
+                              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                              xmlns:actionControls="clr-namespace:clawSoft.clawPDF.Shared.Views.ActionControls;assembly=ButeoPDF.Shared"
+                              mc:Ignorable="d"
+                              d:DesignHeight="300" d:DesignWidth="300" x:ClassModifier="internal">
+    <StackPanel>
+        <Label>
+            <TextBlock Name="RecipientsText">Recipients (optional):</TextBlock>
+        </Label>
+        <TextBox Name="RecipientsTextBox" Text="{Binding CurrentProfile.EmailOutlook.Recipients}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <Label>
+            <TextBlock Name="RecipientsHintText" Margin="0 -3 0 0" TextWrapping="Wrap">Leave empty to type the recipient in Outlook. &lt;UserEmail&gt; is the mail address of the signed-in user (Active Directory).</TextBlock>
+        </Label>
+        <Label Margin="0 5 0 0">
+            <TextBlock Name="SendFromText">Send from (Outlook account or shared mailbox, optional):</TextBlock>
+        </Label>
+        <TextBox Name="SendFromTextBox" Text="{Binding CurrentProfile.EmailOutlook.SendFrom}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <Label>
+            <TextBlock Name="SendFromHintText" Margin="0 -3 0 0" TextWrapping="Wrap">Leave empty for the default account of Outlook, for example info@company.com.</TextBlock>
+        </Label>
+        <Label Margin="0 5 0 0">
+            <TextBlock Name="SaveCopyText">Keep a copy of the documents in this folder (optional):</TextBlock>
+        </Label>
+        <TextBox Name="SaveCopyTextBox" Text="{Binding CurrentProfile.EmailOutlook.SaveCopyFolder}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <Button Margin="0 10 0 0" Padding="5" Click="EditEmailTextButton_OnClick" Height="28">
+            <TextBlock Name="EditEmailButtonText">Edit E-Mail Text</TextBlock>
+        </Button>
+        <Label Margin="0 5 0 0">
+            <TextBlock Name="WarningLimitText">Warn if the attachments are larger than (MB, 0 = never):</TextBlock>
+        </Label>
+        <TextBox Name="WarningLimitTextBox" Text="{Binding CurrentProfile.EmailOutlook.AttachmentWarningMb}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <Button Padding="5" Margin="0 20 0 0" Click="OutlookTestButton_OnClick" Height="28">
+            <TextBlock Name="CheckOutlookButtonText">Open test mail in Outlook</TextBlock>
+        </Button>
+    </StackPanel>
+</actionControls:ActionControl>

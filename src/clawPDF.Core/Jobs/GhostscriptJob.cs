@@ -122,6 +122,12 @@ namespace clawSoft.clawPDF.Core.Jobs
                 Logger.Trace("EMail-Client-Action added");
             }
 
+            if (Profile.EmailOutlook.Enabled)
+            {
+                AddAction(new OutlookAction());
+                Logger.Trace("Outlook-Action added");
+            }
+
             if (Profile.Ftp.Enabled)
             {
                 var ftpAction = new FtpAction();

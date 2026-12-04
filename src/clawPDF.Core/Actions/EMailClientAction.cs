@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Text.RegularExpressions;
 using iText.Kernel.Pdf.Canvas.Parser.Listener;
+using clawSoft.clawPDF.Core.Helper;
 using clawSoft.clawPDF.Core.Jobs;
 using clawSoft.clawPDF.Mail;
 using iText.Kernel.Pdf;
@@ -39,14 +40,15 @@ namespace clawSoft.clawPDF.Core.Actions
 
                 var message = new Email();
 
-                message.Subject = job.TokenReplacer.ReplaceTokens(job.Profile.EmailClient.Subject);
-                message.Body = job.TokenReplacer.ReplaceTokens(job.Profile.EmailClient.Content);
+                // <UserEmail>, <UserUPN> and <UserDisplayName> come from Active Directory; the job does not know them
+                message.Subject = ReplaceTokens(job, job.Profile.EmailClient.Subject);
+                message.Body = ReplaceTokens(job, job.Profile.EmailClient.Content);
 
                 if (job.Profile.EmailClient.AddSignature) message.Body += _signatureText;
 
                 if (!job.Profile.EmailClient.Autodetect)
                 {
-                    foreach (var recipient in job.Profile.EmailClient.Recipients.Replace(',', ';').Split(';'))
+                    foreach (var recipient in ReplaceTokens(job, job.Profile.EmailClient.Recipients ?? "").Replace(',', ';').Split(';'))
                         if (!string.IsNullOrWhiteSpace(recipient))
                             message.To.Add(recipient.Trim());
                 }
@@ -94,6 +96,11 @@ namespace clawSoft.clawPDF.Core.Actions
                 _logger.Error("Exception in e-mail client Action \r\n" + ex.Message);
                 return new ActionResult(ActionId, 999);
             }
+        }
+
+        private static string ReplaceTokens(IJob job, string text)
+        {
+            return job.TokenReplacer.ReplaceTokens(DirectoryUser.ReplaceTokens(text ?? ""));
         }
 
         public static List<string> ExtractEmailsFromPdf(string pdfPath)

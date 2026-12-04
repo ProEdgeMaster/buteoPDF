@@ -49,6 +49,11 @@ namespace clawSoft.clawPDF.Core.Settings
         public EmailClient EmailClient { get; set; }
 
         /// <summary>
+        ///     Opens a new e-mail in Outlook with the converted documents attached
+        /// </summary>
+        public EmailOutlook EmailOutlook { get; set; }
+
+        /// <summary>
         ///     Sends a mail without user interaction through SMTP
         /// </summary>
         public EmailSmtp EmailSmtp { get; set; }
@@ -169,6 +174,7 @@ namespace clawSoft.clawPDF.Core.Settings
             BackgroundPage = new BackgroundPage();
             CoverPage = new CoverPage();
             EmailClient = new EmailClient();
+            EmailOutlook = new EmailOutlook();
             EmailSmtp = new EmailSmtp();
             Ftp = new Ftp();
             Ghostscript = new Ghostscript();
@@ -200,6 +206,7 @@ namespace clawSoft.clawPDF.Core.Settings
             BackgroundPage.ReadValues(data, path + @"BackgroundPage\");
             CoverPage.ReadValues(data, path + @"CoverPage\");
             EmailClient.ReadValues(data, path + @"EmailClient\");
+            EmailOutlook.ReadValues(data, path + @"EmailOutlook\");
             EmailSmtp.ReadValues(data, path + @"EmailSmtp\");
             Ftp.ReadValues(data, path + @"Ftp\");
             Ghostscript.ReadValues(data, path + @"Ghostscript\");
@@ -303,6 +310,7 @@ namespace clawSoft.clawPDF.Core.Settings
             BackgroundPage.StoreValues(data, path + @"BackgroundPage\");
             CoverPage.StoreValues(data, path + @"CoverPage\");
             EmailClient.StoreValues(data, path + @"EmailClient\");
+            EmailOutlook.StoreValues(data, path + @"EmailOutlook\");
             EmailSmtp.StoreValues(data, path + @"EmailSmtp\");
             Ftp.StoreValues(data, path + @"Ftp\");
             Ghostscript.StoreValues(data, path + @"Ghostscript\");
@@ -336,6 +344,7 @@ namespace clawSoft.clawPDF.Core.Settings
             copy.BackgroundPage = BackgroundPage.Copy();
             copy.CoverPage = CoverPage.Copy();
             copy.EmailClient = EmailClient.Copy();
+            copy.EmailOutlook = EmailOutlook.Copy();
             copy.EmailSmtp = EmailSmtp.Copy();
             copy.Ftp = Ftp.Copy();
             copy.Ghostscript = Ghostscript.Copy();
@@ -372,6 +381,7 @@ namespace clawSoft.clawPDF.Core.Settings
             if (!BackgroundPage.Equals(v.BackgroundPage)) return false;
             if (!CoverPage.Equals(v.CoverPage)) return false;
             if (!EmailClient.Equals(v.EmailClient)) return false;
+            if (!EmailOutlook.Equals(v.EmailOutlook)) return false;
             if (!EmailSmtp.Equals(v.EmailSmtp)) return false;
             if (!Ftp.Equals(v.Ftp)) return false;
             if (!Ghostscript.Equals(v.Ghostscript)) return false;
@@ -412,6 +422,8 @@ namespace clawSoft.clawPDF.Core.Settings
             sb.AppendLine(CoverPage.ToString());
             sb.AppendLine("[EmailClient]");
             sb.AppendLine(EmailClient.ToString());
+            sb.AppendLine("[EmailOutlook]");
+            sb.AppendLine(EmailOutlook.ToString());
             sb.AppendLine("[EmailSmtp]");
             sb.AppendLine(EmailSmtp.ToString());
             sb.AppendLine("[Ftp]");

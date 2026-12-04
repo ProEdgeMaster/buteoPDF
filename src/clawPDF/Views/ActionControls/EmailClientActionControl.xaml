@@ -16,7 +16,7 @@
         </CheckBox>
         <TextBox Name="RecipientsTextBox" Text="{Binding CurrentProfile.EmailClient.Recipients}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
         <Label>
-            <TextBlock Name="MultipleRecipientsHintText" Margin="0 -3 0 0" TextWrapping="Wrap">Multiple recipients are separated by commas</TextBlock>
+            <TextBlock Name="MultipleRecipientsHintText" Margin="0 -3 0 0" TextWrapping="Wrap">Multiple recipients are separated by commas. &lt;UserEmail&gt; is the mail address of the signed-in user (Active Directory)</TextBlock>
         </Label>
         <Button Margin="0 10 0 0" Padding="5" Click="EditEmailTextButton_OnClick" Height="28">
             <TextBlock Name="EditEmailButtonText">Edit E-Mail Text</TextBlock>

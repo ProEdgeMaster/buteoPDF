@@ -149,7 +149,12 @@ namespace clawSoft.clawPDF.Core.Policies
             ApplyTo(profile.Ftp);
             ApplyTo(profile.EmailSmtp);
             if (IsFeatureDisabled(PolicyNames.DisableSmtp)) profile.EmailSmtp.Enabled = false;
-            if (IsFeatureDisabled(PolicyNames.DisableEmailClient)) profile.EmailClient.Enabled = false;
+            if (IsFeatureDisabled(PolicyNames.DisableEmailClient))
+            {
+                profile.EmailClient.Enabled = false;
+                profile.EmailOutlook.Enabled = false;
+            }
+
             if (IsFeatureDisabled(PolicyNames.DisableOpenViewer)) profile.OpenViewer = false;
             if (IsFeatureDisabled(PolicyNames.DisableCustomGhostscriptParameters))
                 profile.Ghostscript.AdditionalGsParameters = "";
@@ -174,6 +179,12 @@ namespace clawSoft.clawPDF.Core.Policies
 
             if (IsFeatureDisabled(PolicyNames.RequireSecureFtp) && ftp.Security == FtpSecurity.None)
                 ftp.Security = FtpSecurity.ExplicitTls;
+        }
+
+        /// <summary>The size (MB) above which the Outlook action warns: the policy if set, else the profile value.</summary>
+        public int GetOutlookAttachmentWarningMb(int profileValue)
+        {
+            return TryGetInt(PolicyNames.OutlookAttachmentWarningMb, out var limit) && limit >= 0 ? limit : profileValue;
         }
 
         /// <summary>True if the SMTP policies are enforced: users cannot change the values they set.</summary>

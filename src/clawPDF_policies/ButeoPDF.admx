@@ -163,6 +163,13 @@
         </boolean>
       </elements>
     </policy>
+    <policy name="OutlookAttachmentWarningMb" class="Both" displayName="$(string.OutlookAttachmentWarningMb)" explainText="$(string.OutlookAttachmentWarningMb_Explain)" key="SOFTWARE\Policies\ButeoPDF" presentation="$(presentation.OutlookAttachmentWarningMb)">
+      <parentCategory ref="Cat_Email" />
+      <supportedOn ref="SUPPORTED_ButeoPDF_0_9_5" />
+      <elements>
+        <decimal id="OutlookAttachmentWarningMbValue" valueName="OutlookAttachmentWarningMb" minValue="0" maxValue="2048" required="true" />
+      </elements>
+    </policy>
     <policy name="OcrLanguage" class="Both" displayName="$(string.OcrLanguage)" explainText="$(string.OcrLanguage_Explain)" key="SOFTWARE\Policies\ButeoPDF" presentation="$(presentation.OcrLanguage)">
       <parentCategory ref="Cat_Output" />
       <supportedOn ref="SUPPORTED_ButeoPDF_0_9_4" />

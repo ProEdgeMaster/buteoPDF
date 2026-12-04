@@ -31,6 +31,9 @@ namespace clawSoft.clawPDF.Core.Policies
         public const string SmtpFallbackToPassword = "SmtpFallbackToPassword";
         public const string SmtpEnforce = "SmtpEnforce";
 
+        // Outlook action: warning limit for the size of the attachments in MB (0 = no warning), replaces the profile value
+        public const string OutlookAttachmentWarningMb = "OutlookAttachmentWarningMb";
+
         // Output and compliance
         public const string OutputFolder = "OutputFolder";
         public const string OutputFormat = "OutputFormat";
@@ -43,7 +46,7 @@ namespace clawSoft.clawPDF.Core.Policies
             DisableScripting, DisableCustomGhostscriptParameters, DisableFtp, DisableSmtp, DisableEmailClient,
             LockProfileManagement, RequireSecureFtp, DisableCredentialManager, RequireSecureSmtp,
             SmtpServer, SmtpPort, SmtpSecurity, SmtpAuthMode, SmtpSender, SmtpAllowNtlm, SmtpFallbackToPassword,
-            SmtpEnforce, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
+            SmtpEnforce, OutlookAttachmentWarningMb, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
         };
     }
 }

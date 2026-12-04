@@ -74,6 +74,8 @@
       <string id="SmtpAuthMode_Integrated">Windows sign-in (Kerberos, no password)</string>
       <string id="SmtpAuthMode_Password">User name and password</string>
       <string id="SmtpAuthMode_Anonymous">No sign-in (relay by IP address)</string>
+      <string id="OutlookAttachmentWarningMb">Warn about large attachments in "Open in Outlook"</string>
+      <string id="OutlookAttachmentWarningMb_Explain">Enabled: before the e-mail is opened in Outlook, the user is asked to confirm if the attachments are larger than this many megabytes (0 = never warn). Set it a little below the message size limit of your mail server (Exchange often allows 10 to 35 MB). The value replaces the one in the profile and users cannot change it. The setting is applied before every conversion. If you disable or do not configure this policy, each profile uses its own value (20 MB by default).</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Language name:</label></textBox></presentation>
@@ -91,6 +93,9 @@
         <checkBox refId="SmtpFallbackToPasswordValue" defaultChecked="true">Use user name and password if Windows sign-in does not work</checkBox>
         <checkBox refId="SmtpAllowNtlmValue">Allow NTLM if Kerberos does not work (less secure)</checkBox>
         <checkBox refId="SmtpEnforceValue">Enforce these values (users cannot change them)</checkBox>
+      </presentation>
+      <presentation id="OutlookAttachmentWarningMb">
+        <decimalTextBox refId="OutlookAttachmentWarningMbValue" defaultValue="20">Warn above (MB, 0 = never):</decimalTextBox>
       </presentation>
     </presentationTable>
   </resources>
