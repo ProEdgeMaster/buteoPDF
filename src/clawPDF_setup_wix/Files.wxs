@@ -144,6 +144,9 @@
       <Component Id="c047" Directory="INSTALLFOLDER" Guid="*">
         <File Id="f047" Name="ButeoPDF.Bridge.exe" Source="$(var.BuildDir)\ButeoPDF.Bridge.exe" KeyPath="yes" />
       </Component>
+      <Component Id="cBridgeConfig" Directory="INSTALLFOLDER" Guid="*">
+        <File Id="fBridgeConfig" Name="ButeoPDF.Bridge.exe.config" Source="$(var.BuildDir)\ButeoPDF.Bridge.exe.config" KeyPath="yes" />
+      </Component>
       <Component Id="c048" Directory="INSTALLFOLDER" Guid="*">
         <File Id="f048" Name="ButeoPDF.Core.dll" Source="$(var.BuildDir)\ButeoPDF.Core.dll" KeyPath="yes" />
       </Component>
@@ -176,12 +179,6 @@
       </Component>
       <Component Id="c058" Directory="INSTALLFOLDER" Guid="*">
         <File Id="f058" Name="FluentFTP.dll" Source="$(var.BuildDir)\FluentFTP.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="c059" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f059" Name="DataStorage.dll" Source="$(var.BuildDir)\DataStorage.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="c060" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f060" Name="DynamicTranslator.dll" Source="$(var.BuildDir)\DynamicTranslator.dll" KeyPath="yes" />
       </Component>
       <Component Id="c061" Directory="INSTALLFOLDER" Guid="*">
         <File Id="f061" Name="gsdll64.dll" Source="$(var.BuildDir)\gsdll64.dll" KeyPath="yes" />
