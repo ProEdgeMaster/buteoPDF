@@ -2,10 +2,10 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
-using clawSoft.clawPDF.Shared.Converter;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Shared.Converter;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.Shared.Views
+namespace ButeoPDF.Shared.Views
 {
     public partial class EditEmailTextWindow : Window
     {

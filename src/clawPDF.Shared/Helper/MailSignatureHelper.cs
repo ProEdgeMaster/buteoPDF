@@ -1,6 +1,6 @@
-﻿using clawSoft.clawPDF.Core.Settings;
+﻿using ButeoPDF.Core.Settings;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public static class MailSignatureHelper
     {

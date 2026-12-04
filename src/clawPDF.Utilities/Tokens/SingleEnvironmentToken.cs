@@ -2,7 +2,7 @@
 using SystemInterface;
 using SystemWrapper;
 
-namespace clawSoft.clawPDF.Utilities.Tokens
+namespace ButeoPDF.Utilities.Tokens
 {
     public class SingleEnvironmentToken : IToken
     {

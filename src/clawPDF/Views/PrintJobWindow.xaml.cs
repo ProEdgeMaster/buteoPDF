@@ -4,18 +4,18 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.ViewModels;
-using clawSoft.clawPDF.WindowsApi;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.ViewModels;
+using ButeoPDF.WindowsApi;
+using ButeoPDF.Shared.DynamicTranslator;
 using Wpf.Ui.Appearance;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class PrintJobWindow
     {

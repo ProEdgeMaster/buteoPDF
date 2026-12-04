@@ -6,14 +6,14 @@ using System.Net;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Mail;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Mail;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     /// <summary>
     ///     Opens a new, unsent e-mail in Outlook (classic) with the converted documents attached. The user adds the

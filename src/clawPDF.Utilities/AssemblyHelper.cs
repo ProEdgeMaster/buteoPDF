@@ -2,9 +2,9 @@
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
-using clawSoft.clawPDF.Utilities.IO;
+using ButeoPDF.Utilities.IO;
 
-namespace clawSoft.clawPDF.Utilities
+namespace ButeoPDF.Utilities
 {
     public interface IAssemblyHelper
     {

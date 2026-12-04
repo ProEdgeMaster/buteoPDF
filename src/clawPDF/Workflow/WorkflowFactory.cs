@@ -1,11 +1,11 @@
 ﻿using System;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
 using NLog;
 
-namespace clawSoft.clawPDF.Workflow
+namespace ButeoPDF.Workflow
 {
     internal static class WorkflowFactory
     {

@@ -8,7 +8,7 @@
     <ProjectGuid>{28A624EA-10C1-4178-BB3A-6A2BB6AA159D}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>clawSoft.clawPDF</RootNamespace>
+    <RootNamespace>ButeoPDF</RootNamespace>
     <AssemblyName>ButeoPDF</AssemblyName>
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <TargetFrameworkProfile>
@@ -87,7 +87,7 @@
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup>
-    <StartupObject>clawSoft.clawPDF.App</StartupObject>
+    <StartupObject>ButeoPDF.App</StartupObject>
   </PropertyGroup>
   <PropertyGroup>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

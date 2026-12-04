@@ -1,8 +1,8 @@
 ﻿using System.Globalization;
 using System.Text;
-using clawSoft.clawPDF.Core.Actions;
+using ButeoPDF.Core.Actions;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public static class ErrorCodeInterpreter
     {

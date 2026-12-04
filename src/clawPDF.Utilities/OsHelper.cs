@@ -3,7 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 
-namespace clawSoft.clawPDF.Utilities
+namespace ButeoPDF.Utilities
 {
     public interface IOsHelper
     {

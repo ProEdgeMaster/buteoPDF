@@ -4,18 +4,18 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Linq;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.Helper.Logging;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.ViewModels.UserControls;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper.Logging;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.ViewModels.UserControls;
 using Microsoft.Win32;
-using pdfforge.DataStorage.Storage;
+using ButeoPDF.Utilities.DataStorage.Storage;
 
-namespace clawSoft.clawPDF.Views.UserControls
+namespace ButeoPDF.Views.UserControls
 {
     internal partial class DebugTab
     {

@@ -5,15 +5,15 @@ using System.Security.Authentication;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.RegularExpressions;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using FluentFTP;
 using FluentFTP.Exceptions;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     /// <summary>
     ///     Uploads the output files to an FTP server. The connection is protected with TLS (FTPS) by default:

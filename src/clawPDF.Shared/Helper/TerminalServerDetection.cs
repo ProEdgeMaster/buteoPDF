@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public class TerminalServerDetection
     {

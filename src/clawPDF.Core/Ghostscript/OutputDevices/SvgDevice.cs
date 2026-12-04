@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Utilities;
 using SystemInterface.IO;
 
-namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
+namespace ButeoPDF.Core.Ghostscript.OutputDevices
 {
     /// <summary>
     ///     Extends OutputDevice to create SVG file

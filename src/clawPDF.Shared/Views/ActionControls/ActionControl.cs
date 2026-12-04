@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
 using System.Windows.Controls;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.Properties;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.Properties;
 
-namespace clawSoft.clawPDF.Shared.Views.ActionControls
+namespace ButeoPDF.Shared.Views.ActionControls
 {
     public class ActionControl : UserControl, INotifyPropertyChanged
     {

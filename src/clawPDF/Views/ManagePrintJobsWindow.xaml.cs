@@ -3,11 +3,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.ViewModels;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.ViewModels;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class ManagePrintJobsWindow : Window
     {

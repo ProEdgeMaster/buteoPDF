@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Startup
+﻿namespace ButeoPDF.Startup
 {
     internal interface IAppStart
     {

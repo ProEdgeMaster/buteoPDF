@@ -7,10 +7,10 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("ButeoPDF.Bridge")]
 [assembly: AssemblyDescription("ButeoPDF Bridge")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Andrew Hess // clawSoft")]
+[assembly: AssemblyCompany("Filipe Figueiredo")]
 [assembly: AssemblyProduct("ButeoPDF.Bridge")]
-[assembly: AssemblyCopyright("Copyright ©  2023")]
-[assembly: AssemblyTrademark("Copyright © 2023 Andrew Hess // clawSoft")]
+[assembly: AssemblyCopyright("Copyright © 2026 F.Figueiredo (ProEdgeMaster). Based on clawPDF, Copyright © 2023 Andrew Hess // clawSoft")]
+[assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
 // Durch Festlegen von ComVisible auf FALSE werden die Typen in dieser Assembly

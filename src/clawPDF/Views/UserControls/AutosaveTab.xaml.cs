@@ -1,13 +1,13 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels.UserControls;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels.UserControls;
 using ComboBox = System.Windows.Controls.ComboBox;
 using TextBox = System.Windows.Controls.TextBox;
 using UserControl = System.Windows.Controls.UserControl;
 
-namespace clawSoft.clawPDF.Views.UserControls
+namespace ButeoPDF.Views.UserControls
 {
     internal partial class AutosaveTab : UserControl
     {

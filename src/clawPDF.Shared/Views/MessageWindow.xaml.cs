@@ -7,11 +7,11 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
 using Image = System.Windows.Controls.Image;
 
-namespace clawSoft.clawPDF.Shared.Views
+namespace ButeoPDF.Shared.Views
 {
     public partial class MessageWindow : Window
     {

@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper;
 using NLog;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     internal class NewPsJobStart : MaybePipedStart
     {

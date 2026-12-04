@@ -4,15 +4,15 @@ using System.IO;
 using System.Linq;
 using System.ServiceProcess;
 using System.Threading;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.IO;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.IO;
 using NLog;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.Assistants
+namespace ButeoPDF.Assistants
 {
     internal class RepairPrinterAssistant
     {
@@ -119,21 +119,7 @@ namespace clawSoft.clawPDF.Assistants
 
         public void WaitForPrintSpooler()
         {
-            ServiceController printSpooler = new ServiceController("Spooler");
-
-            Stopwatch stopwatch = Stopwatch.StartNew();
-
-            while (printSpooler.Status != ServiceControllerStatus.Running && stopwatch.ElapsedMilliseconds < 120000)
-            {
-                printSpooler.Refresh();
-                Thread.Sleep(3000);
-            }
-
-            stopwatch.Stop();
-
-            if (printSpooler.Status != ServiceControllerStatus.Running)
-            {
-            }
+            ButeoPDF.Utilities.PrintSpoolerHelper.WaitUntilRunning();
         }
     }
 }

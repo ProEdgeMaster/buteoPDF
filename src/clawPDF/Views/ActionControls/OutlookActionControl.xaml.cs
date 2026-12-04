@@ -1,17 +1,17 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Windows;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels.UserControls;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.Shared.Views.ActionControls;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels.UserControls;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Shared.Views.ActionControls;
 using NLog;
 
-namespace clawSoft.clawPDF.Views.ActionControls
+namespace ButeoPDF.Views.ActionControls
 {
     internal partial class OutlookActionControl : ActionControl
     {

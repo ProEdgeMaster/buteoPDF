@@ -1,8 +1,8 @@
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Helper
+namespace ButeoPDF.Core.Helper
 {
     /// <summary>Which secret of a profile is meant. The name is part of the Credential Manager target.</summary>
     public enum SecretKind

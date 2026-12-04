@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using Microsoft.Win32;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Policies
+namespace ButeoPDF.Core.Policies
 {
     /// <summary>
     ///     Reads the Group Policy settings of ButeoPDF and applies them to the settings objects.

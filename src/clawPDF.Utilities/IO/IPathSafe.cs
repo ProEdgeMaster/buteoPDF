@@ -1,4 +1,4 @@
-namespace clawSoft.clawPDF.Utilities.IO
+namespace ButeoPDF.Utilities.IO
 {
     public interface IPathSafe
     {

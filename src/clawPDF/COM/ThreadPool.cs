@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading;
-using clawSoft.clawPDF.Utilities.Threading;
+using ButeoPDF.Utilities.Threading;
 using NLog;
 
-namespace clawSoft.clawPDF.COM
+namespace ButeoPDF.COM
 {
     public class ThreadPool
     {

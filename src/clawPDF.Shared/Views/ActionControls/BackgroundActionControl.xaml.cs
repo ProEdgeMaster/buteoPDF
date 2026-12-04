@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Windows;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Shared.Helper;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.Shared.Views.ActionControls
+namespace ButeoPDF.Shared.Views.ActionControls
 {
     public partial class BackgroundActionControl : ActionControl
     {

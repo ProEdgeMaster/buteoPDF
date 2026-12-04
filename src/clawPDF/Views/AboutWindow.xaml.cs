@@ -4,11 +4,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using clawSoft.clawPDF.Helper;
+using ButeoPDF.Helper;
 using Wpf.Ui.Appearance;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class AboutWindow
     {
@@ -40,19 +40,7 @@ namespace clawSoft.clawPDF.Views
 
         private void ShowUrlInBrowser(string url)
         {
-            if (string.IsNullOrWhiteSpace(url))
-                return;
-
-            try
-            {
-                Process.Start(url);
-            }
-            catch (Win32Exception)
-            {
-            }
-            catch (FileNotFoundException)
-            {
-            }
+            UrlLauncher.Open(url);
         }
 
         private void CompanyButton_OnClick(object sender, RoutedEventArgs e)

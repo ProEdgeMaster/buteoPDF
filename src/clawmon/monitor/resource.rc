@@ -31,11 +31,11 @@ BEGIN
 BLOCK "04090000"
 BEGIN
 VALUE "Comments", "Released under the terms of the GNU General Public License"
-VALUE "CompanyName", "Andrew Hess // clawSoft"
+VALUE "CompanyName", "Filipe Figueiredo"
 VALUE "FileDescription", "Printer port monitor"
 VALUE "FileVersion", "1.2.0.0"
 VALUE "InternalName", "clawmon"
-VALUE "LegalCopyright", "Copyright © 2023 // Andrew Hess // clawSoft"
+VALUE "LegalCopyright", "Copyright (C) 2026 F.Figueiredo (ProEdgeMaster). Based on clawmon, Copyright (C) 2023 Andrew Hess // clawSoft"
 VALUE "OriginalFilename", "clawmon.dll"
 VALUE "ProductName", "clawmon"
 VALUE "ProductVersion", "1.2.0.0"

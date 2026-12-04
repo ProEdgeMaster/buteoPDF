@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Text;
 using System.Threading;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Ghostscript;
-using clawSoft.clawPDF.Core.Ghostscript.OutputDevices;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.PDFProcessing;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Ghostscript;
+using ButeoPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.PDFProcessing;
 using SystemInterface.IO;
 using SystemWrapper.IO;
-using static clawSoft.clawPDF.Core.Ghostscript.GhostScript;
+using static ButeoPDF.Core.Ghostscript.GhostScript;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     /// <summary>
     ///     The GhostscriptJob class processes a Job with Ghostscript.

@@ -1,15 +1,15 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Windows.Data;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.ViewModels.Wrapper;
-using clawSoft.clawPDF.Shared.Views;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.ViewModels.Wrapper;
+using ButeoPDF.Shared.Views;
 
-namespace clawSoft.clawPDF.ViewModels
+namespace ButeoPDF.ViewModels
 {
     internal class ProfileSettingsViewModel : ViewModelBase
     {

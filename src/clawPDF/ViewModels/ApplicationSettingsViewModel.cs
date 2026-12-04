@@ -1,8 +1,8 @@
 ﻿using System;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.ViewModels;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.ViewModels;
 
-namespace clawSoft.clawPDF.ViewModels
+namespace ButeoPDF.ViewModels
 {
     internal class ApplicationSettingsViewModel : ViewModelBase
     {

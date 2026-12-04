@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Utilities;
 using SystemInterface.IO;
 
-namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
+namespace ButeoPDF.Core.Ghostscript.OutputDevices
 {
     public class TextDevice : OutputDevice
     {

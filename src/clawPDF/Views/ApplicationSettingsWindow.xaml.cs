@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.ViewModels;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.ViewModels;
 using Wpf.Ui.Appearance;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class ApplicationSettingsWindow
     {

@@ -1,7 +1,7 @@
-﻿using clawSoft.clawPDF.Threading;
+﻿using ButeoPDF.Threading;
 using NLog;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     internal class MainWindowStart : MaybePipedStart
     {

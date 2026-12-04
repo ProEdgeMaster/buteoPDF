@@ -1,8 +1,8 @@
 ﻿using System;
 using System.IO;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Settings.Enums;
 
-namespace clawSoft.clawPDF.Core
+namespace ButeoPDF.Core
 {
     public class OutputFormatHelper
     {

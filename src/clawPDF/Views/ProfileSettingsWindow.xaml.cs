@@ -4,20 +4,20 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.Shared.Views.ActionControls;
-using clawSoft.clawPDF.Utilities.Tokens;
-using clawSoft.clawPDF.ViewModels;
-using clawSoft.clawPDF.Views.ActionControls;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Shared.Views.ActionControls;
+using ButeoPDF.Utilities.Tokens;
+using ButeoPDF.ViewModels;
+using ButeoPDF.Views.ActionControls;
 using Wpf.Ui.Appearance;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class ProfileSettingsWindow
     {
@@ -252,16 +252,7 @@ namespace clawSoft.clawPDF.Views
 
         private void ShowUrlInBrowser(string url)
         {
-            try
-            {
-                Process.Start(url);
-            }
-            catch (Win32Exception)
-            {
-            }
-            catch (FileNotFoundException)
-            {
-            }
+            UrlLauncher.Open(url);
         }
     }
 }

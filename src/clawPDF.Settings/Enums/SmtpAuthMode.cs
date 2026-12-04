@@ -1,4 +1,4 @@
-namespace clawSoft.clawPDF.Core.Settings.Enums
+namespace ButeoPDF.Core.Settings.Enums
 {
     /// <summary>
     ///     How ButeoPDF authenticates at the SMTP server.

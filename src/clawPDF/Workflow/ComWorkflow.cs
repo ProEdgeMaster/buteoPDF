@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Runtime.InteropServices;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.Workflow
+namespace ButeoPDF.Workflow
 {
     internal class ComWorkflow : ConversionWorkflow
     {

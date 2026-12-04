@@ -3,13 +3,13 @@ using System.Drawing;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities.Threading;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities.Threading;
 using Microsoft.Win32;
 using NLog;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     /// <summary>
     ///     Keeps ButeoPDF resident in the user's session (System Tray) so the Named Pipe server

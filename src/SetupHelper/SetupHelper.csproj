@@ -8,7 +8,7 @@
     <ProjectGuid>{4BBD6F42-9111-4452-A2C1-9E02F65592D2}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>clawSoft.clawPDF.SetupHelper</RootNamespace>
+    <RootNamespace>ButeoPDF.SetupHelper</RootNamespace>
     <AssemblyName>SetupHelper</AssemblyName>
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>

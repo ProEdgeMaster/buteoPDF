@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
-using clawSoft.clawPDF.Core.Settings;
+using ButeoPDF.Core.Settings;
 
-namespace clawSoft.clawPDF.Core.Helper
+namespace ButeoPDF.Core.Helper
 {
     /// <summary>What is wrong with a profile after settings were imported from a file without passwords.</summary>
     public enum ImportIssueKind

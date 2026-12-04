@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 
-namespace clawSoft.clawPDF.Utilities
+namespace ButeoPDF.Utilities
 {
     /// <summary>
     /// Implements reusable retry logic to retry actions that might fail with an exception after a given timespan.
@@ -44,6 +44,9 @@ namespace clawSoft.clawPDF.Utilities
             int retryCount = 3,
             Predicate<Exception> retryCondition = null)
         {
+            if (retryCount < 1)
+                throw new ArgumentOutOfRangeException(nameof(retryCount), "At least one attempt is required.");
+
             var exceptions = new List<Exception>();
 
             for (int retry = 0; retry < retryCount; retry++)

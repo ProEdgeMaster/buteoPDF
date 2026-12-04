@@ -1,4 +1,4 @@
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -17,8 +17,12 @@ namespace clawPDF.Bridge
     {
         private static string filePath = Path.GetDirectoryName(Application.ExecutablePath) + @"\NetworkPrinter.bin";
 
+        private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("ButeoPDF.Bridge.Logon.v1");
+
         private static void Main(string[] args)
         {
+            ButeoPDF.Utilities.DllSearchHardening.Apply();
+
             var clp = new CommandLineParser(args);
 
             var showUsage = true;
@@ -158,7 +162,7 @@ namespace clawPDF.Bridge
         private static void SaveLogon(string username, string domain, string password)
         {
             byte[] data = Encoding.UTF8.GetBytes($"{domain},{username},{password}");
-            byte[] encryptedData = ProtectedData.Protect(data, null, DataProtectionScope.LocalMachine);
+            byte[] encryptedData = ProtectedData.Protect(data, Entropy, DataProtectionScope.LocalMachine);
             File.WriteAllBytes(filePath, encryptedData);
 
             FileSecurity fileSecurity = new FileSecurity(filePath, AccessControlSections.None);
@@ -235,7 +239,16 @@ namespace clawPDF.Bridge
             try
             {
                 byte[] encryptedData = File.ReadAllBytes(filePath);
-                byte[] data = ProtectedData.Unprotect(encryptedData, null, DataProtectionScope.LocalMachine);
+                byte[] data;
+                try
+                {
+                    data = ProtectedData.Unprotect(encryptedData, Entropy, DataProtectionScope.LocalMachine);
+                }
+                catch (CryptographicException)
+                {
+                    // file written by an older version without entropy
+                    data = ProtectedData.Unprotect(encryptedData, null, DataProtectionScope.LocalMachine);
+                }
                 string[] credentials = Encoding.UTF8.GetString(data).Split(',');
                 string domain = credentials[0];
                 string username = credentials[1];

@@ -6,23 +6,28 @@ using System.ServiceProcess;
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
-using clawSoft.clawPDF.Assistants;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.Helper.Logging;
-using clawSoft.clawPDF.Startup;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities.Communication;
-using clawSoft.clawPDF.Utilities.Registry;
+using ButeoPDF.Assistants;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper.Logging;
+using ButeoPDF.Startup;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities.Communication;
+using ButeoPDF.Utilities.Registry;
 using NLog;
 using Application = System.Windows.Forms.Application;
 
-namespace clawSoft.clawPDF
+namespace ButeoPDF
 {
     public partial class App
     {
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+
+        static App()
+        {
+            ButeoPDF.Utilities.DllSearchHardening.Apply();
+        }
 
         public App()
         {

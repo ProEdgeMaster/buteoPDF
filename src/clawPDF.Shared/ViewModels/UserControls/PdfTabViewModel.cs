@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.PDFProcessing;
-using clawSoft.clawPDF.Shared.Helper;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.PDFProcessing;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.Shared.ViewModels.UserControls
+namespace ButeoPDF.Shared.ViewModels.UserControls
 {
     public class PdfTabViewModel : CurrentProfileViewModel
     {

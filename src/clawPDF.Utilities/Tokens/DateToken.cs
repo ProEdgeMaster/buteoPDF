@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using SystemInterface;
 
-namespace clawSoft.clawPDF.Utilities.Tokens
+namespace ButeoPDF.Utilities.Tokens
 {
     /// <summary>
     ///     Class for Token with Name of type string and Value of type DateTime.

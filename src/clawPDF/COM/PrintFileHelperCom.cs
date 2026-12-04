@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.PrintFile;
+using ButeoPDF.Helper;
+using ButeoPDF.PrintFile;
 
-namespace clawSoft.clawPDF.COM
+namespace ButeoPDF.COM
 {
     internal class PrintFileHelperCom : PrintFileHelperBase
     {

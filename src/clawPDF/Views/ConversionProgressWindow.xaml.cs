@@ -2,10 +2,10 @@
 using System.Timers;
 using System.Windows;
 using System.Windows.Automation;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     /// <summary>
     ///     Small, accessible progress dialog shown while a job is being converted.

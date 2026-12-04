@@ -1,7 +1,7 @@
 using System;
 using Microsoft.Win32;
 
-namespace pdfforge.DataStorage.Storage
+namespace ButeoPDF.Utilities.DataStorage.Storage
 {
     public class RegistryStorage : IStorage
     {

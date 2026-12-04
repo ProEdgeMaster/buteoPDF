@@ -1,21 +1,21 @@
 using System;
-using clawSoft.clawPDF.Core.Policies;
+using ButeoPDF.Core.Policies;
 using System.Threading;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Exceptions;
-using clawSoft.clawPDF.PDFProcessing;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.Threading;
-using clawSoft.clawPDF.Views;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Exceptions;
+using ButeoPDF.PDFProcessing;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.Threading;
+using ButeoPDF.Views;
 using NLog;
 
-namespace clawSoft.clawPDF.Workflow
+namespace ButeoPDF.Workflow
 {
     /// <summary>
     ///     Defines the different stats the workflow can be in

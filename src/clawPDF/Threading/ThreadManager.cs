@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Windows;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Utilities.Communication;
-using clawSoft.clawPDF.Utilities.Threading;
-using clawSoft.clawPDF.Views;
+using ButeoPDF.Helper;
+using ButeoPDF.Utilities.Communication;
+using ButeoPDF.Utilities.Threading;
+using ButeoPDF.Views;
 using NLog;
 
-namespace clawSoft.clawPDF.Threading
+namespace ButeoPDF.Threading
 {
     /// <summary>
     ///     The ThreadManager class handles and watches all applications threads. If all registered threads are finished, the

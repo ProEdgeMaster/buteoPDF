@@ -203,4 +203,4 @@ The Ghostscript DLLs and the OCR data are regular files in the repository (the r
 # License
 
 ButeoPDF is licensed under AGPL v3 license<br>
-Copyright (C) 2023 // Andrew Hess // clawSoft (clawPDF), with the changes of the ButeoPDF project
+Copyright (C) 2026 F.Figueiredo (ProEdgeMaster), based on clawPDF, Copyright (C) 2023 // Andrew Hess // clawSoft

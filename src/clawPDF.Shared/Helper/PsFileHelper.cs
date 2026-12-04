@@ -1,11 +1,11 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Utilities.IO;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Utilities.IO;
 using NLog;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public static class PsFileHelper
     {

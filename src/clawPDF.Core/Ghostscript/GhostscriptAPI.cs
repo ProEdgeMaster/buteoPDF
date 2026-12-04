@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
-namespace clawSoft.clawPDF.Core.Ghostscript
+namespace ButeoPDF.Core.Ghostscript
 {
     internal static class GhostscriptAPI
     {

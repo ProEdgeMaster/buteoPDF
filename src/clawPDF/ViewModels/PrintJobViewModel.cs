@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Data;
 using System.Windows.Threading;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
 
-namespace clawSoft.clawPDF.ViewModels
+namespace ButeoPDF.ViewModels
 {
     internal class PrintJobViewModel : ViewModelBase
     {

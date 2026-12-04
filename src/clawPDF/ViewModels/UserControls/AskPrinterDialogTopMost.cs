@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.ViewModels.UserControls
+﻿namespace ButeoPDF.ViewModels.UserControls
 {
     internal class AskPrinterDialogTopMost
     {

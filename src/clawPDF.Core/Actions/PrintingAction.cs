@@ -1,10 +1,10 @@
 ﻿using System;
-using clawSoft.clawPDF.Core.Ghostscript;
-using clawSoft.clawPDF.Core.Ghostscript.OutputDevices;
-using clawSoft.clawPDF.Core.Jobs;
+using ButeoPDF.Core.Ghostscript;
+using ButeoPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Jobs;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     /// <summary>
     ///     Implements the action to print the input files

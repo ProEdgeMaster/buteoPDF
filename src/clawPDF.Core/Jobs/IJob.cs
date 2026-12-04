@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Utilities.Tokens;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     /// <summary>
     ///     A Job is the item to do a conversion from a source format to the final file formats like PDF.

@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Shared.ViewModels
+﻿namespace ButeoPDF.Shared.ViewModels
 {
     public class TimeServerPasswordViewModel : ViewModelBase
     {

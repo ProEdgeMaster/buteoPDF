@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Utilities;
-using pdfforge.DataStorage;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.DataStorage;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     /// <summary>
     ///     TranslationUtil provides functionality that is used in conjunction with the DynamicTranslator classes.

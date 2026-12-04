@@ -1,7 +1,7 @@
 using System.Drawing;
 using System.Globalization;
 using System.Text;
-using pdfforge.DataStorage;
+using ButeoPDF.Utilities.DataStorage;
 
 // Custom Code starts here
 // START_CUSTOM_SECTION:INCLUDES
@@ -13,7 +13,7 @@ using pdfforge.DataStorage;
 // ! Do not edit it outside the sections for custom code.
 // ! These changes will be deleted during the next generation run
 
-namespace clawSoft.clawPDF.Core.Settings
+namespace ButeoPDF.Core.Settings
 {
     /// <summary>
     ///     Place a stamp text on all pages of the document

@@ -4,10 +4,10 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels.UserControls;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels.UserControls;
 
-namespace clawSoft.clawPDF.Shared.Views.UserControls
+namespace ButeoPDF.Shared.Views.UserControls
 {
     public partial class OCRTab : UserControl
     {
@@ -23,16 +23,7 @@ namespace clawSoft.clawPDF.Shared.Views.UserControls
 
         private void ShowUrlInBrowser(string url)
         {
-            try
-            {
-                Process.Start(url);
-            }
-            catch (Win32Exception)
-            {
-            }
-            catch (FileNotFoundException)
-            {
-            }
+            UrlLauncher.Open(url);
         }
 
         private void openTessdataSource_Click(object sender, RoutedEventArgs e)

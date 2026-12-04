@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.Process;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.Process;
 using NLog;
 
-namespace clawSoft.clawPDF.PrintFile
+namespace ButeoPDF.PrintFile
 {
     internal enum PrintType
     {

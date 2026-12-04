@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Core.Actions.Smtp;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Actions.Smtp;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     public class SmtpMailAction : IAction, ICheckable
     {

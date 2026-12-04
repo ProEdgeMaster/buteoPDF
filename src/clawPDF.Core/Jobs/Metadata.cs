@@ -1,6 +1,6 @@
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.Utilities;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     /// <summary>
     ///     The Metadata class holds information about the printed document

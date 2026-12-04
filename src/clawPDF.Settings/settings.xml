@@ -2,7 +2,7 @@
 
 <datastorage>
 	<options>
-		<namespace>clawSoft.clawPDF.Core.Settings</namespace>
+		<namespace>ButeoPDF.Core.Settings</namespace>
 		<generatorVersion>0.6.0.0</generatorVersion>
 	</options>
 	<classes>

@@ -1,7 +1,7 @@
 ﻿using System;
 using SystemInterface.Microsoft.Win32;
 
-namespace clawSoft.clawPDF.Utilities.Registry
+namespace ButeoPDF.Utilities.Registry
 {
     /// <summary>
     ///     http://www.codeproject.com/Articles/16343/Copy-and-Rename-Registry-Keys

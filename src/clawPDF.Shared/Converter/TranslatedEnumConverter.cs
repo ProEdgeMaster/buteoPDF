@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Globalization;
 using System.Windows.Data;
-using clawSoft.clawPDF.Shared.Helper;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.Shared.Converter
+namespace ButeoPDF.Shared.Converter
 {
     internal class TranslatedEnumConverter : IValueConverter
     {

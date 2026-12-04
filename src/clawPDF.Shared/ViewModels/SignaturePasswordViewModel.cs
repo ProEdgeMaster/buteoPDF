@@ -1,7 +1,7 @@
 ﻿using System;
-using clawSoft.clawPDF.Core.Actions;
+using ButeoPDF.Core.Actions;
 
-namespace clawSoft.clawPDF.Shared.ViewModels
+namespace ButeoPDF.Shared.ViewModels
 {
     public class SignaturePasswordViewModel : ViewModelBase
     {

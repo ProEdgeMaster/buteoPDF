@@ -2,11 +2,11 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Utilities.Tokens;
 
-namespace clawSoft.clawPDF.Shared.Views.ActionControls
+namespace ButeoPDF.Shared.Views.ActionControls
 {
     public partial class ScriptActionControl : ActionControl
     {

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using pdfforge.DataStorage;
-using pdfforge.DataStorage.Storage;
+using ButeoPDF.Utilities.DataStorage;
+using ButeoPDF.Utilities.DataStorage.Storage;
 
 // Custom Code starts here
 // START_CUSTOM_SECTION:INCLUDES
@@ -15,7 +15,7 @@ using pdfforge.DataStorage.Storage;
 // ! Do not edit it outside the sections for custom code.
 // ! These changes will be deleted during the next generation run
 
-namespace clawSoft.clawPDF.Core.Settings
+namespace ButeoPDF.Core.Settings
 {
     /// <summary>
     ///     Container class for clawPDF settings and profiles

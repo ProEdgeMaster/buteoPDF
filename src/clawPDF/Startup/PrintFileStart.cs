@@ -1,8 +1,8 @@
 ﻿using System.IO;
-using clawSoft.clawPDF.Assistants;
+using ButeoPDF.Assistants;
 using NLog;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     internal class PrintFileStart : IAppStart
     {

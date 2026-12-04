@@ -8,10 +8,10 @@ using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Media;
-using pdfforge.DataStorage;
-using pdfforge.DataStorage.Storage;
+using ButeoPDF.Utilities.DataStorage;
+using ButeoPDF.Utilities.DataStorage.Storage;
 
-namespace pdfforge.DynamicTranslator
+namespace ButeoPDF.Shared.DynamicTranslator
 {
     public abstract class Translator
     {

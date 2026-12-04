@@ -1,26 +1,29 @@
 using System;
-using clawSoft.clawPDF.Core.Policies;
+using ButeoPDF.Core.Policies;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.Helper.Logging;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper.Logging;
 using Microsoft.Win32;
 using NLog;
-using pdfforge.DataStorage;
-using pdfforge.DataStorage.Storage;
+using ButeoPDF.Utilities.DataStorage;
+using ButeoPDF.Utilities.DataStorage.Storage;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     /// <summary>
     ///     SettingsHelper provides static methods and properties to handle the settings.
     /// </summary>
     internal class SettingsHelper
     {
-        private static clawPDFSettings _settings;
+        private static volatile clawPDFSettings _settings;
+
+        // several UI threads can ask for the settings at the same time
+        private static readonly object SettingsLock = new object();
 
         /// <summary>
         ///     Gets the current application-wide settings instance. The settings will be loaded if required.
@@ -31,9 +34,13 @@ namespace clawSoft.clawPDF.Helper
         {
             get
             {
-                if (_settings == null) Init();
+                // the lock makes other threads wait while the settings are being loaded
+                lock (SettingsLock)
+                {
+                    if (_settings == null) Init();
 
-                return _settings;
+                    return _settings;
+                }
             }
         }
 
@@ -146,8 +153,12 @@ namespace clawSoft.clawPDF.Helper
         /// </summary>
         public static void Init()
         {
-            if (_settings == null)
-                LoadSettings();
+            if (_settings != null)
+                return;
+
+            lock (SettingsLock)
+                if (_settings == null)
+                    LoadSettings();
         }
 
         /// <summary>
@@ -155,7 +166,8 @@ namespace clawSoft.clawPDF.Helper
         /// </summary>
         public static void ReloadSettings()
         {
-            LoadSettings();
+            lock (SettingsLock)
+                LoadSettings();
         }
 
         /// <summary>
@@ -185,13 +197,16 @@ namespace clawSoft.clawPDF.Helper
             if (_settings == null)
                 throw new NullReferenceException("The settings have not been loaded before");
 
-            CheckGuids();
+            lock (SettingsLock)
+            {
+                CheckGuids();
 
-            // managed values are never stored with a user change
-            ApplyPolicies(_settings);
+                // managed values are never stored with a user change
+                ApplyPolicies(_settings);
 
-            _logger.Debug("Saving settings");
-            _settings.SaveData("");
+                _logger.Debug("Saving settings");
+                _settings.SaveData("");
+            }
 
             if (_logger.IsTraceEnabled)
             {

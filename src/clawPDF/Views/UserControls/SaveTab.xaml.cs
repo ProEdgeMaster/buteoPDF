@@ -2,14 +2,14 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels.UserControls;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels.UserControls;
+using ButeoPDF.Shared.DynamicTranslator;
 using ComboBox = System.Windows.Controls.ComboBox;
 using TextBox = System.Windows.Controls.TextBox;
 
-namespace clawSoft.clawPDF.Views.UserControls
+namespace ButeoPDF.Views.UserControls
 {
     internal partial class SaveTab
     {

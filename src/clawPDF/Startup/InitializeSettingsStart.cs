@@ -1,6 +1,6 @@
-﻿using clawSoft.clawPDF.Helper;
+﻿using ButeoPDF.Helper;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     internal class InitializeSettingsStart : IAppStart
     {

@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Mail
+﻿namespace ButeoPDF.Mail
 {
     public interface IEmailClientFactory
     {

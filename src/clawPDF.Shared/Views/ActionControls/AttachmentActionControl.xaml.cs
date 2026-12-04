@@ -1,7 +1,7 @@
 ﻿using System.Windows;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.Shared.Views.ActionControls
+namespace ButeoPDF.Shared.Views.ActionControls
 {
     public partial class AttachmentActionControl : ActionControl
     {

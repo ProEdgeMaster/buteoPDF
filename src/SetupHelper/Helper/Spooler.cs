@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace clawSoft.clawPDF.SetupHelper.Helper
+namespace ButeoPDF.SetupHelper.Helper
 {
     internal class Spooler
     {

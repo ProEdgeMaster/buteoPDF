@@ -3,15 +3,17 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using Microsoft.Win32;
-using clawSoft.clawPDF.SetupHelper.Driver;
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.SetupHelper.Driver;
+using ButeoPDF.Utilities;
 
-namespace clawSoft.clawPDF.SetupHelper
+namespace ButeoPDF.SetupHelper
 {
     internal class Program
     {
         private static void Main(string[] args)
         {
+            ButeoPDF.Utilities.DllSearchHardening.Apply();
+
             var showUsage = true;
 
             var clp = new CommandLineParser(args);

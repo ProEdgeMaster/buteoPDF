@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Shared.Helper;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.ViewModels.UserControls
+namespace ButeoPDF.ViewModels.UserControls
 {
     internal class GeneralTabViewModel : ApplicationSettingsViewModel
     {

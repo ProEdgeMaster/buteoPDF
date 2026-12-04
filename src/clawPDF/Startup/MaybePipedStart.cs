@@ -1,10 +1,10 @@
 using System;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities.Communication;
+using ButeoPDF.Helper;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities.Communication;
 using NLog;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     internal abstract class MaybePipedStart : IAppStart
     {

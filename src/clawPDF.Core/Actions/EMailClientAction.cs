@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Text.RegularExpressions;
 using iText.Kernel.Pdf.Canvas.Parser.Listener;
-using clawSoft.clawPDF.Core.Helper;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Mail;
+using ButeoPDF.Core.Helper;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Mail;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
 using NLog;
@@ -12,7 +12,7 @@ using PdfToSvg;
 using Org.BouncyCastle.Cms;
 using System.Linq;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     public class EMailClientAction : IAction
     {

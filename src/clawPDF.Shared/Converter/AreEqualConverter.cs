@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace clawSoft.clawPDF.Shared.Converter
+namespace ButeoPDF.Shared.Converter
 {
     public class AreEqualConverter : DependencyObject, IValueConverter
     {

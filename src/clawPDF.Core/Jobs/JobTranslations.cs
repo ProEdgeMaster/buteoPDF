@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Core.Jobs
+﻿namespace ButeoPDF.Core.Jobs
 {
     public class JobTranslations
     {

@@ -1,4 +1,4 @@
-<Window x:Class="clawSoft.clawPDF.Shared.Views.InputBoxWindow"
+<Window x:Class="ButeoPDF.Shared.Views.InputBoxWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ButeoPDF"

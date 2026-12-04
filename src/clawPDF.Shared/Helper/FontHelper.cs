@@ -4,7 +4,7 @@ using System.Drawing.Text;
 using System.IO;
 using System.Net;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     internal static class FontHelper
     {

@@ -1,14 +1,14 @@
 ﻿using System;
 using System.IO;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas;
 using iText.Kernel.Pdf.Xobject;
 using NLog;
 
-namespace clawSoft.clawPDF.PDFProcessing
+namespace ButeoPDF.PDFProcessing
 {
     internal class BackgroundAdder
     {

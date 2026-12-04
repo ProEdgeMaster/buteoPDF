@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Properties;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Properties;
 
-namespace clawSoft.clawPDF.ViewModels.Wrapper
+namespace ButeoPDF.ViewModels.Wrapper
 {
     internal class PrinterMappingWrapper : INotifyPropertyChanged
     {

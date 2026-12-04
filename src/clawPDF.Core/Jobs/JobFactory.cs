@@ -1,6 +1,6 @@
-﻿using clawSoft.clawPDF.Core.Settings;
+﻿using ButeoPDF.Core.Settings;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     public static class JobFactory
     {

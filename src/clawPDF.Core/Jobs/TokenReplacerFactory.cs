@@ -1,13 +1,13 @@
 ﻿using System.Linq;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.IO;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.IO;
+using ButeoPDF.Utilities.Tokens;
 using SystemInterface;
 using SystemInterface.IO;
 using SystemWrapper;
 using SystemWrapper.IO;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     public class TokenReplacerFactory
     {

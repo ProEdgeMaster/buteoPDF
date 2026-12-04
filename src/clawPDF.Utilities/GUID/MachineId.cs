@@ -1,9 +1,9 @@
 ﻿using System;
-using clawSoft.clawPDF.Utilities.WindowsApi;
+using ButeoPDF.Utilities.WindowsApi;
 using SystemInterface.Microsoft.Win32;
 using SystemWrapper.Microsoft.Win32;
 
-namespace clawSoft.clawPDF.Utilities.GUID
+namespace ButeoPDF.Utilities.GUID
 {
     public class MachineId
     {

@@ -1,7 +1,7 @@
 ﻿using System;
-using pdfforge.DataStorage;
+using ButeoPDF.Utilities.DataStorage;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     internal class DataUpgrader
     {

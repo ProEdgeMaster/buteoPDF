@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using clawSoft.clawPDF.PrintFile;
+using ButeoPDF.PrintFile;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     /// <summary>
     ///     The PrintFileHelper implements the  PrintFileHelperBase functionalities without user interaction

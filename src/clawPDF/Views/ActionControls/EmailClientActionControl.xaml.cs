@@ -1,15 +1,15 @@
 using System;
 using System.IO;
 using System.Windows;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Mail;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels.UserControls;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.Shared.Views.ActionControls;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Mail;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels.UserControls;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Shared.Views.ActionControls;
 using NLog;
 
-namespace clawSoft.clawPDF.Views.ActionControls
+namespace ButeoPDF.Views.ActionControls
 {
     internal partial class EmailClientActionControl : ActionControl
     {

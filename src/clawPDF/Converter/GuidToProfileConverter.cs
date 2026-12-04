@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Data;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
 
-namespace clawSoft.clawPDF.Converter
+namespace ButeoPDF.Converter
 {
     [ValueConversion(typeof(string), typeof(string))]
     internal class GuidToProfileConverter : IValueConverter

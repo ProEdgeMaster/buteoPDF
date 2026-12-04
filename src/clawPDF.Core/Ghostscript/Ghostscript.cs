@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using clawSoft.clawPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Ghostscript.OutputDevices;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Ghostscript
+namespace ButeoPDF.Core.Ghostscript
 {
     /// <summary>
     ///     Provides access to Ghostscript, either through DLL access or by calling the Ghostscript exe
@@ -27,14 +27,6 @@ namespace clawSoft.clawPDF.Core.Ghostscript
         private bool Run(IList<string> parameters, string tempOutputFolder)
         {
             _logger.Debug("Ghostscript Parameters:\r\n" + string.Join("\r\n", parameters));
-
-            // Start the child process.
-            var p = new Process();
-            // Redirect the output stream of the child process.
-            p.StartInfo.UseShellExecute = false;
-            p.StartInfo.RedirectStandardOutput = true;
-            p.StartInfo.FileName = GhostscriptVersion.DllPath;
-            p.StartInfo.CreateNoWindow = true;
 
             var ghostScriptArguments = parameters.ToArray();
             GhostscriptCall.CallAPI(ghostScriptArguments);

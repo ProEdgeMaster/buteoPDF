@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities.Communication;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities.Communication;
 
-namespace clawSoft.clawPDF.COM
+namespace ButeoPDF.COM
 {
     [ComVisible(true)]
     [InterfaceType(ComInterfaceType.InterfaceIsIDispatch)]

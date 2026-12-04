@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace pdfforge.DataStorage
+namespace ButeoPDF.Utilities.DataStorage
 {
     /// <summary>
     ///     Clean-room hierarchical key/value data container compatible with ButeoPDF settings and INF/INI files.

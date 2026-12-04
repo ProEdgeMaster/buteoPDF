@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
-using clawSoft.clawPDF.Shared.Properties;
+using ButeoPDF.Shared.Properties;
 
-namespace clawSoft.clawPDF.Shared.Views.ActionControls
+namespace ButeoPDF.Shared.Views.ActionControls
 {
     public class ActionBundle : INotifyPropertyChanged
     {

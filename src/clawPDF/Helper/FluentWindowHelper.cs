@@ -2,12 +2,12 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Markup;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     /// <summary>
     ///     Shared setup for windows that use the WPF UI (Fluent) look. The WPF UI resource dictionaries are merged

@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace clawSoft.clawPDF.Core.Helper
+namespace ButeoPDF.Core.Helper
 {
     /// <summary>A place that keeps secrets for the current user (the Windows Credential Manager in production).</summary>
     public interface ICredentialStore

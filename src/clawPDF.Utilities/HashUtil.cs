@@ -2,7 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace clawSoft.clawPDF.Utilities
+namespace ButeoPDF.Utilities
 {
     public class HashUtil
     {

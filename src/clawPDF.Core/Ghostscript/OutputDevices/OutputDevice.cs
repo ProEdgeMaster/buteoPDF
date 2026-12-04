@@ -6,16 +6,16 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Text;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.IO;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.IO;
 using NLog;
 using SystemInterface.IO;
 using SystemWrapper.IO;
 
-namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
+namespace ButeoPDF.Core.Ghostscript.OutputDevices
 {
     /// <summary>
     ///     The abstract class OutputDevice holds methods and properties that handle the Ghostscript parameters. The device
@@ -69,6 +69,16 @@ namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
         /// </summary>
         /// <param name="ghostscriptVersion"></param>
         /// <returns>A list of parameters that will be passed to Ghostscript</returns>
+        private static bool IsUnsafeParameter(string parameter)
+        {
+            if (string.IsNullOrEmpty(parameter))
+                return false;
+
+            var p = parameter.TrimStart('-', '/').ToUpperInvariant();
+            return p.StartsWith("DNOSAFER") || p.StartsWith("DDELAYSAFER") || p.StartsWith("DPARANOIDSAFER=FALSE")
+                   || p.StartsWith("PERMIT-FILE-") || p.StartsWith("DNOSAFER");
+        }
+
         public IList<string> GetGhostScriptParameters(GhostscriptVersion ghostscriptVersion)
         {
             IList<string> parameters = new List<string>();
@@ -92,7 +102,16 @@ namespace clawSoft.clawPDF.Core.Ghostscript.OutputDevices
             {
                 var args = FileUtil.Instance.CommandLineToArgs(Job.Profile.Ghostscript.AdditionalGsParameters);
                 foreach (var s in args)
+                {
+                    // user parameters must never switch off the Ghostscript sandbox
+                    if (IsUnsafeParameter(s))
+                    {
+                        Logger.Warn("The Ghostscript parameter '{0}' is not allowed and was ignored.", s);
+                        continue;
+                    }
+
                     parameters.Add(s);
+                }
             }
 
             //Dictonary-Parameters must be the last Parameters

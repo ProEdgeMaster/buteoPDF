@@ -2,20 +2,20 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Ghostscript.OutputDevices;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.PDFProcessing;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.IO;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.PDFProcessing;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.IO;
+using ButeoPDF.Utilities.Tokens;
 using NLog;
 using PdfToSvg;
 using SystemInterface.IO;
 using SystemWrapper.IO;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     /// <summary>
     ///     AbstractJob implements a few methods of the Job interface that can be shared among the Job types
@@ -779,7 +779,7 @@ namespace clawSoft.clawPDF.Core.Jobs
                     Logger.Debug("Copied output file \"{0}\" \r\nto \"{1}\"", tempFile, outputFile);
                     return true;
                 }
-                catch (IOException ioException)
+                catch (Exception ioException) when (ioException is IOException || ioException is UnauthorizedAccessException)
                 {
                     Logger.Warn(
                         "Error while copying to target file (attempt {3}/{4}).\r\nfrom\"{0}\" \r\nto \"{1}\"\r\n{2}",

@@ -1,13 +1,13 @@
 using System;
 using System.IO;
 using System.Windows;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.Registry;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.Registry;
 
-namespace clawSoft.clawPDF.Workflow
+namespace ButeoPDF.Workflow
 {
     /// <summary>
     ///     The autosave workflow implements the workflow steps with auto save. Most interaction requests are answered with

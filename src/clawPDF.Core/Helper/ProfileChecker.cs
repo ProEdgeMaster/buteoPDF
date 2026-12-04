@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Helper
+namespace ButeoPDF.Core.Helper
 {
     public static class ProfileChecker
     {

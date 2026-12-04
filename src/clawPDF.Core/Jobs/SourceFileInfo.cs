@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Globalization;
 using System.IO;
-using pdfforge.DataStorage;
+using ButeoPDF.Utilities.DataStorage;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     /// <summary>
     ///     SourceFileInfo holds data stored about a single source file, like name of the input file, printer name etc.

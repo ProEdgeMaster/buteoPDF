@@ -1,6 +1,6 @@
-using clawSoft.clawPDF.Core.Settings;
+using ButeoPDF.Core.Settings;
 
-namespace clawSoft.clawPDF.Core.Helper
+namespace ButeoPDF.Core.Helper
 {
     /// <summary>
     ///     Removes every secret from a settings object. Used when settings are exported to a file that is copied to other

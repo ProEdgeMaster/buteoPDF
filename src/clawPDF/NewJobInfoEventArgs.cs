@@ -1,7 +1,7 @@
 using System;
-using clawSoft.clawPDF.Core.Jobs;
+using ButeoPDF.Core.Jobs;
 
-namespace clawSoft.clawPDF
+namespace ButeoPDF
 {
     /// <summary>
     ///     EventArgs class that contains the new JobInfo

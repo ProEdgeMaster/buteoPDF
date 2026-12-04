@@ -5,12 +5,12 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Data;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.ViewModels.Wrapper;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.ViewModels.Wrapper;
 
-namespace clawSoft.clawPDF.ViewModels.UserControls
+namespace ButeoPDF.ViewModels.UserControls
 {
     internal class PrinterTabViewModel : ApplicationSettingsViewModel
     {

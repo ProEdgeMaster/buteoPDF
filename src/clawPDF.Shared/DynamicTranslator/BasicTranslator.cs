@@ -1,9 +1,9 @@
 using System.IO;
 using System.Text;
-using pdfforge.DataStorage;
-using pdfforge.DataStorage.Storage;
+using ButeoPDF.Utilities.DataStorage;
+using ButeoPDF.Utilities.DataStorage.Storage;
 
-namespace pdfforge.DynamicTranslator
+namespace ButeoPDF.Shared.DynamicTranslator
 {
     public class BasicTranslator : Translator
     {

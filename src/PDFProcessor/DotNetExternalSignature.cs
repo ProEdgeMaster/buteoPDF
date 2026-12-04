@@ -5,7 +5,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace clawSoft.clawPDF.PDFProcessing
+namespace ButeoPDF.PDFProcessing
 {
     /// <summary>
     ///     iText external signature that signs with the private key of a .NET X509Certificate2 (RSA or ECDSA), so no

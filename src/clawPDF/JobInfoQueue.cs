@@ -5,18 +5,18 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Text;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Printer;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Properties;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.Communication;
-using clawSoft.clawPDF.Utilities.IO;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Printer;
+using ButeoPDF.Helper;
+using ButeoPDF.Properties;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.Communication;
+using ButeoPDF.Utilities.IO;
 using NLog;
 
-namespace clawSoft.clawPDF
+namespace ButeoPDF
 {
     /// <summary>
     ///     The JobInfoQueue manages the pending JobInfos that are waiting to be converted
@@ -25,7 +25,13 @@ namespace clawSoft.clawPDF
     {
         private const string PrinterPortName = "CLAWMON:";
 
+        private const int MaxCheckedSpoolDirectories = 200;
+
         private static JobInfoQueue _instance;
+        private static readonly object InstanceLock = new object();
+
+        // messages arrive on pipe threads while the UI reads the queue
+        private readonly object _queueLock = new object();
 
         private readonly HashSet<string> _jobFileSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -53,7 +59,10 @@ namespace clawSoft.clawPDF
         {
             get
             {
-                if (_instance == null) _instance = new JobInfoQueue();
+                if (_instance == null)
+                    lock (InstanceLock)
+                        if (_instance == null)
+                            _instance = new JobInfoQueue();
                 return _instance;
             }
         }
@@ -65,7 +74,7 @@ namespace clawSoft.clawPDF
         /// <summary>
         ///     Get the number ob items in the JobInfo Queue
         /// </summary>
-        public int Count => JobInfos.Count;
+        public int Count { get { lock (_queueLock) return JobInfos.Count; } }
 
         /// <summary>
         ///     Get the next pending job. If this is null, the queue is empty
@@ -74,10 +83,8 @@ namespace clawSoft.clawPDF
         {
             get
             {
-                if (IsEmpty)
-                    return null;
-
-                return JobInfos[0];
+                lock (_queueLock)
+                    return JobInfos.Count == 0 ? null : JobInfos[0];
             }
         }
 
@@ -85,7 +92,7 @@ namespace clawSoft.clawPDF
         ///     Determines if the Queue is emtpy
         /// </summary>
         /// <returns>true, if the Queue is empty</returns>
-        public bool IsEmpty => JobInfos.Count == 0;
+        public bool IsEmpty { get { lock (_queueLock) return JobInfos.Count == 0; } }
 
         /// <summary>
         ///     The folder in which the print jobs will be stored by the CLAWMON:
@@ -123,12 +130,15 @@ namespace clawSoft.clawPDF
             _logger.Debug("JobCounter: " + jobInfo.SourceFiles[0].JobCounter);
             _logger.Debug("JobId: " + jobInfo.SourceFiles[0].JobId);
 
-            if (_jobFileSet.Contains(jobFile))
-                return;
+            lock (_queueLock)
+            {
+                if (_jobFileSet.Contains(jobFile))
+                    return;
 
-            _logger.Debug("Added JobInfo: " + jobFile);
-            JobInfos.Add(jobInfo);
-            _jobFileSet.Add(jobFile);
+                _logger.Debug("Added JobInfo: " + jobFile);
+                JobInfos.Add(jobInfo);
+                _jobFileSet.Add(jobFile);
+            }
 
             if (OnNewJobInfo != null) OnNewJobInfo(null, new NewJobInfoEventArgs(jobInfo));
         }
@@ -151,12 +161,18 @@ namespace clawSoft.clawPDF
         /// <returns>true, if successful</returns>
         public bool Remove(IJobInfo jobInfo, bool deleteFiles)
         {
-            _jobFileSet.Remove(jobInfo.InfFile);
+            lock (_queueLock)
+            {
+                // same normalisation as in Add, otherwise a relative path is never released
+                _jobFileSet.Remove(Path.GetFullPath(jobInfo.InfFile));
+                _jobFileSet.Remove(jobInfo.InfFile);
+            }
 
             if (deleteFiles)
                 jobInfo.Delete(true);
 
-            return JobInfos.Remove(jobInfo);
+            lock (_queueLock)
+                return JobInfos.Remove(jobInfo);
         }
 
         /// <summary>
@@ -171,9 +187,6 @@ namespace clawSoft.clawPDF
 
         public void AddTestPage()
         {
-            var osHelper = new OsHelper();
-            var verHelper = new VersionHelper();
-
             var rm = new ResourceManager(typeof(Resources));
             var sb = new StringBuilder(rm.GetString("TestPage"));
             // HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion -> ProductName
@@ -258,8 +271,9 @@ namespace clawSoft.clawPDF
         /// </summary>
         public static void Init()
         {
-            if (_instance == null)
-                _instance = new JobInfoQueue();
+            lock (InstanceLock)
+                if (_instance == null)
+                    _instance = new JobInfoQueue();
         }
 
         private void pipeServer_OnNewMessage(object sender, MessageEventArgs e)
@@ -271,7 +285,11 @@ namespace clawSoft.clawPDF
                 try
                 {
                     _logger.Debug("NewJob found: " + file);
-                    if (File.Exists(file))
+                    if (!file.EndsWith(".inf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        _logger.Warn("Rejected a NewJob message that does not point to an inf file: " + file);
+                    }
+                    else if (File.Exists(file))
                     {
                         _logger.Trace("The given file exists");
                         var jobInfo = new JobInfo(file, SettingsHelper.Settings.ApplicationSettings.TitleReplacement);
@@ -285,7 +303,7 @@ namespace clawSoft.clawPDF
             }
             else if (e.Message.StartsWith("DragAndDrop|"))
             {
-                var droppedFiles = e.Message.Split('|');
+                var droppedFiles = e.Message.Split('|').Skip(1).ToArray();
                 DragAndDropHelper.Drop(droppedFiles);
             }
             else if (e.Message.StartsWith("ShowMain|", StringComparison.OrdinalIgnoreCase))
@@ -321,7 +339,8 @@ namespace clawSoft.clawPDF
 
                 Directory.GetAccessControl(SpoolFolder);
 
-                foreach (var directory in Directory.EnumerateDirectories(SpoolFolder, "*", SearchOption.AllDirectories))
+                // a broken folder shows itself in the first directories; walking thousands of old ones only costs time
+                foreach (var directory in Directory.EnumerateDirectories(SpoolFolder, "*", SearchOption.AllDirectories).Take(MaxCheckedSpoolDirectories))
                     try
                     {
                         _logger.Debug("Checking directory " + directory);

@@ -1,4 +1,4 @@
-namespace clawSoft.clawPDF.Core.Policies
+namespace ButeoPDF.Core.Policies
 {
     /// <summary>Registry value names of the ButeoPDF Group Policy templates (ButeoPDF.admx).</summary>
     public static class PolicyNames

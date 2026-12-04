@@ -3,13 +3,13 @@ using System.ServiceProcess;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using clawSoft.clawPDF.Shared.Assistants;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.ViewModels.UserControls;
-using clawSoft.clawPDF.ViewModels.Wrapper;
+using ButeoPDF.Shared.Assistants;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Utilities;
+using ButeoPDF.ViewModels.UserControls;
+using ButeoPDF.ViewModels.Wrapper;
 
-namespace clawSoft.clawPDF.Views.UserControls
+namespace ButeoPDF.Views.UserControls
 {
     internal partial class PrinterTab
     {
@@ -78,21 +78,7 @@ namespace clawSoft.clawPDF.Views.UserControls
 
         public void WaitForPrintSpooler()
         {
-            ServiceController printSpooler = new ServiceController("Spooler");
-
-            Stopwatch stopwatch = Stopwatch.StartNew();
-
-            while (printSpooler.Status != ServiceControllerStatus.Running && stopwatch.ElapsedMilliseconds < 120000)
-            {
-                printSpooler.Refresh();
-                Thread.Sleep(3000);
-            }
-
-            stopwatch.Stop();
-
-            if (printSpooler.Status != ServiceControllerStatus.Running)
-            {
-            }
+            ButeoPDF.Utilities.PrintSpoolerHelper.WaitUntilRunning();
         }
     }
 }

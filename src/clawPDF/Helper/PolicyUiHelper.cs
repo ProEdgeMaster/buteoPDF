@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
-using clawSoft.clawPDF.Core.Policies;
+using ButeoPDF.Core.Policies;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     /// <summary>
     ///     Marks controls whose value is set by Group Policy: the control is disabled and explains why

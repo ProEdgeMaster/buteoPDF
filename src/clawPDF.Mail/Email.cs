@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace clawSoft.clawPDF.Mail
+namespace ButeoPDF.Mail
 {
     public class Email
     {

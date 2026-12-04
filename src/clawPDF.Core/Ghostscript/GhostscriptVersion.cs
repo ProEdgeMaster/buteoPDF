@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Core.Ghostscript
+﻿namespace ButeoPDF.Core.Ghostscript
 {
     /// <summary>
     ///     Specifies information on Ghostscript installations

@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using clawSoft.clawPDF.Helper;
+using ButeoPDF.Helper;
 using NLog;
 
-namespace clawSoft.clawPDF.Startup
+namespace ButeoPDF.Startup
 {
     internal class DragAndDropStart : MaybePipedStart
     {

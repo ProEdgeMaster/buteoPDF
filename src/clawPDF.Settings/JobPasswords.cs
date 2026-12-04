@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Core.Settings
+﻿namespace ButeoPDF.Core.Settings
 {
     public class JobPasswords
     {

@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Threading;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Exceptions;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Properties;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Threading;
-using clawSoft.clawPDF.Utilities.Threading;
-using clawSoft.clawPDF.Views;
-using clawSoft.clawPDF.Workflow;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Exceptions;
+using ButeoPDF.Helper;
+using ButeoPDF.Properties;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Threading;
+using ButeoPDF.Utilities.Threading;
+using ButeoPDF.Views;
+using ButeoPDF.Workflow;
 using NLog;
 
-namespace clawSoft.clawPDF
+namespace ButeoPDF
 {
     /// <summary>
     ///     The JobRunner class manages the thread that processes the print jobs. It listens for new jobs in the
-    ///     <see cref="clawSoft.clawPDF.JobInfoQueue" /> and creates the processing thread if required.
+    ///     <see cref="ButeoPDF.JobInfoQueue" /> and creates the processing thread if required.
     /// </summary>
     internal class JobRunner
     {

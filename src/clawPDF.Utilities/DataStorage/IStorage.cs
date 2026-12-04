@@ -1,4 +1,4 @@
-namespace pdfforge.DataStorage.Storage
+namespace ButeoPDF.Utilities.DataStorage.Storage
 {
     public interface IStorage
     {

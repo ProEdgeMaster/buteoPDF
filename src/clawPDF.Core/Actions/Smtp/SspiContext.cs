@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 
-namespace clawSoft.clawPDF.Core.Actions.Smtp
+namespace ButeoPDF.Core.Actions.Smtp
 {
     /// <summary>
     ///     Thin wrapper around the Windows SSPI (secur32.dll) client side: it signs in with the credentials of the

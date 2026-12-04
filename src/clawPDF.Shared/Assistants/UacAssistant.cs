@@ -1,12 +1,12 @@
 using System;
 using System.IO;
 using System.Reflection;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Utilities;
 
-namespace clawSoft.clawPDF.Shared.Assistants
+namespace ButeoPDF.Shared.Assistants
 {
     public class UacAssistant
     {

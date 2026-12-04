@@ -1,7 +1,7 @@
 ﻿using System;
-using clawSoft.clawPDF.Core.Jobs;
+using ButeoPDF.Core.Jobs;
 
-namespace clawSoft.clawPDF.Core.oxps
+namespace ButeoPDF.Core.oxps
 {
     public class XpsConverter
     {

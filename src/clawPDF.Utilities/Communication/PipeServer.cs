@@ -6,7 +6,7 @@ using System.Security.Principal;
 using System.Threading;
 using System.Windows.Threading;
 
-namespace clawSoft.clawPDF.Utilities.Communication
+namespace ButeoPDF.Utilities.Communication
 {
     /// <summary>
     ///     The PipeServer class handles all inter process communication via named pipes.
@@ -18,13 +18,15 @@ namespace clawSoft.clawPDF.Utilities.Communication
         private readonly string _mutexName;
 
         //private static readonly Logger Logger = LogManager.GetLogger(typeof (PipeServer).FullName);
+        private const int ClientReadTimeoutMs = 5000;
+
         private readonly string _pipeName;
 
         private readonly ManualResetEvent _pipeServerStartedEvent = new ManualResetEvent(false);
         private readonly string _serverName;
-        private bool _aborted;
-        private bool _preparingShutdown;
-        private bool _serverStartedSuccessfully;
+        private volatile bool _aborted;
+        private volatile bool _preparingShutdown;
+        private volatile bool _serverStartedSuccessfully;
         private Thread _serverThread;
 
         private PipeServer(string pipeName, string serverName)
@@ -160,12 +162,23 @@ namespace clawSoft.clawPDF.Utilities.Communication
             if (_serverThread == null)
                 return;
 
-            _aborted = true;
-            _serverThread.Abort();
-
-            var client = PipeClient.CreatePipeClient(_pipeName);
-            client.SendMessage("", 10);
+            var serverThread = _serverThread;
             _serverThread = null;
+            _aborted = true;
+
+            // wake the server thread that is waiting for a client, so it can leave its loop by itself
+            try
+            {
+                var client = PipeClient.CreatePipeClient(_pipeName);
+                client.SendMessage("", 10);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceWarning("PipeServer: could not wake the server thread: " + ex.Message);
+            }
+
+            if (serverThread != null && serverThread != Thread.CurrentThread)
+                serverThread.Join(3000);
 
             if (Mutex != null)
             {
@@ -179,7 +192,10 @@ namespace clawSoft.clawPDF.Utilities.Communication
         private void ReleaseMutex()
         {
             if (!_dispatcher.CheckAccess())
+            {
                 _dispatcher.Invoke(ReleaseMutex);
+                return;
+            }
 
             try
             {
@@ -238,7 +254,16 @@ namespace clawSoft.clawPDF.Utilities.Communication
                                     sw.WriteLine("HELLO|" + _serverName);
 
                                     // Read the command from the connected client.
-                                    var command = sr.ReadLine();
+                                    // a client that never sends anything must not block the server for everybody else
+                                    var readTask = sr.ReadLineAsync();
+                                    if (!readTask.Wait(ClientReadTimeoutMs))
+                                    {
+                                        System.Diagnostics.Trace.TraceWarning("PipeServer: client did not send a command in time");
+                                        pipeServer.Disconnect();
+                                        continue;
+                                    }
+
+                                    var command = readTask.Result;
                                     //Logger.Trace("Received: " + command);
 
                                     sw.WriteLine("OK");
@@ -253,17 +278,15 @@ namespace clawSoft.clawPDF.Utilities.Communication
                                 // or disconnected.
                             }
 
-                            pipeServer.Disconnect();
+                            if (pipeServer.IsConnected)
+                                pipeServer.Disconnect();
                         }
                     }
                 }
             }
-            catch (ThreadAbortException)
+            catch (Exception ex)
             {
-                Stop();
-            }
-            catch (Exception)
-            {
+                System.Diagnostics.Trace.TraceError("PipeServer: the server thread stopped: " + ex);
                 _serverStartedSuccessfully = false;
             }
             finally

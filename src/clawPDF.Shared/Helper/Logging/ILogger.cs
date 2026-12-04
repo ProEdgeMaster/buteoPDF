@@ -1,6 +1,6 @@
 ﻿using NLog;
 
-namespace clawSoft.clawPDF.Shared.Helper.Logging
+namespace ButeoPDF.Shared.Helper.Logging
 {
     internal interface ILogger
     {

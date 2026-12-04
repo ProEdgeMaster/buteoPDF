@@ -4,13 +4,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.Tokens;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     /// <summary>
     ///     Executes a script or executable after the conversion process.
@@ -19,6 +19,10 @@ namespace clawSoft.clawPDF.Core.Actions
     public class ScriptAction : IAction, ICheckable
     {
         private const int ActionId = 14;
+        private const int ScriptTimeoutMs = 10 * 60 * 1000;
+        private static readonly System.Text.RegularExpressions.Regex TokenRegex =
+            new System.Text.RegularExpressions.Regex("<[^<>]+>");
+
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
         /// <summary>
@@ -30,11 +34,27 @@ namespace clawSoft.clawPDF.Core.Actions
         {
             Logger.Debug("Launched Script-Action");
 
-            var scriptFile = Path.GetFullPath(ComposeScriptPath(job.Profile.Scripting.ScriptFile, job.TokenReplacer));
+            // an organisation can forbid scripts: checked again here, whatever the profile says
+            if (ButeoPDF.Core.Policies.PolicyManager.Current.IsFeatureDisabled(ButeoPDF.Core.Policies.PolicyNames.DisableScripting))
+            {
+                Logger.Error("Scripts are disabled by policy.");
+                return new ActionResult(ActionId, 999);
+            }
 
             var actionResult = Check(job.Profile);
             if (!actionResult)
                 return actionResult;
+
+            string scriptFile;
+            try
+            {
+                scriptFile = Path.GetFullPath(ComposeScriptPath(job.Profile.Scripting.ScriptFile, job.TokenReplacer));
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException || ex is PathTooLongException)
+            {
+                Logger.Error(ex, "The script file path is not valid.");
+                return new ActionResult(ActionId, 101);
+            }
 
             var proc = new Process();
 
@@ -52,9 +72,6 @@ namespace clawSoft.clawPDF.Core.Actions
                 proc.StartInfo.WorkingDirectory = scriptDir;
             Logger.Debug("Script-Working Directory: " + scriptDir);
 
-            proc.EnableRaisingEvents = true;
-            proc.Exited += (sender, args) => proc.Close();
-
             try
             {
                 Logger.Debug("Launching script...");
@@ -69,7 +86,21 @@ namespace clawSoft.clawPDF.Core.Actions
                 if (job.Profile.Scripting.WaitForScript)
                 {
                     Logger.Debug("Waiting for script to end");
-                    proc.WaitForExit();
+                    if (!proc.WaitForExit(ScriptTimeoutMs))
+                    {
+                        Logger.Error("The script did not end within " + ScriptTimeoutMs / 60000 + " minutes and is stopped.");
+                        try
+                        {
+                            proc.Kill();
+                        }
+                        catch (Exception killEx) when (killEx is InvalidOperationException || killEx is System.ComponentModel.Win32Exception)
+                        {
+                            Logger.Warn(killEx, "The script could not be stopped.");
+                        }
+
+                        return new ActionResult(ActionId, 999);
+                    }
+
                     Logger.Debug("Script execution ended");
                 }
                 else
@@ -79,11 +110,17 @@ namespace clawSoft.clawPDF.Core.Actions
 
                 return new ActionResult();
             }
+
             catch (Exception ex)
             {
                 Logger.Error("Exception while running the script file \"" + scriptFile + "\"\r\n" +
                              ex.Message);
                 return new ActionResult(ActionId, 999);
+            }
+            finally
+            {
+                // a script that runs in the background keeps its own process; only our handle is released
+                proc.Dispose();
             }
         }
 
@@ -130,7 +167,10 @@ namespace clawSoft.clawPDF.Core.Actions
             TokenReplacer tokenReplacer)
         {
             var composedParameters = new StringBuilder();
-            composedParameters.Append(tokenReplacer.ReplaceTokens(parameterString) + " ");
+            // token values (e.g. the document title) come from outside: a quote in them must not end an argument
+            var parameters = TokenRegex.Replace(parameterString ?? "",
+                m => tokenReplacer.ReplaceTokens(m.Value).Replace("\"", "\\\""));
+            composedParameters.Append(parameters + " ");
 
             composedParameters.Append(string.Join(" ", outputFiles.Select(s => "\"" + Path.GetFullPath(s) + "\"")));
 

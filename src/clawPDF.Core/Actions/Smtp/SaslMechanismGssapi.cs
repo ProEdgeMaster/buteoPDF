@@ -4,7 +4,7 @@ using System.Net;
 using System.Threading;
 using MailKit.Security;
 
-namespace clawSoft.clawPDF.Core.Actions.Smtp
+namespace ButeoPDF.Core.Actions.Smtp
 {
     /// <summary>
     ///     SASL GSSAPI (RFC 4752) with the Kerberos ticket of the signed-in Windows user, through SSPI.

@@ -5,10 +5,10 @@ using System.Linq;
 using System.ServiceProcess;
 using System.Threading;
 using System.Windows.Forms;
-using clawSoft.clawPDF.SetupHelper.Helper;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.SetupHelper.Helper;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.SetupHelper.Driver
+namespace ButeoPDF.SetupHelper.Driver
 {
     internal class Actions
     {
@@ -72,21 +72,7 @@ namespace clawSoft.clawPDF.SetupHelper.Driver
 
         public static void WaitForPrintSpooler()
         {
-            ServiceController printSpooler = new ServiceController("Spooler");
-
-            Stopwatch stopwatch = Stopwatch.StartNew();
-
-            while (printSpooler.Status != ServiceControllerStatus.Running && stopwatch.ElapsedMilliseconds < 120000)
-            {
-                printSpooler.Refresh();
-                Thread.Sleep(3000);
-            }
-
-            stopwatch.Stop();
-
-            if (printSpooler.Status != ServiceControllerStatus.Running)
-            {
-            }
+            ButeoPDF.Utilities.PrintSpoolerHelper.WaitUntilRunning();
         }
 
         public static bool InstallclawPDFPrinter()

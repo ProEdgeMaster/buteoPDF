@@ -7,7 +7,7 @@
     <ProjectGuid>{94936199-C9C7-4A5F-A58E-6123158E84F3}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>clawSoft.clawPDF.Core.Settings</RootNamespace>
+    <RootNamespace>ButeoPDF.Core.Settings</RootNamespace>
     <AssemblyName>ButeoPDF.Settings</AssemblyName>
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>

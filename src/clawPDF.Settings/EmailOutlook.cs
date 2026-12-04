@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using pdfforge.DataStorage;
+using ButeoPDF.Utilities.DataStorage;
 
-namespace clawSoft.clawPDF.Core.Settings
+namespace ButeoPDF.Core.Settings
 {
     /// <summary>
     ///     Opens a new e-mail in Outlook (classic) with the converted documents attached. The user only has to

@@ -3,16 +3,16 @@ using System.Drawing;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Shared.Converter;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels.UserControls;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Shared.Converter;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels.UserControls;
+using ButeoPDF.Utilities.Tokens;
 using ComboBox = System.Windows.Controls.ComboBox;
 using TextBox = System.Windows.Controls.TextBox;
 using UserControl = System.Windows.Controls.UserControl;
 
-namespace clawSoft.clawPDF.Shared.Views.UserControls
+namespace ButeoPDF.Shared.Views.UserControls
 {
     public partial class DocumentTab : UserControl
     {

@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using System.Threading;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.oxps;
-using clawSoft.clawPDF.Core.oxps.OutputFileMover;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.oxps;
+using ButeoPDF.Core.oxps.OutputFileMover;
 
-namespace clawSoft.clawPDF.Core.Jobs
+namespace ButeoPDF.Core.Jobs
 {
     internal class XpsJob : AbstractJob
     {

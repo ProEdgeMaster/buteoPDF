@@ -1,9 +1,9 @@
 using System.Security;
-using clawSoft.clawPDF.Utilities.Registry;
+using ButeoPDF.Utilities.Registry;
 using SystemInterface.Microsoft.Win32;
 using SystemWrapper.Microsoft.Win32;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     /// <summary>
     ///     It is good practice to store Registry settings under HKEY_CURRENT_USER\Software\ProductName

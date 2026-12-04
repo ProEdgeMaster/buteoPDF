@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Utilities.Tokens;
 using SystemWrapper;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public static class TokenHelper
     {

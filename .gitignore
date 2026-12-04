@@ -261,3 +261,4 @@ __pycache__/
 *.pyc
 # Installer packages are published as GitHub Releases, not stored in the repository
 *.msi
+src/_MSI/

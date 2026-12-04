@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace clawSoft.clawPDF.Utilities.Process
+namespace ButeoPDF.Utilities.Process
 {
     public class ProcessWrapperFactory
     {

@@ -1,9 +1,9 @@
 using System;
-using clawSoft.clawPDF.Utilities.IO;
+using ButeoPDF.Utilities.IO;
 using SystemInterface.Microsoft.Win32;
 using SystemWrapper.Microsoft.Win32;
 
-namespace clawSoft.clawPDF.Core.Printer
+namespace ButeoPDF.Core.Printer
 {
     public interface IPrinterPortReader
     {

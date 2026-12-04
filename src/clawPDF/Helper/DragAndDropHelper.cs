@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using clawSoft.clawPDF.Assistants;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Assistants;
+using ButeoPDF.Shared.Helper;
 using NLog;
 using SystemInterface.IO;
 using SystemWrapper.IO;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     public static class DragAndDropHelper
     {

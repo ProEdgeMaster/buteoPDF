@@ -1,10 +1,10 @@
-﻿using clawSoft.clawPDF.Utilities.IO;
+﻿using ButeoPDF.Utilities.IO;
 using NLog;
 using System;
 using System.IO;
 using SystemInterface.IO;
 
-namespace clawSoft.clawPDF.PDFProcessing
+namespace ButeoPDF.PDFProcessing
 {
     public class FontPathHelper
     {

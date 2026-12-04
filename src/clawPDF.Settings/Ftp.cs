@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Text;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using pdfforge.DataStorage;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Utilities.DataStorage;
 
 // Custom Code starts here
 // START_CUSTOM_SECTION:INCLUDES
@@ -12,7 +12,7 @@ using pdfforge.DataStorage;
 // ! Do not edit it outside the sections for custom code.
 // ! These changes will be deleted during the next generation run
 
-namespace clawSoft.clawPDF.Core.Settings
+namespace ButeoPDF.Core.Settings
 {
     /// <summary>
     ///     Upload the converted documents with FTP

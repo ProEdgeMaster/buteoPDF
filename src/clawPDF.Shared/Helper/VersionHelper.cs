@@ -1,7 +1,7 @@
 ﻿using System;
-using clawSoft.clawPDF.Utilities;
+using ButeoPDF.Utilities;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public interface IVersionHelper
     {

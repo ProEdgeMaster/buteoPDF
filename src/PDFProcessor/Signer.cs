@@ -1,5 +1,5 @@
-﻿using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+﻿using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using iText.Bouncycastleconnector;
 using iText.Commons.Bouncycastle.Cert;
 using iText.Forms.Form.Element;
@@ -18,7 +18,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace clawSoft.clawPDF.PDFProcessing
+namespace ButeoPDF.PDFProcessing
 {
     internal class Signer
     {

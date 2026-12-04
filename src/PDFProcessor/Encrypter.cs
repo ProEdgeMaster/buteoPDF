@@ -1,10 +1,10 @@
 ﻿using System.Text;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
 using iText.Kernel.Pdf;
 using NLog;
 
-namespace clawSoft.clawPDF.PDFProcessing
+namespace ButeoPDF.PDFProcessing
 {
     public static class Encrypter
     {

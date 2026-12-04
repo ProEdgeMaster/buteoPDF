@@ -1,4 +1,4 @@
-namespace pdfforge.DynamicTranslator
+namespace ButeoPDF.Shared.DynamicTranslator
 {
     public class Language
     {

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 
-namespace pdfforge.DataStorage.Storage
+namespace ButeoPDF.Utilities.DataStorage.Storage
 {
     public class IniStorage : IStorage
     {
@@ -69,7 +69,9 @@ namespace pdfforge.DataStorage.Storage
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
                 Directory.CreateDirectory(dir);
 
-            using (var writer = new StreamWriter(path, false, _encoding))
+            // write to a temporary file first: a crash in the middle must not destroy the existing file
+            var tempPath = path + ".tmp";
+            using (var writer = new StreamWriter(tempPath, false, _encoding))
             {
                 var firstSection = true;
                 foreach (var sec in _data.EnumerateSections())
@@ -88,6 +90,11 @@ namespace pdfforge.DataStorage.Storage
                     }
                 }
             }
+
+            if (File.Exists(path))
+                File.Replace(tempPath, path, null);
+            else
+                File.Move(tempPath, path);
         }
     }
 }

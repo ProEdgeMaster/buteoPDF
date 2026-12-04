@@ -1,7 +1,7 @@
 ﻿using System;
-using clawSoft.clawPDF.Core.Settings;
+using ButeoPDF.Core.Settings;
 
-namespace clawSoft.clawPDF.Shared.ViewModels.UserControls
+namespace ButeoPDF.Shared.ViewModels.UserControls
 {
     public class CurrentProfileViewModel : ViewModelBase
     {

@@ -1,25 +1,25 @@
 using System.IO;
 using System.Windows.Forms;
-using clawSoft.clawPDF.Core;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Ghostscript.OutputDevices;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Exceptions;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using clawSoft.clawPDF.Utilities;
-using clawSoft.clawPDF.Utilities.IO;
-using clawSoft.clawPDF.Utilities.Registry;
-using clawSoft.clawPDF.ViewModels;
-using clawSoft.clawPDF.Views;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Core;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Exceptions;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Utilities;
+using ButeoPDF.Utilities.IO;
+using ButeoPDF.Utilities.Registry;
+using ButeoPDF.ViewModels;
+using ButeoPDF.Views;
+using ButeoPDF.Shared.DynamicTranslator;
 using SystemInterface.IO;
 
-namespace clawSoft.clawPDF.Workflow
+namespace ButeoPDF.Workflow
 {
     /// <summary>
     ///     The interactive workflow implements the workflow steps where user interaction is required.

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using pdfforge.DataStorage;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Utilities.DataStorage;
 
-namespace clawSoft.clawPDF.Helper
+namespace ButeoPDF.Helper
 {
     /// <summary>
     ///     The SettingsUpgrader class performs updates to the clawPDF settings.

@@ -2,12 +2,12 @@
 //using System.Globalization;
 //using System.Text;
 //using System.Xml;
-//using clawSoft.clawPDF.Core.Settings;
-//using clawSoft.clawPDF.Core.Settings.Enums;
+//using ButeoPDF.Core.Settings;
+//using ButeoPDF.Core.Settings.Enums;
 //using iTextSharp.text.pdf;
 //using NLog;
 
-//namespace clawSoft.clawPDF.PDFProcessing
+//namespace ButeoPDF.PDFProcessing
 //{
 //    internal static class XmpMetadataUpdater
 //    {

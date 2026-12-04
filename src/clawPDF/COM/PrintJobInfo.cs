@@ -1,7 +1,7 @@
 ﻿using System.Runtime.InteropServices;
-using clawSoft.clawPDF.Core.Jobs;
+using ButeoPDF.Core.Jobs;
 
-namespace clawSoft.clawPDF.COM
+namespace ButeoPDF.COM
 {
     [ComVisible(true)]
     [InterfaceType(ComInterfaceType.InterfaceIsIDispatch)]

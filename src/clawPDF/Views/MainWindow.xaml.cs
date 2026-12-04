@@ -4,13 +4,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.Helper.Logging;
-using clawSoft.clawPDF.Threading;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.Helper.Logging;
+using ButeoPDF.Threading;
 using Wpf.Ui.Appearance;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class MainWindow
     {
@@ -111,19 +111,7 @@ namespace clawSoft.clawPDF.Views
 
         private void ShowUrlInBrowser(string url)
         {
-            if (string.IsNullOrWhiteSpace(url))
-                return;
-
-            try
-            {
-                Process.Start(url);
-            }
-            catch (Win32Exception)
-            {
-            }
-            catch (FileNotFoundException)
-            {
-            }
+            UrlLauncher.Open(url);
         }
 
         private void MainWindow_OnDragEnter(object sender, DragEventArgs e)

@@ -3,7 +3,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Windows;
 
-namespace clawSoft.clawPDF.Shared.Helper
+namespace ButeoPDF.Shared.Helper
 {
     public class ThemeHelper
     {

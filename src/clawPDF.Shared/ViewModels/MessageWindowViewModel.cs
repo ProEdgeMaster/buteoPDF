@@ -1,6 +1,6 @@
-﻿using clawSoft.clawPDF.Shared.Views;
+﻿using ButeoPDF.Shared.Views;
 
-namespace clawSoft.clawPDF.Shared.ViewModels
+namespace ButeoPDF.Shared.ViewModels
 {
     public class MessageWindowViewModel : ViewModelBase
     {

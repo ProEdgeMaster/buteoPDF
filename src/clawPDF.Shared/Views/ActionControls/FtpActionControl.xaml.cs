@@ -2,14 +2,14 @@
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Core.Policies;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Utilities.Tokens;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Core.Policies;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Utilities.Tokens;
 
-namespace clawSoft.clawPDF.Shared.Views.ActionControls
+namespace ButeoPDF.Shared.Views.ActionControls
 {
     public partial class FtpActionControl : ActionControl
     {

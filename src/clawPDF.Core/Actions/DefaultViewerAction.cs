@@ -1,10 +1,11 @@
-﻿using System.Diagnostics;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings.Enums;
-using clawSoft.clawPDF.Utilities;
+﻿using System;
+using System.Diagnostics;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings.Enums;
+using ButeoPDF.Utilities;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Actions
+namespace ButeoPDF.Core.Actions
 {
     /// <summary>
     ///     DefaultViewerAction opens the output files in the default viewer
@@ -60,6 +61,14 @@ namespace clawSoft.clawPDF.Core.Actions
             return OpenJobOutput(job);
         }
 
+        private static void OpenWithShell(string file)
+        {
+            // explicit: the default of UseShellExecute differs between .NET Framework and .NET
+            using (Process.Start(new ProcessStartInfo(file) { UseShellExecute = true }))
+            {
+            }
+        }
+
         private ActionResult OpenJobOutput(IJob job)
         {
             Logger.Trace("Open file(s) with default programm");
@@ -67,21 +76,21 @@ namespace clawSoft.clawPDF.Core.Actions
             {
                 if (FirstFileOnly)
                 {
-                    Process.Start(job.OutputFiles[0]);
+                    OpenWithShell(job.OutputFiles[0]);
                     Logger.Trace("Openend (only first) file: " + job.OutputFiles[0]);
                 }
                 else
                 {
                     foreach (var file in job.OutputFiles)
                     {
-                        Process.Start(file);
+                        OpenWithShell(file);
                         Logger.Trace("Openend file: " + file);
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                Logger.Error("File could not be opened.");
+                Logger.Error(ex, "File could not be opened.");
                 return new ActionResult(ActionId, 101);
             }
 

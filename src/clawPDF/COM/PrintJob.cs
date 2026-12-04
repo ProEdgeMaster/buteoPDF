@@ -4,14 +4,14 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Core.Settings;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Utilities.Threading;
-using clawSoft.clawPDF.Workflow;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Settings;
+using ButeoPDF.Helper;
+using ButeoPDF.Utilities.Threading;
+using ButeoPDF.Workflow;
 using NLog;
 
-namespace clawSoft.clawPDF.COM
+namespace ButeoPDF.COM
 {
     [ComVisible(true)]
     public delegate void JobFinishedDelegate();

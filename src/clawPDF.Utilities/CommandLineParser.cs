@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace clawSoft.clawPDF.Utilities
+namespace ButeoPDF.Utilities
 {
     public class CommandLineParser
     {

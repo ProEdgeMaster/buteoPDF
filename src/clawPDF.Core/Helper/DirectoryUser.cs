@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using NLog;
 
-namespace clawSoft.clawPDF.Core.Helper
+namespace ButeoPDF.Core.Helper
 {
     /// <summary>The name and mail address of the signed-in user, as far as the directory knows them.</summary>
     public class DirectoryUserInfo

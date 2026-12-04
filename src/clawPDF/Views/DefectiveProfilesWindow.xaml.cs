@@ -7,11 +7,11 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Interop;
-using clawSoft.clawPDF.Core.Actions;
-using clawSoft.clawPDF.Helper;
-using clawSoft.clawPDF.Shared.Helper;
+using ButeoPDF.Core.Actions;
+using ButeoPDF.Helper;
+using ButeoPDF.Shared.Helper;
 
-namespace clawSoft.clawPDF.Views
+namespace ButeoPDF.Views
 {
     internal partial class DefectiveProfilesWindow : Window
     {

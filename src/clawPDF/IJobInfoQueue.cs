@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using clawSoft.clawPDF.Core.Jobs;
-using clawSoft.clawPDF.Utilities.Communication;
+using ButeoPDF.Core.Jobs;
+using ButeoPDF.Utilities.Communication;
 
-namespace clawSoft.clawPDF
+namespace ButeoPDF
 {
     public interface IJobInfoQueue
     {

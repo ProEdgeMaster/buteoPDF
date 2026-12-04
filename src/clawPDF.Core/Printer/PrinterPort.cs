@@ -1,4 +1,4 @@
-﻿namespace clawSoft.clawPDF.Core.Printer
+﻿namespace ButeoPDF.Core.Printer
 {
     public class PrinterPort
     {

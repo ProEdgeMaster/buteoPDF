@@ -7,9 +7,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("ButeoPDF.PDFProcessor")]
 [assembly: AssemblyDescription("ButeoPDF PDFProcessor")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Andrew Hess // clawSoft")]
+[assembly: AssemblyCompany("Filipe Figueiredo")]
 [assembly: AssemblyProduct("ButeoPDF.PDFProcessor")]
-[assembly: AssemblyCopyright("Copyright © 2023 Andrew Hess // clawSoft")]
+[assembly: AssemblyCopyright("Copyright © 2026 F.Figueiredo (ProEdgeMaster). Based on clawPDF, Copyright © 2023 Andrew Hess // clawSoft")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

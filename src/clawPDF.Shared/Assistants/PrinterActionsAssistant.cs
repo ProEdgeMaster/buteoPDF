@@ -1,9 +1,9 @@
-using clawSoft.clawPDF.Shared.Helper;
-using clawSoft.clawPDF.Shared.ViewModels;
-using clawSoft.clawPDF.Shared.Views;
-using pdfforge.DynamicTranslator;
+using ButeoPDF.Shared.Helper;
+using ButeoPDF.Shared.ViewModels;
+using ButeoPDF.Shared.Views;
+using ButeoPDF.Shared.DynamicTranslator;
 
-namespace clawSoft.clawPDF.Shared.Assistants
+namespace ButeoPDF.Shared.Assistants
 {
     public class PrinterActionsAssistant
     {

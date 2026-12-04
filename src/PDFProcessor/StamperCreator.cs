@@ -1,10 +1,10 @@
 ﻿//using System;
 //using System.IO;
-//using clawSoft.clawPDF.Core.Settings;
+//using ButeoPDF.Core.Settings;
 //using iTextSharp.text.pdf;
 //using NLog;
 
-//namespace clawSoft.clawPDF.PDFProcessing
+//namespace ButeoPDF.PDFProcessing
 //{
 //    public static class StamperCreator
 //    {
