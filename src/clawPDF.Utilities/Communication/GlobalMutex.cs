@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Threading;
@@ -68,11 +68,13 @@ namespace clawSoft.clawPDF.Utilities.Communication
 
         private bool WaitForMutexOrExit()
         {
-            // Grant access to everyone
-            var allowEveryoneRule = new MutexAccessRule(new SecurityIdentifier(WellKnownSidType.WorldSid, null),
-                MutexRights.FullControl, AccessControlType.Allow);
             var securitySettings = new MutexSecurity();
-            securitySettings.AddAccessRule(allowEveryoneRule);
+            var currentUser = WindowsIdentity.GetCurrent().User;
+            if (currentUser != null)
+                securitySettings.AddAccessRule(new MutexAccessRule(currentUser, MutexRights.FullControl, AccessControlType.Allow));
+            securitySettings.AddAccessRule(new MutexAccessRule(
+                new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null),
+                MutexRights.FullControl, AccessControlType.Allow));
 
             bool createdNew;
 

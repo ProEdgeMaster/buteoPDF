@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.IO.Pipes;
 using System.Security.AccessControl;
@@ -58,11 +58,13 @@ namespace clawSoft.clawPDF.Utilities.Communication
 
         private void ClaimMutex()
         {
-            // Grant access to everyone
-            var allowEveryoneRule = new MutexAccessRule(new SecurityIdentifier(WellKnownSidType.WorldSid, null),
-                MutexRights.FullControl, AccessControlType.Allow);
             var securitySettings = new MutexSecurity();
-            securitySettings.AddAccessRule(allowEveryoneRule);
+            var currentUser = WindowsIdentity.GetCurrent().User;
+            if (currentUser != null)
+                securitySettings.AddAccessRule(new MutexAccessRule(currentUser, MutexRights.FullControl, AccessControlType.Allow));
+            securitySettings.AddAccessRule(new MutexAccessRule(
+                new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null),
+                MutexRights.FullControl, AccessControlType.Allow));
 
             bool createdNew;
 
@@ -193,12 +195,15 @@ namespace clawSoft.clawPDF.Utilities.Communication
             try
             {
                 var pipeSecurity = new PipeSecurity();
-                var sid = new SecurityIdentifier(WellKnownSidType.WorldSid, null);
-                var par = new PipeAccessRule(sid, PipeAccessRights.ReadWrite, AccessControlType.Allow);
-                pipeSecurity.AddAccessRule(par);
+                var currentUser = WindowsIdentity.GetCurrent().User;
+                if (currentUser != null)
+                    pipeSecurity.AddAccessRule(new PipeAccessRule(currentUser, PipeAccessRights.ReadWrite, AccessControlType.Allow));
+                pipeSecurity.AddAccessRule(new PipeAccessRule(
+                    new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null),
+                    PipeAccessRights.FullControl, AccessControlType.Allow));
 
                 using (
-                    var pipeServer = new NamedPipeServerStream(_pipeName, PipeDirection.InOut, 1,
+                    var pipeServer = new NamedPipeServerStream(_pipeName, PipeDirection.InOut, 4,
                         PipeTransmissionMode.Byte, PipeOptions.None, 2048, 2048, pipeSecurity))
                 {
                     // Read the request from the client. Once the client has
