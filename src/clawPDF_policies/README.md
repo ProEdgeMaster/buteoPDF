@@ -31,7 +31,7 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
 | `LoggingLevel` | string | `Off`, `Fatal`, `Error`, `Warn`, `Info`, `Debug`, `Trace` |
 | `OutputFormat` | string | `Pdf`, `PdfA1B`, `PdfA2B`, `PdfA3B`, `PdfX`, `PdfOCR24`, `Jpeg`, `Png`, `Tif` |
 | `AskSwitchDefaultPrinter`, `PrinterDialogTopMost` | DWORD | 1 = yes, 0 = no |
-| `DisableScripting`, `DisableCustomGhostscriptParameters`, `DisableFtp`, `DisableSmtp`, `DisableEmailClient`, `LockProfileManagement`, `DisableOpenViewer` | DWORD | 1 = restrict |
+| `DisableScripting`, `DisableCustomGhostscriptParameters`, `DisableFtp`, `DisableSmtp`, `DisableEmailClient`, `LockProfileManagement`, `RequireSecureFtp`, `DisableOpenViewer` | DWORD | 1 = restrict |
 
 Invalid values (unknown format, text in a DWORD, empty text) are ignored and logged as a warning.
 

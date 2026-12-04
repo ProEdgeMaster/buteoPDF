@@ -16,6 +16,19 @@
             <TextBox Text="{Binding CurrentProfile.Ftp.Server}" VerticalAlignment="Center" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
         </DockPanel>
         <Label>
+            <TextBlock Name="SecurityText">Connection security:</TextBlock>
+        </Label>
+        <ComboBox Name="SecurityComboBox" Height="24" DisplayMemberPath="Name" SelectedValuePath="Value"
+                  SelectedValue="{Binding CurrentProfile.Ftp.Security}"
+                  SelectionChanged="SecurityComboBox_OnSelectionChanged" />
+        <TextBlock Name="SecurityWarningText" Margin="0 5 0 0" TextWrapping="Wrap" FontWeight="SemiBold"
+                   Visibility="Collapsed"
+                   Text="Warning: with plain FTP the password and the documents are sent without encryption." />
+        <Label>
+            <TextBlock Name="CertificateThumbprintText" TextWrapping="Wrap">Trusted server certificate thumbprint (optional, for internal or self-signed certificates):</TextBlock>
+        </Label>
+        <TextBox Name="CertificateThumbprintTextBox" Text="{Binding CurrentProfile.Ftp.CertificateThumbprint}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <Label>
             <TextBlock Name="DirectoryText">Directory:</TextBlock>
         </Label>
         <TextBox Name="DirectoryTextBox" Text="{Binding CurrentProfile.Ftp.Directory}"

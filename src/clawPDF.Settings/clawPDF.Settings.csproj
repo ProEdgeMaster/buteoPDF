@@ -81,6 +81,7 @@
     <Compile Include="Enums\PageOrientation.cs" />
     <Compile Include="Enums\BackgroundRepetition.cs" />
     <Compile Include="Enums\ColorModel.cs" />
+    <Compile Include="Enums\FtpSecurity.cs" />
     <Compile Include="Enums\CompressionColorAndGray.cs" />
     <Compile Include="Enums\CompressionMonochrome.cs" />
     <Compile Include="Enums\DocumentView.cs" />

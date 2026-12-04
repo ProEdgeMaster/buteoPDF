@@ -175,7 +175,7 @@
         <File Id="f057" Name="ButeoPDF.Utilities.dll" Source="$(var.BuildDir)\ButeoPDF.Utilities.dll" KeyPath="yes" />
       </Component>
       <Component Id="c058" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f058" Name="clawSoft.ftplib.dll" Source="$(var.BuildDir)\clawSoft.ftplib.dll" KeyPath="yes" />
+        <File Id="f058" Name="FluentFTP.dll" Source="$(var.BuildDir)\FluentFTP.dll" KeyPath="yes" />
       </Component>
       <Component Id="c059" Directory="INSTALLFOLDER" Guid="*">
         <File Id="f059" Name="DataStorage.dll" Source="$(var.BuildDir)\DataStorage.dll" KeyPath="yes" />

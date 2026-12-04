@@ -30,7 +30,7 @@ namespace clawSoft.clawPDF.Views
             "Microsoft Postscript Printer Driver (https://docs.microsoft.com/en-us/windows-hardware/drivers/print/microsoft-postscript-printer-driver), copyright (c) Microsoft Corporation. All rights reserved." + Environment.NewLine +
             "Ghostscript (https://www.ghostscript.com/download/gsdnld.html), licensed under AGPL v3 license." + Environment.NewLine +
             "SystemWrapper (https://github.com/jozefizso/SystemWrapper), licensed under Microsoft Public License." + Environment.NewLine +
-            "Ftplib (https://archive.codeplex.com/?p=ftplib), licensed under MIT license." + Environment.NewLine +
+            "FluentFTP (https://github.com/robinrodricks/FluentFTP), licensed under MIT license." + Environment.NewLine +
             "DataStorage.dll, licensed under pdfforge Freeware License." + Environment.NewLine +
             "DynamicTranslator.dll, licensed under pdfforge Freeware License." + Environment.NewLine +
             "Appbar_save (http://modernuiicons.com/), licensed under Attribution-NoDerivs 3.0 Unported." + Environment.NewLine +

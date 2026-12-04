@@ -380,6 +380,11 @@ namespace clawSoft.clawPDF.Shared.Helper
                         "Automatic saving without FTP server password.");
                     break;
 
+                case 18110:
+                    errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
+                        "Could not establish a secure connection to the FTP server (certificate or TLS problem).");
+                    break;
+
                 case 18999:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
                         "Error while uploading file to FTP server.");

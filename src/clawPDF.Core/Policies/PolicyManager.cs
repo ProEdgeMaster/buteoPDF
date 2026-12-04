@@ -146,6 +146,7 @@ namespace clawSoft.clawPDF.Core.Policies
 
             if (IsFeatureDisabled(PolicyNames.DisableScripting)) profile.Scripting.Enabled = false;
             if (IsFeatureDisabled(PolicyNames.DisableFtp)) profile.Ftp.Enabled = false;
+            ApplyTo(profile.Ftp);
             if (IsFeatureDisabled(PolicyNames.DisableSmtp)) profile.EmailSmtp.Enabled = false;
             if (IsFeatureDisabled(PolicyNames.DisableEmailClient)) profile.EmailClient.Enabled = false;
             if (IsFeatureDisabled(PolicyNames.DisableOpenViewer)) profile.OpenViewer = false;
@@ -163,6 +164,15 @@ namespace clawSoft.clawPDF.Core.Policies
 
             if (TryGetString(PolicyNames.OcrLanguage, out var ocrLanguage))
                 profile.OCRSettings.OCRLanguage = ocrLanguage;
+        }
+
+        /// <summary>Plain FTP is forbidden by policy: such a profile uses FTPS with explicit TLS instead.</summary>
+        public void ApplyTo(Ftp ftp)
+        {
+            if (ftp == null) return;
+
+            if (IsFeatureDisabled(PolicyNames.RequireSecureFtp) && ftp.Security == FtpSecurity.None)
+                ftp.Security = FtpSecurity.ExplicitTls;
         }
 
         /// <summary>Applies all policies to the complete settings.</summary>

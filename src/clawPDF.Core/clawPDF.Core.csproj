@@ -147,10 +147,6 @@
       <Project>{EA29538B-89A5-4FB3-AE0F-5E2370E852F8}</Project>
       <Name>clawPDF.Utilities</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ftplib\ftplib.csproj">
-      <Project>{79b8051d-505d-49b4-82d8-9951f204ceb6}</Project>
-      <Name>ftplib</Name>
-    </ProjectReference>
     <ProjectReference Include="..\PDFProcessor\PDFProcessing.csproj">
       <Project>{35cb4221-e0ff-46ab-b30c-a414095821ac}</Project>
       <Name>PDFProcessing</Name>
@@ -176,6 +172,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
       <LastGenOutput>CoreResources.Designer.cs</LastGenOutput>
+    <PackageReference Include="FluentFTP">
+      <Version>55.1.0</Version>
+    </PackageReference>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

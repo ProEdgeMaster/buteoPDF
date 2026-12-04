@@ -1,4 +1,6 @@
+﻿using System;
 using System.Text;
+using clawSoft.clawPDF.Core.Settings.Enums;
 using pdfforge.DataStorage;
 
 // Custom Code starts here
@@ -43,6 +45,17 @@ namespace clawSoft.clawPDF.Core.Settings
         /// </summary>
         public bool EnsureUniqueFilenames { get; set; }
 
+        /// <summary>
+        ///     Optional SHA-1/SHA-256 thumbprint of the server certificate. Only a certificate with this thumbprint is
+        ///     accepted when the normal validation fails (for servers with an internal or self-signed certificate).
+        /// </summary>
+        public string CertificateThumbprint { get; set; }
+
+        /// <summary>
+        ///     How the connection is protected (explicit TLS, implicit TLS or plain FTP)
+        /// </summary>
+        public FtpSecurity Security { get; set; }
+
         public string Password
         {
             get
@@ -71,9 +84,11 @@ namespace clawSoft.clawPDF.Core.Settings
 
         private void Init()
         {
+            CertificateThumbprint = "";
             Directory = "";
             Enabled = false;
             EnsureUniqueFilenames = false;
+            Security = FtpSecurity.ExplicitTls;
             Password = "";
             Server = "";
             UserName = "";
@@ -108,6 +123,25 @@ namespace clawSoft.clawPDF.Core.Settings
                 EnsureUniqueFilenames = false;
             }
 
+            try
+            {
+                CertificateThumbprint = Data.UnescapeString(data.GetValue(@"" + path + @"CertificateThumbprint"));
+            }
+            catch
+            {
+                CertificateThumbprint = "";
+            }
+
+            try
+            {
+                Security = (FtpSecurity)Enum.Parse(typeof(FtpSecurity), data.GetValue(@"" + path + @"Security"));
+            }
+            catch
+            {
+                // profiles saved before FTPS support were plain FTP; they keep working until the policy forbids it
+                Security = FtpSecurity.None;
+            }
+
             _password = data.GetValue(@"" + path + @"Password");
             try
             {
@@ -133,6 +167,8 @@ namespace clawSoft.clawPDF.Core.Settings
             data.SetValue(@"" + path + @"Directory", Data.EscapeString(Directory));
             data.SetValue(@"" + path + @"Enabled", Enabled.ToString());
             data.SetValue(@"" + path + @"EnsureUniqueFilenames", EnsureUniqueFilenames.ToString());
+            data.SetValue(@"" + path + @"CertificateThumbprint", Data.EscapeString(CertificateThumbprint));
+            data.SetValue(@"" + path + @"Security", Security.ToString());
             data.SetValue(@"" + path + @"Password", _password);
             data.SetValue(@"" + path + @"Server", Data.EscapeString(Server));
             data.SetValue(@"" + path + @"UserName", Data.EscapeString(UserName));
@@ -145,6 +181,8 @@ namespace clawSoft.clawPDF.Core.Settings
             copy.Directory = Directory;
             copy.Enabled = Enabled;
             copy.EnsureUniqueFilenames = EnsureUniqueFilenames;
+            copy.CertificateThumbprint = CertificateThumbprint;
+            copy.Security = Security;
             copy.Password = Password;
             copy.Server = Server;
             copy.UserName = UserName;
@@ -160,6 +198,8 @@ namespace clawSoft.clawPDF.Core.Settings
             if (!Directory.Equals(v.Directory)) return false;
             if (!Enabled.Equals(v.Enabled)) return false;
             if (!EnsureUniqueFilenames.Equals(v.EnsureUniqueFilenames)) return false;
+            if (!CertificateThumbprint.Equals(v.CertificateThumbprint)) return false;
+            if (!Security.Equals(v.Security)) return false;
             if (!Password.Equals(v.Password)) return false;
             if (!Server.Equals(v.Server)) return false;
             if (!UserName.Equals(v.UserName)) return false;
@@ -174,7 +214,9 @@ namespace clawSoft.clawPDF.Core.Settings
             sb.AppendLine("Directory=" + Directory);
             sb.AppendLine("Enabled=" + Enabled);
             sb.AppendLine("EnsureUniqueFilenames=" + EnsureUniqueFilenames);
-            sb.AppendLine("Password=" + Password);
+            sb.AppendLine("CertificateThumbprint=" + CertificateThumbprint);
+            sb.AppendLine("Security=" + Security);
+            sb.AppendLine("Password=" + (string.IsNullOrEmpty(Password) ? "" : "********"));
             sb.AppendLine("Server=" + Server);
             sb.AppendLine("UserName=" + UserName);
 
