@@ -120,12 +120,6 @@
     <RunPostBuildEvent>OnOutputUpdated</RunPostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DataStorage">
-      <HintPath>..\lib\DataStorage.dll</HintPath>
-    </Reference>
-    <Reference Include="DynamicTranslator">
-      <HintPath>..\lib\DynamicTranslator.dll</HintPath>
-    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework">
       <Private>False</Private>

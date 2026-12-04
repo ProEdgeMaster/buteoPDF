@@ -58,12 +58,6 @@
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DataStorage">
-      <HintPath>..\lib\DataStorage.dll</HintPath>
-    </Reference>
-    <Reference Include="DynamicTranslator">
-      <HintPath>..\lib\DynamicTranslator.dll</HintPath>
-    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="System" />
@@ -77,6 +71,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Converter\AreEqualConverter.cs" />
+    <Compile Include="DynamicTranslator\BasicTranslator.cs" />
+    <Compile Include="DynamicTranslator\EnumValue.cs" />
+    <Compile Include="DynamicTranslator\Language.cs" />
+    <Compile Include="DynamicTranslator\LanguageLoader.cs" />
+    <Compile Include="DynamicTranslator\Translator.cs" />
     <Compile Include="Converter\BitmapToBitmapsourceConverter.cs" />
     <Compile Include="Converter\BoolNegationConverter.cs" />
     <Compile Include="Converter\BoolToVisibilityConverter.cs" />

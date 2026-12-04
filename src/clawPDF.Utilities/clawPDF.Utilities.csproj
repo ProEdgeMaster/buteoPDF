@@ -61,6 +61,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
@@ -69,6 +70,10 @@
     <Compile Include="Communication\GlobalMutex.cs" />
     <Compile Include="Communication\PipeClient.cs" />
     <Compile Include="Communication\PipeServer.cs" />
+    <Compile Include="DataStorage\Data.cs" />
+    <Compile Include="DataStorage\IniStorage.cs" />
+    <Compile Include="DataStorage\IStorage.cs" />
+    <Compile Include="DataStorage\RegistryStorage.cs" />
     <Compile Include="FileUtil.cs" />
     <Compile Include="HashUtil.cs" />
     <Compile Include="IO\FolderCleaner.cs" />
