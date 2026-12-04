@@ -18,6 +18,7 @@ namespace clawSoft.clawPDF.Core.Policies
         public const string DisableEmailClient = "DisableEmailClient";
         public const string LockProfileManagement = "LockProfileManagement";
         public const string RequireSecureFtp = "RequireSecureFtp";
+        public const string DisableCredentialManager = "DisableCredentialManager";
 
         // Output and compliance
         public const string OutputFolder = "OutputFolder";
@@ -29,7 +30,7 @@ namespace clawSoft.clawPDF.Core.Policies
         {
             Language, Theme, LoggingLevel, AskSwitchDefaultPrinter, PrinterDialogTopMost,
             DisableScripting, DisableCustomGhostscriptParameters, DisableFtp, DisableSmtp, DisableEmailClient,
-            LockProfileManagement, RequireSecureFtp, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
+            LockProfileManagement, RequireSecureFtp, DisableCredentialManager, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
         };
     }
 }

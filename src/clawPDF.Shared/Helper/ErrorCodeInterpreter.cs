@@ -145,7 +145,7 @@ namespace clawSoft.clawPDF.Shared.Helper
 
                 case 12102:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
-                        "Automatic saving cannot ask for the certificate password. Enter the password in the profile settings, or turn off automatic saving for this profile.");
+                        "Automatic saving cannot ask for the certificate password. Enter it in the profile settings, store it in the Windows Credential Manager (target ButeoPDF/Certificate/<profile name>), or turn off automatic saving for this profile.");
                     break;
 
                 case 12103:
@@ -155,7 +155,7 @@ namespace clawSoft.clawPDF.Shared.Helper
 
                 case 12104:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
-                        "Automatic saving cannot ask for the time server password. Enter the password in the profile settings, or turn off automatic saving for this profile.");
+                        "Automatic saving cannot ask for the time server password. Enter it in the profile settings, store it in the Windows Credential Manager (target ButeoPDF/TimeServer/<profile name>), or turn off automatic saving for this profile.");
                     break;
                 //Signing (Errors in Signer)
                 case 12200:
@@ -278,7 +278,7 @@ namespace clawSoft.clawPDF.Shared.Helper
 
                 case 15110:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
-                        "Automatic saving cannot ask for the SMTP password. Enter the password in the profile settings, or turn off automatic saving for this profile.");
+                        "Automatic saving cannot ask for the SMTP password. Enter it in the profile settings, store it in the Windows Credential Manager (target ButeoPDF/SMTP/<profile name>), or turn off automatic saving for this profile.");
                     break;
 
                 case 15999:
@@ -377,7 +377,7 @@ namespace clawSoft.clawPDF.Shared.Helper
 
                 case 18109:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
-                        "Automatic saving cannot ask for the FTP password. Enter the password in the profile settings, or turn off automatic saving for this profile.");
+                        "Automatic saving cannot ask for the FTP password. Enter it in the profile settings, store it in the Windows Credential Manager (target ButeoPDF/FTP/<profile name>), or turn off automatic saving for this profile.");
                     break;
 
                 case 18110:
@@ -463,12 +463,12 @@ namespace clawSoft.clawPDF.Shared.Helper
                 //Encryption (Checks in ProfileChecker)
                 case 25100:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
-                        "Automatic saving cannot ask for the owner password. Enter the password in the profile settings, or turn off automatic saving for this profile.");
+                        "Automatic saving cannot ask for the owner password. Enter it in the profile settings, store it in the Windows Credential Manager (target ButeoPDF/PdfOwner/<profile name>), or turn off automatic saving for this profile.");
                     break;
 
                 case 25101:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
-                        "Automatic saving cannot ask for the user password. Enter the password in the profile settings, or turn off automatic saving for this profile.");
+                        "Automatic saving cannot ask for the user password. Enter it in the profile settings, store it in the Windows Credential Manager (target ButeoPDF/PdfUser/<profile name>), or turn off automatic saving for this profile.");
                     break;
 
                 //Encryption (Errors in StamperCreator)

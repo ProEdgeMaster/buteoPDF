@@ -96,6 +96,11 @@
       <supportedOn ref="SUPPORTED_ButeoPDF_0_9_4" />
       <enabledValue><decimal value="1" /></enabledValue>
     </policy>
+    <policy name="DisableCredentialManager" class="Both" displayName="$(string.DisableCredentialManager)" explainText="$(string.DisableCredentialManager_Explain)" key="SOFTWARE\Policies\ButeoPDF" valueName="DisableCredentialManager">
+      <parentCategory ref="Cat_Security" />
+      <supportedOn ref="SUPPORTED_ButeoPDF_0_9_4" />
+      <enabledValue><decimal value="1" /></enabledValue>
+    </policy>
     <policy name="OutputFolder" class="Both" displayName="$(string.OutputFolder)" explainText="$(string.OutputFolder_Explain)" key="SOFTWARE\Policies\ButeoPDF" presentation="$(presentation.OutputFolder)">
       <parentCategory ref="Cat_Output" />
       <supportedOn ref="SUPPORTED_ButeoPDF_0_9_4" />

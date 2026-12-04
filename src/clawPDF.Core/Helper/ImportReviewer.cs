@@ -32,7 +32,8 @@ namespace clawSoft.clawPDF.Core.Helper
 
     /// <summary>
     ///     Finds the profiles that will not work after an import. Exported files have no passwords: when a job is started
-    ///     by a person the application asks for them, but profiles with automatic saving can not ask.
+    ///     by a person the application asks for them, but profiles with automatic saving can not ask unless the password
+    ///     is in the Windows Credential Manager (SecretResolver).
     /// </summary>
     public static class ImportReviewer
     {
@@ -45,27 +46,27 @@ namespace clawSoft.clawPDF.Core.Helper
             {
                 if (profile.AutoSave.Enabled)
                 {
-                    if (profile.Ftp.Enabled && string.IsNullOrEmpty(profile.Ftp.Password))
+                    if (profile.Ftp.Enabled && !SecretResolver.HasSecret(SecretKind.Ftp, profile.Name, profile.Ftp.Password))
                         issues.Add(new ImportIssue(profile.Name, ImportIssueKind.AutoSavePasswordMissing, "FTP"));
 
-                    if (profile.EmailSmtp.Enabled && string.IsNullOrEmpty(profile.EmailSmtp.Password))
+                    if (profile.EmailSmtp.Enabled && !SecretResolver.HasSecret(SecretKind.Smtp, profile.Name, profile.EmailSmtp.Password))
                         issues.Add(new ImportIssue(profile.Name, ImportIssueKind.AutoSavePasswordMissing, "SMTP"));
 
                     var security = profile.PdfSettings.Security;
-                    if (security.Enabled && string.IsNullOrEmpty(security.OwnerPassword))
+                    if (security.Enabled && !SecretResolver.HasSecret(SecretKind.PdfOwner, profile.Name, security.OwnerPassword))
                         issues.Add(new ImportIssue(profile.Name, ImportIssueKind.AutoSavePasswordMissing, "PDF owner"));
-                    if (security.Enabled && security.RequireUserPassword && string.IsNullOrEmpty(security.UserPassword))
+                    if (security.Enabled && security.RequireUserPassword && !SecretResolver.HasSecret(SecretKind.PdfUser, profile.Name, security.UserPassword))
                         issues.Add(new ImportIssue(profile.Name, ImportIssueKind.AutoSavePasswordMissing, "PDF user"));
                 }
 
                 var signature = profile.PdfSettings.Signature;
                 if (signature.Enabled)
                 {
-                    if (profile.AutoSave.Enabled && string.IsNullOrEmpty(signature.SignaturePassword))
+                    if (profile.AutoSave.Enabled && !SecretResolver.HasSecret(SecretKind.Certificate, profile.Name, signature.SignaturePassword))
                         issues.Add(new ImportIssue(profile.Name, ImportIssueKind.AutoSavePasswordMissing, "certificate"));
 
                     if (profile.AutoSave.Enabled && signature.TimeServerIsSecured &&
-                        string.IsNullOrEmpty(signature.TimeServerPassword))
+                        !SecretResolver.HasSecret(SecretKind.TimeServer, profile.Name, signature.TimeServerPassword))
                         issues.Add(new ImportIssue(profile.Name, ImportIssueKind.AutoSavePasswordMissing, "time server"));
 
                     if (!string.IsNullOrEmpty(signature.CertificateFile) && !fileExists(signature.CertificateFile))

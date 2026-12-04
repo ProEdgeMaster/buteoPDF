@@ -163,6 +163,9 @@ namespace clawSoft.clawPDF.Workflow
             // Group Policy is enforced again here: the profile may come from the print dialog, COM or the command line
             PolicyManager.Current.ApplyTo(Job.Profile);
 
+            // passwords that the profile does not have: from the Windows Credential Manager (used for this job only)
+            SecretResolver.ApplyTo(Job.Profile);
+
             var preCheck = ProfileChecker.ProfileCheck(Job.Profile);
             if (!EvaluateActionResult(preCheck))
                 return;
