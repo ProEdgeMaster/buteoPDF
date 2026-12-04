@@ -265,11 +265,9 @@ namespace clawPDF.Bridge
 
                 if (String.IsNullOrEmpty(domain)) domain = Environment.MachineName;
 
-                GrantAccessToWindowStationAndDesktop(username);
-                GrantAccessToWindowStationAndDesktop(domain + "\\" + username);
-
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.LoadUserProfile = true;
+                startInfo.CreateNoWindow = true;
                 startInfo.FileName = Path.GetDirectoryName(Application.ExecutablePath) + @"\" + "ButeoPDF.exe";
                 startInfo.Arguments = "/INFODATAFILE=" + "\"" + infFile + "\"";
                 startInfo.UseShellExecute = false;
@@ -280,7 +278,11 @@ namespace clawPDF.Bridge
 
                 Process.Start(startInfo);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("ButeoPDF.Bridge StartAsNetworkPrinter error: " + ex);
+                Environment.ExitCode = 1;
+            }
         }
     }
 

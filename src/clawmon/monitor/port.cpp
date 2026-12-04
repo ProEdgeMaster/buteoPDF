@@ -613,12 +613,6 @@ DWORD CPort::CreateOutputFile()
 			//			if (!BuildCommandLine())
 			//				return ERROR_CAN_NOT_COMPLETE;
 
-			LPWSTR username = (LPWSTR)(LPCWSTR)UserName();
-			HANDLE utoken = get_token_for_user(username);
-
-			static void* environment = NULL;
-			CreateEnvironmentBlock(&environment, utoken, FALSE);
-
 			//create child process - give up in case of failure since we need to write to process
 			std::wstring cmdLine(m_pUserCommand->Value() ? m_pUserCommand->Value() : L"");
 			std::wstring appPath = ExtractExecutablePath(cmdLine.c_str());
@@ -832,9 +826,6 @@ BOOL CPort::EndJob()
 		LPWSTR username = (LPWSTR)(LPCWSTR)UserName();
 		HANDLE utoken = get_token_for_user(username);
 
-		static void* environment = NULL;
-		CreateEnvironmentBlock(&environment, utoken, FALSE);
-
 		WriteControlFile();
 
 		if (!TryNotifyRunningInstanceViaPipe(utoken, infpath))
@@ -853,6 +844,9 @@ BOOL CPort::EndJob()
 				g_pLog->Log(LOGLEVEL_ERRORS, this, L"CPort::EndDocPort: CreateProcessW failed (%i)", dwErr);
 			}
 		}
+
+		if (utoken)
+			CloseHandle(utoken);
 	}
 
 	//maybe wait and close handles to child process
