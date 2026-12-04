@@ -91,217 +91,226 @@
         <File Id="f029" Name="license.rtf" Source="$(var.BuildDir)\license.rtf" KeyPath="yes" />
       </Component>
       <Component Id="c030" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f030" Name="Microsoft.Bcl.AsyncInterfaces.dll" Source="$(var.BuildDir)\Microsoft.Bcl.AsyncInterfaces.dll" KeyPath="yes" />
+        <File Id="f030" Name="MailKit.dll" Source="$(var.BuildDir)\MailKit.dll" KeyPath="yes" />
       </Component>
       <Component Id="c031" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f031" Name="Microsoft.Extensions.DependencyInjection.Abstractions.dll" Source="$(var.BuildDir)\Microsoft.Extensions.DependencyInjection.Abstractions.dll" KeyPath="yes" />
+        <File Id="f031" Name="Microsoft.Bcl.AsyncInterfaces.dll" Source="$(var.BuildDir)\Microsoft.Bcl.AsyncInterfaces.dll" KeyPath="yes" />
       </Component>
       <Component Id="c032" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f032" Name="Microsoft.Extensions.DependencyInjection.dll" Source="$(var.BuildDir)\Microsoft.Extensions.DependencyInjection.dll" KeyPath="yes" />
+        <File Id="f032" Name="Microsoft.Extensions.DependencyInjection.Abstractions.dll" Source="$(var.BuildDir)\Microsoft.Extensions.DependencyInjection.Abstractions.dll" KeyPath="yes" />
       </Component>
       <Component Id="c033" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f033" Name="Microsoft.Extensions.Logging.Abstractions.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Logging.Abstractions.dll" KeyPath="yes" />
+        <File Id="f033" Name="Microsoft.Extensions.DependencyInjection.dll" Source="$(var.BuildDir)\Microsoft.Extensions.DependencyInjection.dll" KeyPath="yes" />
       </Component>
       <Component Id="c034" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f034" Name="Microsoft.Extensions.Logging.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Logging.dll" KeyPath="yes" />
+        <File Id="f034" Name="Microsoft.Extensions.Logging.Abstractions.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Logging.Abstractions.dll" KeyPath="yes" />
       </Component>
       <Component Id="c035" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f035" Name="Microsoft.Extensions.Options.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Options.dll" KeyPath="yes" />
+        <File Id="f035" Name="Microsoft.Extensions.Logging.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Logging.dll" KeyPath="yes" />
       </Component>
       <Component Id="c036" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f036" Name="Microsoft.Extensions.Primitives.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Primitives.dll" KeyPath="yes" />
+        <File Id="f036" Name="Microsoft.Extensions.Options.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Options.dll" KeyPath="yes" />
       </Component>
       <Component Id="c037" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f037" Name="Newtonsoft.Json.dll" Source="$(var.BuildDir)\Newtonsoft.Json.dll" KeyPath="yes" />
+        <File Id="f037" Name="Microsoft.Extensions.Primitives.dll" Source="$(var.BuildDir)\Microsoft.Extensions.Primitives.dll" KeyPath="yes" />
       </Component>
       <Component Id="c038" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f038" Name="NLog.dll" Source="$(var.BuildDir)\NLog.dll" KeyPath="yes" />
+        <File Id="f038" Name="MimeKit.Core.dll" Source="$(var.BuildDir)\MimeKit.Core.dll" KeyPath="yes" />
       </Component>
       <Component Id="c039" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f039" Name="PdfToSvg.dll" Source="$(var.BuildDir)\PdfToSvg.dll" KeyPath="yes" />
+        <File Id="f039" Name="Newtonsoft.Json.dll" Source="$(var.BuildDir)\Newtonsoft.Json.dll" KeyPath="yes" />
       </Component>
       <Component Id="c040" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="SetupHelperExe" Name="SetupHelper.exe" Source="$(var.BuildDir)\SetupHelper.exe" KeyPath="yes" />
+        <File Id="f040" Name="NLog.dll" Source="$(var.BuildDir)\NLog.dll" KeyPath="yes" />
       </Component>
       <Component Id="c041" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f041" Name="SetupHelper.exe.config" Source="$(var.BuildDir)\SetupHelper.exe.config" KeyPath="yes" />
+        <File Id="f041" Name="PdfToSvg.dll" Source="$(var.BuildDir)\PdfToSvg.dll" KeyPath="yes" />
       </Component>
       <Component Id="c042" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f042" Name="System.Buffers.dll" Source="$(var.BuildDir)\System.Buffers.dll" KeyPath="yes" />
+        <File Id="SetupHelperExe" Name="SetupHelper.exe" Source="$(var.BuildDir)\SetupHelper.exe" KeyPath="yes" />
       </Component>
       <Component Id="c043" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f043" Name="System.Diagnostics.DiagnosticSource.dll" Source="$(var.BuildDir)\System.Diagnostics.DiagnosticSource.dll" KeyPath="yes" />
+        <File Id="f043" Name="SetupHelper.exe.config" Source="$(var.BuildDir)\SetupHelper.exe.config" KeyPath="yes" />
       </Component>
       <Component Id="c044" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f044" Name="System.Memory.dll" Source="$(var.BuildDir)\System.Memory.dll" KeyPath="yes" />
+        <File Id="f044" Name="System.Buffers.dll" Source="$(var.BuildDir)\System.Buffers.dll" KeyPath="yes" />
       </Component>
       <Component Id="c045" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f045" Name="System.Numerics.Vectors.dll" Source="$(var.BuildDir)\System.Numerics.Vectors.dll" KeyPath="yes" />
+        <File Id="f045" Name="System.Diagnostics.DiagnosticSource.dll" Source="$(var.BuildDir)\System.Diagnostics.DiagnosticSource.dll" KeyPath="yes" />
       </Component>
       <Component Id="c046" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f046" Name="System.Runtime.CompilerServices.Unsafe.dll" Source="$(var.BuildDir)\System.Runtime.CompilerServices.Unsafe.dll" KeyPath="yes" />
+        <File Id="f046" Name="System.Formats.Asn1.dll" Source="$(var.BuildDir)\System.Formats.Asn1.dll" KeyPath="yes" />
       </Component>
       <Component Id="c047" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f047" Name="System.Security.AccessControl.dll" Source="$(var.BuildDir)\System.Security.AccessControl.dll" KeyPath="yes" />
+        <File Id="f047" Name="System.Memory.dll" Source="$(var.BuildDir)\System.Memory.dll" KeyPath="yes" />
       </Component>
       <Component Id="c048" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f048" Name="System.Security.Cryptography.Xml.dll" Source="$(var.BuildDir)\System.Security.Cryptography.Xml.dll" KeyPath="yes" />
+        <File Id="f048" Name="System.Numerics.Vectors.dll" Source="$(var.BuildDir)\System.Numerics.Vectors.dll" KeyPath="yes" />
       </Component>
       <Component Id="c049" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f049" Name="System.Security.Principal.Windows.dll" Source="$(var.BuildDir)\System.Security.Principal.Windows.dll" KeyPath="yes" />
+        <File Id="f049" Name="System.Runtime.CompilerServices.Unsafe.dll" Source="$(var.BuildDir)\System.Runtime.CompilerServices.Unsafe.dll" KeyPath="yes" />
       </Component>
       <Component Id="c050" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f050" Name="System.Threading.Tasks.Extensions.dll" Source="$(var.BuildDir)\System.Threading.Tasks.Extensions.dll" KeyPath="yes" />
+        <File Id="f050" Name="System.Security.AccessControl.dll" Source="$(var.BuildDir)\System.Security.AccessControl.dll" KeyPath="yes" />
       </Component>
       <Component Id="c051" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f051" Name="System.ValueTuple.dll" Source="$(var.BuildDir)\System.ValueTuple.dll" KeyPath="yes" />
+        <File Id="f051" Name="System.Security.Cryptography.Xml.dll" Source="$(var.BuildDir)\System.Security.Cryptography.Xml.dll" KeyPath="yes" />
       </Component>
       <Component Id="c052" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f052" Name="SystemInterface.dll" Source="$(var.BuildDir)\SystemInterface.dll" KeyPath="yes" />
+        <File Id="f052" Name="System.Security.Principal.Windows.dll" Source="$(var.BuildDir)\System.Security.Principal.Windows.dll" KeyPath="yes" />
       </Component>
       <Component Id="c053" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f053" Name="SystemWrapper.dll" Source="$(var.BuildDir)\SystemWrapper.dll" KeyPath="yes" />
+        <File Id="f053" Name="System.Threading.Tasks.Extensions.dll" Source="$(var.BuildDir)\System.Threading.Tasks.Extensions.dll" KeyPath="yes" />
       </Component>
       <Component Id="c054" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f054" Name="Wpf.Ui.Abstractions.dll" Source="$(var.BuildDir)\Wpf.Ui.Abstractions.dll" KeyPath="yes" />
+        <File Id="f054" Name="System.ValueTuple.dll" Source="$(var.BuildDir)\System.ValueTuple.dll" KeyPath="yes" />
       </Component>
       <Component Id="c055" Directory="INSTALLFOLDER" Guid="*">
-        <File Id="f055" Name="Wpf.Ui.dll" Source="$(var.BuildDir)\Wpf.Ui.dll" KeyPath="yes" />
+        <File Id="f055" Name="SystemInterface.dll" Source="$(var.BuildDir)\SystemInterface.dll" KeyPath="yes" />
       </Component>
-      <Component Id="c056" Directory="DIR_languages" Guid="*">
-        <File Id="f056" Name="Catalan (Catalan).ini" Source="$(var.BuildDir)\languages\Catalan (Catalan).ini" KeyPath="yes" />
+      <Component Id="c056" Directory="INSTALLFOLDER" Guid="*">
+        <File Id="f056" Name="SystemWrapper.dll" Source="$(var.BuildDir)\SystemWrapper.dll" KeyPath="yes" />
       </Component>
-      <Component Id="c057" Directory="DIR_languages" Guid="*">
-        <File Id="f057" Name="Catalan (Valencian).ini" Source="$(var.BuildDir)\languages\Catalan (Valencian).ini" KeyPath="yes" />
+      <Component Id="c057" Directory="INSTALLFOLDER" Guid="*">
+        <File Id="f057" Name="Wpf.Ui.Abstractions.dll" Source="$(var.BuildDir)\Wpf.Ui.Abstractions.dll" KeyPath="yes" />
       </Component>
-      <Component Id="c058" Directory="DIR_languages" Guid="*">
-        <File Id="f058" Name="Chinese (Simplified).ini" Source="$(var.BuildDir)\languages\Chinese (Simplified).ini" KeyPath="yes" />
+      <Component Id="c058" Directory="INSTALLFOLDER" Guid="*">
+        <File Id="f058" Name="Wpf.Ui.dll" Source="$(var.BuildDir)\Wpf.Ui.dll" KeyPath="yes" />
       </Component>
       <Component Id="c059" Directory="DIR_languages" Guid="*">
-        <File Id="f059" Name="Chinese (Traditional).ini" Source="$(var.BuildDir)\languages\Chinese (Traditional).ini" KeyPath="yes" />
+        <File Id="f059" Name="Catalan (Catalan).ini" Source="$(var.BuildDir)\languages\Catalan (Catalan).ini" KeyPath="yes" />
       </Component>
       <Component Id="c060" Directory="DIR_languages" Guid="*">
-        <File Id="f060" Name="Corsican (France).ini" Source="$(var.BuildDir)\languages\Corsican (France).ini" KeyPath="yes" />
+        <File Id="f060" Name="Catalan (Valencian).ini" Source="$(var.BuildDir)\languages\Catalan (Valencian).ini" KeyPath="yes" />
       </Component>
       <Component Id="c061" Directory="DIR_languages" Guid="*">
-        <File Id="f061" Name="Czech.ini" Source="$(var.BuildDir)\languages\Czech.ini" KeyPath="yes" />
+        <File Id="f061" Name="Chinese (Simplified).ini" Source="$(var.BuildDir)\languages\Chinese (Simplified).ini" KeyPath="yes" />
       </Component>
       <Component Id="c062" Directory="DIR_languages" Guid="*">
-        <File Id="f062" Name="Danish.ini" Source="$(var.BuildDir)\languages\Danish.ini" KeyPath="yes" />
+        <File Id="f062" Name="Chinese (Traditional).ini" Source="$(var.BuildDir)\languages\Chinese (Traditional).ini" KeyPath="yes" />
       </Component>
       <Component Id="c063" Directory="DIR_languages" Guid="*">
-        <File Id="f063" Name="Dutch.ini" Source="$(var.BuildDir)\languages\Dutch.ini" KeyPath="yes" />
+        <File Id="f063" Name="Corsican (France).ini" Source="$(var.BuildDir)\languages\Corsican (France).ini" KeyPath="yes" />
       </Component>
       <Component Id="c064" Directory="DIR_languages" Guid="*">
-        <File Id="f064" Name="English.ini" Source="$(var.BuildDir)\languages\English.ini" KeyPath="yes" />
+        <File Id="f064" Name="Czech.ini" Source="$(var.BuildDir)\languages\Czech.ini" KeyPath="yes" />
       </Component>
       <Component Id="c065" Directory="DIR_languages" Guid="*">
-        <File Id="f065" Name="Estonian.ini" Source="$(var.BuildDir)\languages\Estonian.ini" KeyPath="yes" />
+        <File Id="f065" Name="Danish.ini" Source="$(var.BuildDir)\languages\Danish.ini" KeyPath="yes" />
       </Component>
       <Component Id="c066" Directory="DIR_languages" Guid="*">
-        <File Id="f066" Name="Finnish.ini" Source="$(var.BuildDir)\languages\Finnish.ini" KeyPath="yes" />
+        <File Id="f066" Name="Dutch.ini" Source="$(var.BuildDir)\languages\Dutch.ini" KeyPath="yes" />
       </Component>
       <Component Id="c067" Directory="DIR_languages" Guid="*">
-        <File Id="f067" Name="French.ini" Source="$(var.BuildDir)\languages\French.ini" KeyPath="yes" />
+        <File Id="f067" Name="English.ini" Source="$(var.BuildDir)\languages\English.ini" KeyPath="yes" />
       </Component>
       <Component Id="c068" Directory="DIR_languages" Guid="*">
-        <File Id="f068" Name="Gaelic (Scotland).ini" Source="$(var.BuildDir)\languages\Gaelic (Scotland).ini" KeyPath="yes" />
+        <File Id="f068" Name="Estonian.ini" Source="$(var.BuildDir)\languages\Estonian.ini" KeyPath="yes" />
       </Component>
       <Component Id="c069" Directory="DIR_languages" Guid="*">
-        <File Id="f069" Name="German.ini" Source="$(var.BuildDir)\languages\German.ini" KeyPath="yes" />
+        <File Id="f069" Name="Finnish.ini" Source="$(var.BuildDir)\languages\Finnish.ini" KeyPath="yes" />
       </Component>
       <Component Id="c070" Directory="DIR_languages" Guid="*">
-        <File Id="f070" Name="Hungarian.ini" Source="$(var.BuildDir)\languages\Hungarian.ini" KeyPath="yes" />
+        <File Id="f070" Name="French.ini" Source="$(var.BuildDir)\languages\French.ini" KeyPath="yes" />
       </Component>
       <Component Id="c071" Directory="DIR_languages" Guid="*">
-        <File Id="f071" Name="Italian.ini" Source="$(var.BuildDir)\languages\Italian.ini" KeyPath="yes" />
+        <File Id="f071" Name="Gaelic (Scotland).ini" Source="$(var.BuildDir)\languages\Gaelic (Scotland).ini" KeyPath="yes" />
       </Component>
       <Component Id="c072" Directory="DIR_languages" Guid="*">
-        <File Id="f072" Name="Lithuanian.ini" Source="$(var.BuildDir)\languages\Lithuanian.ini" KeyPath="yes" />
+        <File Id="f072" Name="German.ini" Source="$(var.BuildDir)\languages\German.ini" KeyPath="yes" />
       </Component>
       <Component Id="c073" Directory="DIR_languages" Guid="*">
-        <File Id="f073" Name="Norwegian, Bokmal (Norway).ini" Source="$(var.BuildDir)\languages\Norwegian, Bokmal (Norway).ini" KeyPath="yes" />
+        <File Id="f073" Name="Hungarian.ini" Source="$(var.BuildDir)\languages\Hungarian.ini" KeyPath="yes" />
       </Component>
       <Component Id="c074" Directory="DIR_languages" Guid="*">
-        <File Id="f074" Name="Polish.ini" Source="$(var.BuildDir)\languages\Polish.ini" KeyPath="yes" />
+        <File Id="f074" Name="Italian.ini" Source="$(var.BuildDir)\languages\Italian.ini" KeyPath="yes" />
       </Component>
       <Component Id="c075" Directory="DIR_languages" Guid="*">
-        <File Id="f075" Name="Portuguese (Brazil).ini" Source="$(var.BuildDir)\languages\Portuguese (Brazil).ini" KeyPath="yes" />
+        <File Id="f075" Name="Lithuanian.ini" Source="$(var.BuildDir)\languages\Lithuanian.ini" KeyPath="yes" />
       </Component>
       <Component Id="c076" Directory="DIR_languages" Guid="*">
-        <File Id="f076" Name="Portuguese (Portugal).ini" Source="$(var.BuildDir)\languages\Portuguese (Portugal).ini" KeyPath="yes" />
+        <File Id="f076" Name="Norwegian, Bokmal (Norway).ini" Source="$(var.BuildDir)\languages\Norwegian, Bokmal (Norway).ini" KeyPath="yes" />
       </Component>
       <Component Id="c077" Directory="DIR_languages" Guid="*">
-        <File Id="f077" Name="Russian.ini" Source="$(var.BuildDir)\languages\Russian.ini" KeyPath="yes" />
+        <File Id="f077" Name="Polish.ini" Source="$(var.BuildDir)\languages\Polish.ini" KeyPath="yes" />
       </Component>
       <Component Id="c078" Directory="DIR_languages" Guid="*">
-        <File Id="f078" Name="Slovenian.ini" Source="$(var.BuildDir)\languages\Slovenian.ini" KeyPath="yes" />
+        <File Id="f078" Name="Portuguese (Brazil).ini" Source="$(var.BuildDir)\languages\Portuguese (Brazil).ini" KeyPath="yes" />
       </Component>
       <Component Id="c079" Directory="DIR_languages" Guid="*">
-        <File Id="f079" Name="Spanish.ini" Source="$(var.BuildDir)\languages\Spanish.ini" KeyPath="yes" />
+        <File Id="f079" Name="Portuguese (Portugal).ini" Source="$(var.BuildDir)\languages\Portuguese (Portugal).ini" KeyPath="yes" />
       </Component>
       <Component Id="c080" Directory="DIR_languages" Guid="*">
-        <File Id="f080" Name="Swedish.ini" Source="$(var.BuildDir)\languages\Swedish.ini" KeyPath="yes" />
+        <File Id="f080" Name="Russian.ini" Source="$(var.BuildDir)\languages\Russian.ini" KeyPath="yes" />
       </Component>
-      <Component Id="c081" Directory="DIR_fonts" Guid="*">
-        <File Id="f081" Name="_info.txt" Source="$(var.BuildDir)\fonts\_info.txt" KeyPath="yes" />
+      <Component Id="c081" Directory="DIR_languages" Guid="*">
+        <File Id="f081" Name="Slovenian.ini" Source="$(var.BuildDir)\languages\Slovenian.ini" KeyPath="yes" />
       </Component>
-      <Component Id="c082" Directory="DIR_licenses" Guid="*">
-        <File Id="f082" Name="Attribution-NoDerivs 3.0 Unported.txt" Source="$(var.BuildDir)\docs\licenses\Attribution-NoDerivs 3.0 Unported.txt" KeyPath="yes" />
+      <Component Id="c082" Directory="DIR_languages" Guid="*">
+        <File Id="f082" Name="Spanish.ini" Source="$(var.BuildDir)\languages\Spanish.ini" KeyPath="yes" />
       </Component>
-      <Component Id="c083" Directory="DIR_licenses" Guid="*">
-        <File Id="f083" Name="BSD 3-Clause.txt" Source="$(var.BuildDir)\docs\licenses\BSD 3-Clause.txt" KeyPath="yes" />
+      <Component Id="c083" Directory="DIR_languages" Guid="*">
+        <File Id="f083" Name="Swedish.ini" Source="$(var.BuildDir)\languages\Swedish.ini" KeyPath="yes" />
       </Component>
-      <Component Id="c084" Directory="DIR_licenses" Guid="*">
-        <File Id="f084" Name="GNU AFFERO GENERAL PUBLIC LICENSE.txt" Source="$(var.BuildDir)\docs\licenses\GNU AFFERO GENERAL PUBLIC LICENSE.txt" KeyPath="yes" />
+      <Component Id="c084" Directory="DIR_fonts" Guid="*">
+        <File Id="f084" Name="_info.txt" Source="$(var.BuildDir)\fonts\_info.txt" KeyPath="yes" />
       </Component>
       <Component Id="c085" Directory="DIR_licenses" Guid="*">
-        <File Id="f085" Name="GNU GENERAL PUBLIC LICENSE Version 2.txt" Source="$(var.BuildDir)\docs\licenses\GNU GENERAL PUBLIC LICENSE Version 2.txt" KeyPath="yes" />
+        <File Id="f085" Name="Attribution-NoDerivs 3.0 Unported.txt" Source="$(var.BuildDir)\docs\licenses\Attribution-NoDerivs 3.0 Unported.txt" KeyPath="yes" />
       </Component>
       <Component Id="c086" Directory="DIR_licenses" Guid="*">
-        <File Id="f086" Name="Microsoft Public License.txt" Source="$(var.BuildDir)\docs\licenses\Microsoft Public License.txt" KeyPath="yes" />
+        <File Id="f086" Name="BSD 3-Clause.txt" Source="$(var.BuildDir)\docs\licenses\BSD 3-Clause.txt" KeyPath="yes" />
       </Component>
       <Component Id="c087" Directory="DIR_licenses" Guid="*">
-        <File Id="f087" Name="MIT License.txt" Source="$(var.BuildDir)\docs\licenses\MIT License.txt" KeyPath="yes" />
+        <File Id="f087" Name="GNU AFFERO GENERAL PUBLIC LICENSE.txt" Source="$(var.BuildDir)\docs\licenses\GNU AFFERO GENERAL PUBLIC LICENSE.txt" KeyPath="yes" />
       </Component>
       <Component Id="c088" Directory="DIR_licenses" Guid="*">
-        <File Id="f088" Name="pdfforge Freeware License.txt" Source="$(var.BuildDir)\docs\licenses\pdfforge Freeware License.txt" KeyPath="yes" />
+        <File Id="f088" Name="GNU GENERAL PUBLIC LICENSE Version 2.txt" Source="$(var.BuildDir)\docs\licenses\GNU GENERAL PUBLIC LICENSE Version 2.txt" KeyPath="yes" />
       </Component>
-      <Component Id="c089" Directory="DIR_tessdata" Guid="*">
-        <File Id="f089" Name="deu.traineddata" Source="$(var.BuildDir)\tessdata\deu.traineddata" KeyPath="yes" />
+      <Component Id="c089" Directory="DIR_licenses" Guid="*">
+        <File Id="f089" Name="Microsoft Public License.txt" Source="$(var.BuildDir)\docs\licenses\Microsoft Public License.txt" KeyPath="yes" />
       </Component>
-      <Component Id="c090" Directory="DIR_tessdata" Guid="*">
-        <File Id="f090" Name="eng.traineddata" Source="$(var.BuildDir)\tessdata\eng.traineddata" KeyPath="yes" />
+      <Component Id="c090" Directory="DIR_licenses" Guid="*">
+        <File Id="f090" Name="MIT License.txt" Source="$(var.BuildDir)\docs\licenses\MIT License.txt" KeyPath="yes" />
       </Component>
-      <Component Id="c091" Directory="DIR_tessdata" Guid="*">
-        <File Id="f091" Name="fra.traineddata" Source="$(var.BuildDir)\tessdata\fra.traineddata" KeyPath="yes" />
+      <Component Id="c091" Directory="DIR_licenses" Guid="*">
+        <File Id="f091" Name="pdfforge Freeware License.txt" Source="$(var.BuildDir)\docs\licenses\pdfforge Freeware License.txt" KeyPath="yes" />
       </Component>
       <Component Id="c092" Directory="DIR_tessdata" Guid="*">
-        <File Id="f092" Name="por.traineddata" Source="$(var.BuildDir)\tessdata\por.traineddata" KeyPath="yes" />
+        <File Id="f092" Name="deu.traineddata" Source="$(var.BuildDir)\tessdata\deu.traineddata" KeyPath="yes" />
       </Component>
       <Component Id="c093" Directory="DIR_tessdata" Guid="*">
-        <File Id="f093" Name="spa.traineddata" Source="$(var.BuildDir)\tessdata\spa.traineddata" KeyPath="yes" />
+        <File Id="f093" Name="eng.traineddata" Source="$(var.BuildDir)\tessdata\eng.traineddata" KeyPath="yes" />
       </Component>
-      <Component Id="c094" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f094" Name="clawmon.dll" Source="$(var.BuildDir)\clawmon\x64\clawmon.dll" KeyPath="yes" />
+      <Component Id="c094" Directory="DIR_tessdata" Guid="*">
+        <File Id="f094" Name="fra.traineddata" Source="$(var.BuildDir)\tessdata\fra.traineddata" KeyPath="yes" />
       </Component>
-      <Component Id="c095" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f095" Name="clawmonui.dll" Source="$(var.BuildDir)\clawmon\x64\clawmonui.dll" KeyPath="yes" />
+      <Component Id="c095" Directory="DIR_tessdata" Guid="*">
+        <File Id="f095" Name="por.traineddata" Source="$(var.BuildDir)\tessdata\por.traineddata" KeyPath="yes" />
       </Component>
-      <Component Id="c096" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f096" Name="ghostpdf.ppd" Source="$(var.BuildDir)\clawmon\x64\ghostpdf.ppd" KeyPath="yes" />
+      <Component Id="c096" Directory="DIR_tessdata" Guid="*">
+        <File Id="f096" Name="spa.traineddata" Source="$(var.BuildDir)\tessdata\spa.traineddata" KeyPath="yes" />
       </Component>
       <Component Id="c097" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f097" Name="ps5ui.dll" Source="$(var.BuildDir)\clawmon\x64\ps5ui.dll" KeyPath="yes" />
+        <File Id="f097" Name="clawmon.dll" Source="$(var.BuildDir)\clawmon\x64\clawmon.dll" KeyPath="yes" />
       </Component>
       <Component Id="c098" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f098" Name="pscript.hlp" Source="$(var.BuildDir)\clawmon\x64\pscript.hlp" KeyPath="yes" />
+        <File Id="f098" Name="clawmonui.dll" Source="$(var.BuildDir)\clawmon\x64\clawmonui.dll" KeyPath="yes" />
       </Component>
       <Component Id="c099" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f099" Name="pscript.ntf" Source="$(var.BuildDir)\clawmon\x64\pscript.ntf" KeyPath="yes" />
+        <File Id="f099" Name="ghostpdf.ppd" Source="$(var.BuildDir)\clawmon\x64\ghostpdf.ppd" KeyPath="yes" />
       </Component>
       <Component Id="c100" Directory="DIR_clawmon_x64" Guid="*">
-        <File Id="f100" Name="pscript5.dll" Source="$(var.BuildDir)\clawmon\x64\pscript5.dll" KeyPath="yes" />
+        <File Id="f100" Name="ps5ui.dll" Source="$(var.BuildDir)\clawmon\x64\ps5ui.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="c101" Directory="DIR_clawmon_x64" Guid="*">
+        <File Id="f101" Name="pscript.hlp" Source="$(var.BuildDir)\clawmon\x64\pscript.hlp" KeyPath="yes" />
+      </Component>
+      <Component Id="c102" Directory="DIR_clawmon_x64" Guid="*">
+        <File Id="f102" Name="pscript.ntf" Source="$(var.BuildDir)\clawmon\x64\pscript.ntf" KeyPath="yes" />
+      </Component>
+      <Component Id="c103" Directory="DIR_clawmon_x64" Guid="*">
+        <File Id="f103" Name="pscript5.dll" Source="$(var.BuildDir)\clawmon\x64\pscript5.dll" KeyPath="yes" />
       </Component>
     </ComponentGroup>
   </Fragment>

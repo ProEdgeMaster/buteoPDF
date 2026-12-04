@@ -21,7 +21,7 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
   (so profiles coming from the print dialog, COM or the command line are covered too).
 - A configured policy disables its control in the settings windows (with an explanation for screen readers).
   Features switched off are removed from the profile "Actions" list.
-- Not configured = the user decides. Policies only ever restrict; nothing is written to the policy keys.
+- Not configured = the user decides. Nothing is ever written to the policy keys. The SMTP settings are the exception to "a policy always wins": see below.
 - The application logs `Group Policy is active for: ...` (Info level) listing the configured policy names.
 
 | Policy value | Type | Meaning |
@@ -31,9 +31,40 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
 | `LoggingLevel` | string | `Off`, `Fatal`, `Error`, `Warn`, `Info`, `Debug`, `Trace` |
 | `OutputFormat` | string | `Pdf`, `PdfA1B`, `PdfA2B`, `PdfA3B`, `PdfX`, `PdfOCR24`, `Jpeg`, `Png`, `Tif` |
 | `AskSwitchDefaultPrinter`, `PrinterDialogTopMost` | DWORD | 1 = yes, 0 = no |
-| `DisableScripting`, `DisableCustomGhostscriptParameters`, `DisableFtp`, `DisableSmtp`, `DisableEmailClient`, `LockProfileManagement`, `RequireSecureFtp`, `DisableCredentialManager`, `DisableOpenViewer` | DWORD | 1 = restrict |
+| `DisableScripting`, `DisableCustomGhostscriptParameters`, `DisableFtp`, `DisableSmtp`, `DisableEmailClient`, `LockProfileManagement`, `RequireSecureFtp`, `RequireSecureSmtp`, `DisableCredentialManager`, `DisableOpenViewer` | DWORD | 1 = restrict |
+| `SmtpServer`, `SmtpSender` | string | SMTP host (or alias); sender, e.g. `<UserEmail>` |
+| `SmtpPort` | DWORD | 1-65535 |
+| `SmtpSecurity` | string | `StartTls`, `ImplicitTls`, `None` |
+| `SmtpAuthMode` | string | `Integrated`, `Password`, `Anonymous` |
+| `SmtpAllowNtlm`, `SmtpFallbackToPassword`, `SmtpEnforce` | DWORD | 1 = yes, 0 = no |
 
 Invalid values (unknown format, text in a DWORD, empty text) are ignored and logged as a warning.
+
+## E-mail over SMTP with Windows sign-in / E-mail por SMTP com início de sessão do Windows
+
+Policy **Configure e-mail sending (SMTP)** (*Administrative Templates > ButeoPDF > E-mail (SMTP)*) gives every
+workstation the organization's mail server. Typical setup for an **on-premises Exchange** server:
+
+| Value | Example |
+|---|---|
+| Server | `smtp.contoso.com` (DNS alias or the FQDN of the Exchange/relay server) |
+| Port / security | `587` / STARTTLS |
+| Sign-in | Windows sign-in (Kerberos): the signed-in user's ticket is used, **no password** |
+| Sender | `<UserEmail>` (the `mail` attribute of the user in Active Directory; also `<UserUPN>`, `<UserDisplayName>`) |
+
+- **Defaults or enforced.** Without *Enforce* the values are only defaults for profiles that have no SMTP server yet;
+  users can change them. With *Enforce* they always replace the profile values and the fields are locked in the settings
+  window. When the policy is enabled **all** its values are written, also the ones left at their default.
+- **Fallback chain** (sign-in "Windows sign-in"): Kerberos, then NTLM only if *Allow NTLM* is set (off by default),
+  then user name and password if *Use user name and password...* is set and a password exists (profile or
+  Credential Manager `ButeoPDF/SMTP[/profile]`). Passwords are never read from policy.
+- **Exchange side.** A Receive Connector that offers *Integrated Windows authentication* (`AUTH GSSAPI`) with TLS,
+  reachable from the workstations. The service principal name `SMTP/<name used above>` (or `SmtpSvc/<name>`) must be
+  registered; for a DNS alias in front of several servers use an Alternate Service Account. The sender must be allowed
+  to send as the signed-in user (default for their own mailbox).
+- **Outside the network** (no domain controller reachable, no VPN) Kerberos fails: keep the password fallback or use
+  an authenticated relay.
+- *Test connection* in the SMTP action of the settings window shows which sign-in method worked.
 
 ## Changing a policy / Alterar uma política
 

@@ -5,9 +5,11 @@
   <resources>
     <stringTable>
       <string id="SUPPORTED_ButeoPDF_0_9_4">ButeoPDF 0.9.4 or later</string>
+      <string id="SUPPORTED_ButeoPDF_0_9_5">ButeoPDF 0.9.5 or later</string>
       <string id="Cat_ButeoPDF">ButeoPDF</string>
       <string id="Cat_General">Application</string>
       <string id="Cat_Security">Security restrictions</string>
+      <string id="Cat_Email">E-mail (SMTP)</string>
       <string id="Cat_Output">Output and compliance</string>
       <string id="Language">Interface language</string>
       <string id="Language_Explain">Sets the interface language for all users. Enter the name of a language file of the application, for example: English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each user chooses the language.</string>
@@ -62,6 +64,16 @@
       <string id="OcrLanguage_Explain">Sets the language used for text recognition. Use the Tesseract language codes of the installed data files, joined with a plus sign, for example: por+eng (Portuguese and English), eng, spa, fra. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, each profile uses its own language.</string>
       <string id="DisableOpenViewer">Do not open the document after conversion</string>
       <string id="DisableOpenViewer_Explain">Enabled: the converted document is not opened in the default viewer. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="RequireSecureSmtp">Require an encrypted SMTP connection</string>
+      <string id="RequireSecureSmtp_Explain">Enabled: profiles that send e-mail without encryption are switched to STARTTLS, and the "Not encrypted" choice is no longer offered. The server certificate must be trusted; if the server cannot do TLS the e-mail is not sent, there is no fallback to an unencrypted connection. The setting is applied when the application starts and again before every conversion. Users cannot change it in the settings windows. If you disable or do not configure this policy, the feature stays available.</string>
+      <string id="SmtpSettings">Configure e-mail sending (SMTP)</string>
+      <string id="SmtpSettings_Explain">Enabled: gives ButeoPDF the e-mail server of your organization. Typical use with an on-premises Exchange server: Server = a DNS alias such as smtp.contoso.com (the service principal name SMTP/&lt;alias&gt; must be registered), Port 587, security STARTTLS, sign-in "Windows sign-in (Kerberos)". Users then send e-mail with their own Windows account and no password. NOTE: when this policy is enabled, ALL of its values are written, including the ones you leave at their default. Sender: text or &lt;UserEmail&gt; (mail address of the signed-in user in Active Directory), also &lt;UserUPN&gt; and &lt;UserDisplayName&gt;. Without "Enforce", the values are only defaults for profiles that have no SMTP server yet and users may change them. With "Enforce", the values always replace those of the profile and users cannot change the values that are set here. The password of a profile is never set by policy: use the Windows Credential Manager. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile keeps its own SMTP settings.</string>
+      <string id="SmtpSecurity_StartTls">STARTTLS (recommended)</string>
+      <string id="SmtpSecurity_ImplicitTls">TLS from the start (SMTPS)</string>
+      <string id="SmtpSecurity_None">Not encrypted</string>
+      <string id="SmtpAuthMode_Integrated">Windows sign-in (Kerberos, no password)</string>
+      <string id="SmtpAuthMode_Password">User name and password</string>
+      <string id="SmtpAuthMode_Anonymous">No sign-in (relay by IP address)</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Language name:</label></textBox></presentation>
@@ -70,6 +82,16 @@
       <presentation id="OutputFolder"><textBox refId="OutputFolderValue"><label>Folder:</label></textBox></presentation>
       <presentation id="OutputFormat"><dropdownList refId="OutputFormatValue" noSort="true" defaultItem="0">Format:</dropdownList></presentation>
       <presentation id="OcrLanguage"><textBox refId="OcrLanguageValue"><label>Language codes:</label></textBox></presentation>
+      <presentation id="SmtpSettings">
+        <textBox refId="SmtpServerValue"><label>SMTP server (host name or alias):</label></textBox>
+        <decimalTextBox refId="SmtpPortValue" defaultValue="587">Port (587 = STARTTLS, 465 = TLS, 25):</decimalTextBox>
+        <dropdownList refId="SmtpSecurityValue" noSort="true" defaultItem="0">Connection security:</dropdownList>
+        <dropdownList refId="SmtpAuthModeValue" noSort="true" defaultItem="0">Sign-in:</dropdownList>
+        <textBox refId="SmtpSenderValue"><label>Sender (for example &lt;UserEmail&gt;):</label></textBox>
+        <checkBox refId="SmtpFallbackToPasswordValue" defaultChecked="true">Use user name and password if Windows sign-in does not work</checkBox>
+        <checkBox refId="SmtpAllowNtlmValue">Allow NTLM if Kerberos does not work (less secure)</checkBox>
+        <checkBox refId="SmtpEnforceValue">Enforce these values (users cannot change them)</checkBox>
+      </presentation>
     </presentationTable>
   </resources>
 </policyDefinitionResources>

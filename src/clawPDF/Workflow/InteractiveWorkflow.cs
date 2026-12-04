@@ -356,6 +356,13 @@ namespace clawSoft.clawPDF.Workflow
                 recipient = Job.Profile.EmailSmtp.Recipients;
             }
 
+            // Windows sign-in and relays need no password; a saved one is only the fallback
+            if (Job.Profile.EmailSmtp.AuthMode != SmtpAuthMode.Password)
+            {
+                Job.Passwords.SmtpPassword = Job.Profile.EmailSmtp.Password;
+                return true;
+            }
+
             if (!string.IsNullOrEmpty(Job.Profile.EmailSmtp.Password))
             {
                 Job.Passwords.SmtpPassword = Job.Profile.EmailSmtp.Password;

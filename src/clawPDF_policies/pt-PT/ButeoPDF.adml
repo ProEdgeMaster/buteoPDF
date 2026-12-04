@@ -5,9 +5,11 @@
   <resources>
     <stringTable>
       <string id="SUPPORTED_ButeoPDF_0_9_4">ButeoPDF 0.9.4 ou posterior</string>
+      <string id="SUPPORTED_ButeoPDF_0_9_5">ButeoPDF 0.9.5 ou posterior</string>
       <string id="Cat_ButeoPDF">ButeoPDF</string>
       <string id="Cat_General">Aplicação</string>
       <string id="Cat_Security">Restrições de segurança</string>
+      <string id="Cat_Email">E-mail (SMTP)</string>
       <string id="Cat_Output">Saída e conformidade</string>
       <string id="Language">Idioma da interface</string>
       <string id="Language_Explain">Define o idioma da interface para todos os utilizadores. Indique o nome de um ficheiro de idioma da aplicação, por exemplo: English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada utilizador escolhe o idioma.</string>
@@ -62,6 +64,16 @@
       <string id="OcrLanguage_Explain">Define o idioma usado no reconhecimento de texto. Use os códigos de idioma do Tesseract dos ficheiros de dados instalados, unidos por um sinal de mais, por exemplo: por+eng (português e inglês), eng, spa, fra. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, cada perfil usa o seu idioma.</string>
       <string id="DisableOpenViewer">Não abrir o documento após a conversão</string>
       <string id="DisableOpenViewer_Explain">Ativada: o documento convertido não é aberto no visualizador predefinido. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="RequireSecureSmtp">Exigir ligação SMTP cifrada</string>
+      <string id="RequireSecureSmtp_Explain">Ativada: os perfis que enviam e-mail sem cifragem passam a usar STARTTLS e a opção "Sem cifragem" deixa de ser oferecida. O certificado do servidor tem de ser de confiança; se o servidor não suportar TLS o e-mail não é enviado, sem recuo para uma ligação sem cifragem. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Os utilizadores não a podem alterar nas janelas de definições. Se desativar ou não configurar esta política, a funcionalidade continua disponível.</string>
+      <string id="SmtpSettings">Configurar o envio de e-mail (SMTP)</string>
+      <string id="SmtpSettings_Explain">Ativada: indica ao ButeoPDF o servidor de e-mail da organização. Utilização típica com um servidor Exchange local: Servidor = um alias DNS como smtp.contoso.com (o service principal name SMTP/&lt;alias&gt; tem de estar registado), porta 587, segurança STARTTLS, início de sessão "Início de sessão do Windows (Kerberos)". Os utilizadores enviam e-mail com a sua própria conta Windows e sem palavra-passe. NOTA: quando esta política está ativada, TODOS os seus valores são escritos, incluindo os que deixar por omissão. Remetente: texto ou &lt;UserEmail&gt; (endereço de e-mail do utilizador autenticado no Active Directory), também &lt;UserUPN&gt; e &lt;UserDisplayName&gt;. Sem "Impor", os valores são apenas predefinições para perfis que ainda não têm servidor SMTP e os utilizadores podem alterá-los. Com "Impor", os valores substituem sempre os do perfil e os utilizadores não podem alterar os valores aqui definidos. A palavra-passe de um perfil nunca é definida por política: use o Gestor de Credenciais do Windows. A definição é aplicada ao iniciar a aplicação e novamente antes de cada conversão. Se desativar ou não configurar esta política, cada perfil mantém as suas definições SMTP.</string>
+      <string id="SmtpSecurity_StartTls">STARTTLS (recomendado)</string>
+      <string id="SmtpSecurity_ImplicitTls">TLS desde o início (SMTPS)</string>
+      <string id="SmtpSecurity_None">Sem cifragem</string>
+      <string id="SmtpAuthMode_Integrated">Início de sessão do Windows (Kerberos, sem palavra-passe)</string>
+      <string id="SmtpAuthMode_Password">Nome de utilizador e palavra-passe</string>
+      <string id="SmtpAuthMode_Anonymous">Sem início de sessão (relay por endereço IP)</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Nome do idioma:</label></textBox></presentation>
@@ -70,6 +82,16 @@
       <presentation id="OutputFolder"><textBox refId="OutputFolderValue"><label>Pasta:</label></textBox></presentation>
       <presentation id="OutputFormat"><dropdownList refId="OutputFormatValue" noSort="true" defaultItem="0">Formato:</dropdownList></presentation>
       <presentation id="OcrLanguage"><textBox refId="OcrLanguageValue"><label>Códigos de idioma:</label></textBox></presentation>
+      <presentation id="SmtpSettings">
+        <textBox refId="SmtpServerValue"><label>Servidor SMTP (nome do anfitrião ou alias):</label></textBox>
+        <decimalTextBox refId="SmtpPortValue" defaultValue="587">Porta (587 = STARTTLS, 465 = TLS, 25):</decimalTextBox>
+        <dropdownList refId="SmtpSecurityValue" noSort="true" defaultItem="0">Segurança da ligação:</dropdownList>
+        <dropdownList refId="SmtpAuthModeValue" noSort="true" defaultItem="0">Início de sessão:</dropdownList>
+        <textBox refId="SmtpSenderValue"><label>Remetente (por exemplo &lt;UserEmail&gt;):</label></textBox>
+        <checkBox refId="SmtpFallbackToPasswordValue" defaultChecked="true">Usar nome de utilizador e palavra-passe se o início de sessão do Windows não funcionar</checkBox>
+        <checkBox refId="SmtpAllowNtlmValue">Permitir NTLM se o Kerberos não funcionar (menos seguro)</checkBox>
+        <checkBox refId="SmtpEnforceValue">Impor estes valores (os utilizadores não os podem alterar)</checkBox>
+      </presentation>
     </presentationTable>
   </resources>
 </policyDefinitionResources>

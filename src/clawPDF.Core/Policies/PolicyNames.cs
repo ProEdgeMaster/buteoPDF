@@ -19,6 +19,17 @@ namespace clawSoft.clawPDF.Core.Policies
         public const string LockProfileManagement = "LockProfileManagement";
         public const string RequireSecureFtp = "RequireSecureFtp";
         public const string DisableCredentialManager = "DisableCredentialManager";
+        public const string RequireSecureSmtp = "RequireSecureSmtp";
+
+        // E-mail (SMTP) settings: defaults for profiles that are not configured yet, or enforced if SmtpEnforce is set
+        public const string SmtpServer = "SmtpServer";
+        public const string SmtpPort = "SmtpPort";
+        public const string SmtpSecurity = "SmtpSecurity";
+        public const string SmtpAuthMode = "SmtpAuthMode";
+        public const string SmtpSender = "SmtpSender";
+        public const string SmtpAllowNtlm = "SmtpAllowNtlm";
+        public const string SmtpFallbackToPassword = "SmtpFallbackToPassword";
+        public const string SmtpEnforce = "SmtpEnforce";
 
         // Output and compliance
         public const string OutputFolder = "OutputFolder";
@@ -30,7 +41,9 @@ namespace clawSoft.clawPDF.Core.Policies
         {
             Language, Theme, LoggingLevel, AskSwitchDefaultPrinter, PrinterDialogTopMost,
             DisableScripting, DisableCustomGhostscriptParameters, DisableFtp, DisableSmtp, DisableEmailClient,
-            LockProfileManagement, RequireSecureFtp, DisableCredentialManager, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
+            LockProfileManagement, RequireSecureFtp, DisableCredentialManager, RequireSecureSmtp,
+            SmtpServer, SmtpPort, SmtpSecurity, SmtpAuthMode, SmtpSender, SmtpAllowNtlm, SmtpFallbackToPassword,
+            SmtpEnforce, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
         };
     }
 }

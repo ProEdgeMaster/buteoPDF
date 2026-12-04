@@ -133,7 +133,14 @@ FTP uses FluentFTP. New profiles use explicit TLS (FTPS): TLS 1.2 or later, encr
 
 # Changelog
 
-## v0.9.4 (in development)
+## v0.9.5 (in development)
+
+- [email] SMTP rewritten with MailKit 5: STARTTLS and implicit TLS, timeouts, clearer errors; the body is no longer written to the log
+- [email] Windows sign-in for SMTP (Kerberos through SSPI, optional NTLM, fallback to user name and password) for an on-premises Exchange server; no password needed
+- [enterprise] Group Policy *Configure e-mail sending (SMTP)* (defaults or enforced) and *Require an encrypted SMTP connection*; the SMTP settings window shows what is managed and has *Test connection*
+- [email] `<UserEmail>`, `<UserUPN>` and `<UserDisplayName>` (from Active Directory) for sender and recipients
+
+## v0.9.4
 
 - [platform] 64-bit only, .NET Framework 4.8.1, Ghostscript 10.08.0, iText 9.8.1.1, NLog 6.2.2; renamed to ButeoPDF
 - [ui] Windows redesigned with WPF UI (Fluent), contrast and accessibility review, new progress dialog, European Portuguese translation

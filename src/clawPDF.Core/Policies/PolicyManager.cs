@@ -147,6 +147,7 @@ namespace clawSoft.clawPDF.Core.Policies
             if (IsFeatureDisabled(PolicyNames.DisableScripting)) profile.Scripting.Enabled = false;
             if (IsFeatureDisabled(PolicyNames.DisableFtp)) profile.Ftp.Enabled = false;
             ApplyTo(profile.Ftp);
+            ApplyTo(profile.EmailSmtp);
             if (IsFeatureDisabled(PolicyNames.DisableSmtp)) profile.EmailSmtp.Enabled = false;
             if (IsFeatureDisabled(PolicyNames.DisableEmailClient)) profile.EmailClient.Enabled = false;
             if (IsFeatureDisabled(PolicyNames.DisableOpenViewer)) profile.OpenViewer = false;
@@ -175,6 +176,44 @@ namespace clawSoft.clawPDF.Core.Policies
                 ftp.Security = FtpSecurity.ExplicitTls;
         }
 
+        /// <summary>True if the SMTP policies are enforced: users cannot change the values they set.</summary>
+        public bool SmtpEnforced => TryGetBool(PolicyNames.SmtpEnforce, out var enforce) && enforce;
+
+        /// <summary>True if the SMTP value is set by policy and enforced, so the settings window must lock it.</summary>
+        public bool IsSmtpLocked(string name)
+        {
+            return SmtpEnforced && IsManaged(name);
+        }
+
+        /// <summary>
+        ///     Applies the SMTP policies. Without "SmtpEnforce" they only give defaults to a profile that has no server
+        ///     yet; with it they always replace the values of the profile. A policy that forbids unencrypted SMTP
+        ///     applies in both cases.
+        /// </summary>
+        public void ApplyTo(EmailSmtp smtp)
+        {
+            if (smtp == null) return;
+
+            var enforce = SmtpEnforced;
+            var defaults = enforce || string.IsNullOrWhiteSpace(smtp.Server);
+
+            if (defaults)
+            {
+                if (TryGetString(PolicyNames.SmtpServer, out var server)) smtp.Server = server;
+                if (TryGetInt(PolicyNames.SmtpPort, out var port) && port > 0 && port < 65536) smtp.Port = port;
+                if (TryGetEnum<SmtpSecurity>(PolicyNames.SmtpSecurity, out var security)) smtp.Security = security;
+                if (TryGetEnum<SmtpAuthMode>(PolicyNames.SmtpAuthMode, out var mode)) smtp.AuthMode = mode;
+                if (TryGetBool(PolicyNames.SmtpAllowNtlm, out var ntlm)) smtp.AllowNtlm = ntlm;
+                if (TryGetBool(PolicyNames.SmtpFallbackToPassword, out var fallback)) smtp.FallbackToPassword = fallback;
+                if ((enforce || string.IsNullOrWhiteSpace(smtp.Address)) &&
+                    TryGetString(PolicyNames.SmtpSender, out var sender))
+                    smtp.Address = sender;
+            }
+
+            if (IsFeatureDisabled(PolicyNames.RequireSecureSmtp) && smtp.Security == SmtpSecurity.None)
+                smtp.Security = SmtpSecurity.StartTls;
+        }
+
         /// <summary>Applies all policies to the complete settings.</summary>
         public void ApplyTo(clawPDFSettings settings)
         {
@@ -182,6 +221,24 @@ namespace clawSoft.clawPDF.Core.Policies
 
             ApplyTo(settings.ApplicationSettings);
             foreach (var profile in settings.ConversionProfiles) ApplyTo(profile);
+        }
+
+        private bool TryGetInt(string name, out int value)
+        {
+            value = 0;
+            var raw = _reader(name);
+            if (raw == null) return false;
+
+            try
+            {
+                value = Convert.ToInt32(raw, CultureInfo.InvariantCulture);
+                return true;
+            }
+            catch (Exception ex) when (ex is FormatException || ex is InvalidCastException || ex is OverflowException)
+            {
+                Logger.Warn("Policy {0} has an invalid value and is ignored", name);
+                return false;
+            }
         }
 
         private bool TryGetEnum<T>(string name, out T value) where T : struct

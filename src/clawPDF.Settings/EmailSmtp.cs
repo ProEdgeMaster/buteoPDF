@@ -1,5 +1,7 @@
+using System;
 using System.Globalization;
 using System.Text;
+using clawSoft.clawPDF.Core.Settings.Enums;
 using pdfforge.DataStorage;
 
 // Custom Code starts here
@@ -37,6 +39,26 @@ namespace clawSoft.clawPDF.Core.Settings
         ///     E-mail address that is displayed as sender
         /// </summary>
         public string Address { get; set; }
+
+        /// <summary>
+        ///     How to authenticate at the server: password, integrated Windows authentication (Kerberos) or none
+        /// </summary>
+        public SmtpAuthMode AuthMode { get; set; }
+
+        /// <summary>
+        ///     If integrated authentication does not work, authenticate with user name and password instead
+        /// </summary>
+        public bool FallbackToPassword { get; set; }
+
+        /// <summary>
+        ///     Integrated authentication may fall back from Kerberos to NTLM (NTLM is weaker and off by default)
+        /// </summary>
+        public bool AllowNtlm { get; set; }
+
+        /// <summary>
+        ///     How the connection to the server is protected: not at all, STARTTLS or implicit TLS
+        /// </summary>
+        public SmtpSecurity Security { get; set; }
 
         /// <summary>
         ///     Body text of the mail
@@ -87,7 +109,15 @@ namespace clawSoft.clawPDF.Core.Settings
         /// <summary>
         ///     If true, the connection will be encrypted with SSL (must be supported by the server)
         /// </summary>
-        public bool Ssl { get; set; }
+        public bool Ssl
+        {
+            get => Security != SmtpSecurity.None;
+            set
+            {
+                if (!value) Security = SmtpSecurity.None;
+                else if (Security == SmtpSecurity.None) Security = SmtpSecurity.StartTls;
+            }
+        }
 
         /// <summary>
         ///     Subject line of the E-mail
@@ -105,12 +135,15 @@ namespace clawSoft.clawPDF.Core.Settings
             Address = "";
             Content = "";
             Enabled = false;
+            AuthMode = SmtpAuthMode.Password;
+            FallbackToPassword = true;
+            AllowNtlm = false;
+            Security = SmtpSecurity.None;
             Password = "";
             Port = 25;
             Recipients = "";
             SameTextAsClientMail = false;
             Server = "";
-            Ssl = false;
             Subject = "";
             UserName = "";
         }
@@ -192,11 +225,49 @@ namespace clawSoft.clawPDF.Core.Settings
 
             try
             {
-                Ssl = bool.Parse(data.GetValue(@"" + path + @"Ssl"));
+                AuthMode = (SmtpAuthMode)Enum.Parse(typeof(SmtpAuthMode), data.GetValue(@"" + path + @"AuthMode"));
             }
             catch
             {
-                Ssl = false;
+                AuthMode = SmtpAuthMode.Password;
+            }
+
+            try
+            {
+                FallbackToPassword = bool.Parse(data.GetValue(@"" + path + @"FallbackToPassword"));
+            }
+            catch
+            {
+                FallbackToPassword = true;
+            }
+
+            try
+            {
+                AllowNtlm = bool.Parse(data.GetValue(@"" + path + @"AllowNtlm"));
+            }
+            catch
+            {
+                AllowNtlm = false;
+            }
+
+            try
+            {
+                Security = (SmtpSecurity)Enum.Parse(typeof(SmtpSecurity), data.GetValue(@"" + path + @"Security"));
+            }
+            catch
+            {
+                // profiles of earlier versions only know the Ssl flag
+                bool ssl;
+                try
+                {
+                    ssl = bool.Parse(data.GetValue(@"" + path + @"Ssl"));
+                }
+                catch
+                {
+                    ssl = false;
+                }
+
+                Security = !ssl ? SmtpSecurity.None : Port == 465 ? SmtpSecurity.ImplicitTls : SmtpSecurity.StartTls;
             }
 
             try
@@ -229,6 +300,11 @@ namespace clawSoft.clawPDF.Core.Settings
             data.SetValue(@"" + path + @"Recipients", Data.EscapeString(Recipients));
             data.SetValue(@"" + path + @"SameTextAsClientMail", SameTextAsClientMail.ToString());
             data.SetValue(@"" + path + @"Server", Data.EscapeString(Server));
+            data.SetValue(@"" + path + @"Security", Security.ToString());
+            data.SetValue(@"" + path + @"AuthMode", AuthMode.ToString());
+            data.SetValue(@"" + path + @"FallbackToPassword", FallbackToPassword.ToString());
+            data.SetValue(@"" + path + @"AllowNtlm", AllowNtlm.ToString());
+            // kept for profiles that are read by earlier versions
             data.SetValue(@"" + path + @"Ssl", Ssl.ToString());
             data.SetValue(@"" + path + @"Subject", Data.EscapeString(Subject));
             data.SetValue(@"" + path + @"UserName", Data.EscapeString(UserName));
@@ -247,7 +323,10 @@ namespace clawSoft.clawPDF.Core.Settings
             copy.Recipients = Recipients;
             copy.SameTextAsClientMail = SameTextAsClientMail;
             copy.Server = Server;
-            copy.Ssl = Ssl;
+            copy.Security = Security;
+            copy.AuthMode = AuthMode;
+            copy.FallbackToPassword = FallbackToPassword;
+            copy.AllowNtlm = AllowNtlm;
             copy.Subject = Subject;
             copy.UserName = UserName;
 
@@ -268,7 +347,10 @@ namespace clawSoft.clawPDF.Core.Settings
             if (!Recipients.Equals(v.Recipients)) return false;
             if (!SameTextAsClientMail.Equals(v.SameTextAsClientMail)) return false;
             if (!Server.Equals(v.Server)) return false;
-            if (!Ssl.Equals(v.Ssl)) return false;
+            if (!Security.Equals(v.Security)) return false;
+            if (!AuthMode.Equals(v.AuthMode)) return false;
+            if (!FallbackToPassword.Equals(v.FallbackToPassword)) return false;
+            if (!AllowNtlm.Equals(v.AllowNtlm)) return false;
             if (!Subject.Equals(v.Subject)) return false;
             if (!UserName.Equals(v.UserName)) return false;
 
@@ -288,7 +370,10 @@ namespace clawSoft.clawPDF.Core.Settings
             sb.AppendLine("Recipients=" + Recipients);
             sb.AppendLine("SameTextAsClientMail=" + SameTextAsClientMail);
             sb.AppendLine("Server=" + Server);
-            sb.AppendLine("Ssl=" + Ssl);
+            sb.AppendLine("Security=" + Security);
+            sb.AppendLine("AuthMode=" + AuthMode);
+            sb.AppendLine("FallbackToPassword=" + FallbackToPassword);
+            sb.AppendLine("AllowNtlm=" + AllowNtlm);
             sb.AppendLine("Subject=" + Subject);
             sb.AppendLine("UserName=" + UserName);
 

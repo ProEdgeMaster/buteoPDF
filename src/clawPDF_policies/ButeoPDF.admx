@@ -7,12 +7,14 @@
   <supportedOn>
     <definitions>
       <definition name="SUPPORTED_ButeoPDF_0_9_4" displayName="$(string.SUPPORTED_ButeoPDF_0_9_4)" />
+      <definition name="SUPPORTED_ButeoPDF_0_9_5" displayName="$(string.SUPPORTED_ButeoPDF_0_9_5)" />
     </definitions>
   </supportedOn>
   <categories>
     <category name="ButeoPDF" displayName="$(string.Cat_ButeoPDF)" />
     <category name="Cat_General" displayName="$(string.Cat_General)"><parentCategory ref="ButeoPDF" /></category>
     <category name="Cat_Security" displayName="$(string.Cat_Security)"><parentCategory ref="ButeoPDF" /></category>
+    <category name="Cat_Email" displayName="$(string.Cat_Email)"><parentCategory ref="ButeoPDF" /></category>
     <category name="Cat_Output" displayName="$(string.Cat_Output)"><parentCategory ref="ButeoPDF" /></category>
   </categories>
   <policies>
@@ -86,6 +88,11 @@
       <supportedOn ref="SUPPORTED_ButeoPDF_0_9_4" />
       <enabledValue><decimal value="1" /></enabledValue>
     </policy>
+    <policy name="RequireSecureSmtp" class="Both" displayName="$(string.RequireSecureSmtp)" explainText="$(string.RequireSecureSmtp_Explain)" key="SOFTWARE\Policies\ButeoPDF" valueName="RequireSecureSmtp">
+      <parentCategory ref="Cat_Security" />
+      <supportedOn ref="SUPPORTED_ButeoPDF_0_9_5" />
+      <enabledValue><decimal value="1" /></enabledValue>
+    </policy>
     <policy name="LockProfileManagement" class="Both" displayName="$(string.LockProfileManagement)" explainText="$(string.LockProfileManagement_Explain)" key="SOFTWARE\Policies\ButeoPDF" valueName="LockProfileManagement">
       <parentCategory ref="Cat_Security" />
       <supportedOn ref="SUPPORTED_ButeoPDF_0_9_4" />
@@ -123,6 +130,37 @@
           <item displayName="$(string.OutputFormat_Png)"><value><string>Png</string></value></item>
           <item displayName="$(string.OutputFormat_Tif)"><value><string>Tif</string></value></item>
         </enum>
+      </elements>
+    </policy>
+    <policy name="SmtpSettings" class="Both" displayName="$(string.SmtpSettings)" explainText="$(string.SmtpSettings_Explain)" key="SOFTWARE\Policies\ButeoPDF" presentation="$(presentation.SmtpSettings)">
+      <parentCategory ref="Cat_Email" />
+      <supportedOn ref="SUPPORTED_ButeoPDF_0_9_5" />
+      <elements>
+        <text id="SmtpServerValue" valueName="SmtpServer" required="false" />
+        <decimal id="SmtpPortValue" valueName="SmtpPort" minValue="1" maxValue="65535" required="false" />
+        <enum id="SmtpSecurityValue" valueName="SmtpSecurity" required="true">
+          <item displayName="$(string.SmtpSecurity_StartTls)"><value><string>StartTls</string></value></item>
+          <item displayName="$(string.SmtpSecurity_ImplicitTls)"><value><string>ImplicitTls</string></value></item>
+          <item displayName="$(string.SmtpSecurity_None)"><value><string>None</string></value></item>
+        </enum>
+        <enum id="SmtpAuthModeValue" valueName="SmtpAuthMode" required="true">
+          <item displayName="$(string.SmtpAuthMode_Integrated)"><value><string>Integrated</string></value></item>
+          <item displayName="$(string.SmtpAuthMode_Password)"><value><string>Password</string></value></item>
+          <item displayName="$(string.SmtpAuthMode_Anonymous)"><value><string>Anonymous</string></value></item>
+        </enum>
+        <text id="SmtpSenderValue" valueName="SmtpSender" required="false" />
+        <boolean id="SmtpFallbackToPasswordValue" valueName="SmtpFallbackToPassword">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <boolean id="SmtpAllowNtlmValue" valueName="SmtpAllowNtlm">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
+        <boolean id="SmtpEnforceValue" valueName="SmtpEnforce">
+          <trueValue><decimal value="1" /></trueValue>
+          <falseValue><decimal value="0" /></falseValue>
+        </boolean>
       </elements>
     </policy>
     <policy name="OcrLanguage" class="Both" displayName="$(string.OcrLanguage)" explainText="$(string.OcrLanguage_Explain)" key="SOFTWARE\Policies\ButeoPDF" presentation="$(presentation.OcrLanguage)">

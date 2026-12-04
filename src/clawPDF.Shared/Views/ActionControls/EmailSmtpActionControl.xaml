@@ -20,11 +20,34 @@
         <Label>
             <TextBlock Name="EmailAddressText">E-Mail Address:</TextBlock>
         </Label>
-        <TextBox Text="{Binding CurrentProfile.EmailSmtp.Address}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <TextBox Name="AddressTextBox" Text="{Binding CurrentProfile.EmailSmtp.Address}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
         <Label>
-            <TextBlock Name="UsernameText">Username:</TextBlock>
+            <TextBlock Name="SenderHintText" Margin="0 -3 0 0" TextWrapping="Wrap">Use &lt;UserEmail&gt; for the mail address of the signed-in user (from Active Directory)</TextBlock>
         </Label>
-        <TextBox Text="{Binding CurrentProfile.EmailSmtp.UserName}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        <TextBlock Name="ManagedText" Margin="0 5 0 5" TextWrapping="Wrap" FontWeight="SemiBold" Visibility="Collapsed"
+                   Text="Some of these settings are managed by your organization." />
+        <Label>
+            <TextBlock Name="AuthModeText">Sign-in:</TextBlock>
+        </Label>
+        <ComboBox Name="AuthModeComboBox" Height="24" DisplayMemberPath="Name" SelectedValuePath="Value"
+                  SelectedValue="{Binding CurrentProfile.EmailSmtp.AuthMode}"
+                  SelectionChanged="AuthModeComboBox_OnSelectionChanged" />
+        <StackPanel Name="IntegratedPanel" Visibility="Collapsed" Margin="0 5 0 0">
+            <CheckBox Name="FallbackToPasswordCheckBox" Margin="0 0 0 3"
+                      IsChecked="{Binding CurrentProfile.EmailSmtp.FallbackToPassword}"
+                      Checked="FallbackCheckBox_OnChanged" Unchecked="FallbackCheckBox_OnChanged">
+                <TextBlock Name="FallbackToPasswordText" TextWrapping="Wrap">Use user name and password if Windows sign-in does not work</TextBlock>
+            </CheckBox>
+            <CheckBox Name="AllowNtlmCheckBox" IsChecked="{Binding CurrentProfile.EmailSmtp.AllowNtlm}">
+                <TextBlock Name="AllowNtlmText" TextWrapping="Wrap">Allow NTLM if Kerberos does not work (less secure)</TextBlock>
+            </CheckBox>
+        </StackPanel>
+        <StackPanel Name="UserNamePanel">
+            <Label>
+                <TextBlock Name="UsernameText">Username:</TextBlock>
+            </Label>
+            <TextBox Name="UserNameTextBox" Text="{Binding CurrentProfile.EmailSmtp.UserName}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+        </StackPanel>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -39,20 +62,25 @@
             <Label>
                 <TextBlock Grid.Row="0" Grid.Column="0" Name="ServerText">SMTP Server:</TextBlock>
             </Label>
-            <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding CurrentProfile.EmailSmtp.Server}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+            <TextBox Name="ServerTextBox" Grid.Row="1" Grid.Column="0" Text="{Binding CurrentProfile.EmailSmtp.Server}" Height="24" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
             <Label Grid.Row="0" Grid.Column="1">
                 <TextBlock Name="PortText">Port:</TextBlock>
             </Label>
-            <TextBox Grid.Row="1" Grid.Column="1" Margin="5 0" MinWidth="30"
+            <TextBox Name="PortTextBox" Grid.Row="1" Grid.Column="1" Margin="5 0" MinWidth="30"
                      Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}"
                      Text="{Binding CurrentProfile.EmailSmtp.Port}" Height="24" />
-            <CheckBox Grid.Row="1" Grid.Column="2" VerticalAlignment="Center"
-                      IsChecked="{Binding CurrentProfile.EmailSmtp.Ssl}">
-                <TextBlock Name="SslText">SSL</TextBlock>
-            </CheckBox>
         </Grid>
+        <Label>
+            <TextBlock Name="SecurityText">Connection security:</TextBlock>
+        </Label>
+        <ComboBox Name="SecurityComboBox" Height="24" DisplayMemberPath="Name" SelectedValuePath="Value"
+                  SelectedValue="{Binding CurrentProfile.EmailSmtp.Security}"
+                  SelectionChanged="SecurityComboBox_OnSelectionChanged" />
+        <TextBlock Name="SecurityWarningText" Margin="0 5 0 0" TextWrapping="Wrap" FontWeight="SemiBold"
+                   Visibility="Collapsed"
+                   Text="Warning: without encryption the password and the documents are sent as plain text." />
 
-        <Button Padding="5" Margin="0 10 0 0" Click="SetPasswordButton_OnClick" Height="28">
+        <Button Name="SetPasswordButton" Padding="5" Margin="0 10 0 0" Click="SetPasswordButton_OnClick" Height="28">
             <TextBlock Name="SetPasswordText">Set Password</TextBlock>
         </Button>
         <Label Margin="0 5 0 0">
@@ -74,7 +102,10 @@
             <TextBlock Name="UseSameMailText" TextWrapping="Wrap">Use same text as in mail client action</TextBlock>
         </CheckBox>
 
-        <Button Padding="5" Margin="0 10 0 0" Click="SendTestMailButton_OnClick" Height="28">
+        <Button Padding="5" Margin="0 10 0 0" Click="TestConnectionButton_OnClick" Height="28">
+            <TextBlock Name="TestConnectionButtonText">Test connection</TextBlock>
+        </Button>
+        <Button Padding="5" Margin="0 5 0 0" Click="SendTestMailButton_OnClick" Height="28">
             <TextBlock Name="SendTestMailButtonText">Send test mail</TextBlock>
         </Button>
     </StackPanel>
