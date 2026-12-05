@@ -238,5 +238,12 @@
         <text id="DocumentLanguageValue" valueName="DocumentLanguage" required="false" />
       </elements>
     </policy>
+    <policy name="SpoolRetentionDays" class="Both" displayName="$(string.SpoolRetentionDays)" explainText="$(string.SpoolRetentionDays_Explain)" key="SOFTWARE\Policies\ButeoPDF" presentation="$(presentation.SpoolRetentionDays)">
+      <parentCategory ref="Cat_Security" />
+      <supportedOn ref="SUPPORTED_ButeoPDF_0_9_6" />
+      <elements>
+        <decimal id="SpoolRetentionDaysValue" valueName="SpoolRetentionDays" minValue="0" maxValue="3650" required="true" />
+      </elements>
+    </policy>
   </policies>
 </policyDefinitions>

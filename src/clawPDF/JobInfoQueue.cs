@@ -6,6 +6,7 @@ using System.Linq;
 using System.Resources;
 using System.Text;
 using ButeoPDF.Core.Jobs;
+using ButeoPDF.Core.Policies;
 using ButeoPDF.Core.Printer;
 using ButeoPDF.Helper;
 using ButeoPDF.Properties;
@@ -252,6 +253,10 @@ namespace ButeoPDF
 
             if (!Directory.Exists(folder))
                 return;
+
+            // jobs that were never finished hold the printed documents: they are removed after a while
+            SpoolRetention.PurgeAndReport(folder,
+                PolicyManager.Current.GetSpoolRetentionDays(SpoolRetention.DefaultDays));
 
             _logger.Debug("Searching for spooled jobs");
             foreach (var jobInfo in Directory.GetFiles(folder, "*.inf", SearchOption.AllDirectories))

@@ -110,6 +110,7 @@
     <Compile Include="Helper\EncodingHelper.cs" />
     <Compile Include="Jobs\ITempPathProvider.cs" />
     <Compile Include="Jobs\JobCleanUp.cs" />
+    <Compile Include="Jobs\SpoolRetention.cs" />
     <Compile Include="Jobs\JobFactory.cs" />
     <Compile Include="Jobs\JobState.cs" />
     <Compile Include="Jobs\JobType.cs" />

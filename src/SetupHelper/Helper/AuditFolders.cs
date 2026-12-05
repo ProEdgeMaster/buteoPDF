@@ -87,6 +87,53 @@ namespace ButeoPDF.SetupHelper
             Console.WriteLine("Audit folders ready: " + root);
         }
 
+        /// <summary>
+        ///     Empties the spool folder of the print monitor (documents of unfinished jobs) when the program is removed.
+        ///     The audit folder is never touched. Links are not followed.
+        /// </summary>
+        public static void CleanSpool()
+        {
+            var spool = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+                "ButeoPDF", "Spool");
+            if (!Directory.Exists(spool) || (File.GetAttributes(spool) & FileAttributes.ReparsePoint) != 0)
+                return;
+
+            var removed = CleanFolder(spool, true);
+            Console.WriteLine("Spool folder emptied: " + removed + " file(s)");
+        }
+
+        private static int CleanFolder(string folder, bool isRoot)
+        {
+            var removed = 0;
+            foreach (var file in Directory.GetFiles(folder))
+                try
+                {
+                    var info = new FileInfo(file);
+                    if ((info.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    info.IsReadOnly = false;
+                    info.Delete();
+                    removed++;
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                }
+
+            foreach (var sub in Directory.GetDirectories(folder))
+                if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) == 0)
+                    removed += CleanFolder(sub, false);
+
+            if (!isRoot)
+                try
+                {
+                    Directory.Delete(folder);
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                }
+
+            return removed;
+        }
+
         private static void AddFull(DirectorySecurity security, SecurityIdentifier identity)
         {
             security.AddAccessRule(new FileSystemAccessRule(identity, FileSystemRights.FullControl,

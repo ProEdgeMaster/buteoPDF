@@ -103,6 +103,7 @@
     <CustomAction Id="Rollback_Ngen"          FileRef="SetupHelperExe" ExeCommand="/Ngen=Uninstall"           Execute="rollback" Impersonate="no" Return="ignore" />
     <CustomAction Id="Uninstall_RemoveDriver" FileRef="SetupHelperExe" ExeCommand="/Driver=Remove"            Execute="deferred" Impersonate="no" Return="ignore" />
     <CustomAction Id="Uninstall_UnregisterCom" FileRef="SetupHelperExe" ExeCommand="/ComInterface=Unregister" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="Uninstall_CleanSpool"   FileRef="SetupHelperExe" ExeCommand="/AuditFolder=CleanSpool"   Execute="deferred" Impersonate="no" Return="ignore" />
     <CustomAction Id="Uninstall_Ngen"         FileRef="SetupHelperExe" ExeCommand="/Ngen=Uninstall"           Execute="deferred" Impersonate="no" Return="ignore" />
 
     <InstallExecuteSequence>
@@ -118,7 +119,8 @@
       <!-- uninstall: before the files are removed -->
       <Custom Action="Uninstall_RemoveDriver"    Before="RemoveFiles"            Condition="REMOVE=&quot;ALL&quot;" />
       <Custom Action="Uninstall_UnregisterCom"   After="Uninstall_RemoveDriver"  Condition="REMOVE=&quot;ALL&quot;" />
-      <Custom Action="Uninstall_Ngen"            After="Uninstall_UnregisterCom" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="Uninstall_CleanSpool"      After="Uninstall_UnregisterCom" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="Uninstall_Ngen"            After="Uninstall_CleanSpool"    Condition="REMOVE=&quot;ALL&quot;" />
     </InstallExecuteSequence>
 
     <!-- Wizard: welcome, license, install folder, confirm, progress, finish -->

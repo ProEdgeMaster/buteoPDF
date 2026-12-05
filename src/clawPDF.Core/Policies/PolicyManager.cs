@@ -235,6 +235,14 @@ namespace ButeoPDF.Core.Policies
             return TryGetInt(PolicyNames.OutlookAttachmentWarningMb, out var limit) && limit >= 0 ? limit : profileValue;
         }
 
+        /// <summary>Days after which an unfinished print job is removed from the spool folder: the policy if set.</summary>
+        public int GetSpoolRetentionDays(int defaultDays)
+        {
+            return TryGetInt(PolicyNames.SpoolRetentionDays, out var days) && days >= 0 && days <= 3650
+                ? days
+                : defaultDays;
+        }
+
         /// <summary>True if the SMTP policies are enforced: users cannot change the values they set.</summary>
         public bool SmtpEnforced => TryGetBool(PolicyNames.SmtpEnforce, out var enforce) && enforce;
 

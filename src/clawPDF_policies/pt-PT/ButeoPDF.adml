@@ -96,6 +96,8 @@
       <string id="OcrResolution_Explain">Ativada: define a resolução (dpi) usada para desenhar as páginas antes do reconhecimento de texto, de 100 a 1200; 0 significa automática (mede-se a resolução das páginas digitalizadas e mantém-se entre 200 e 400 dpi). Valores mais altos são mais lentos e dão ficheiros maiores. O valor substitui o do perfil e os utilizadores não o podem alterar. A definição é aplicada ao iniciar a aplicação e antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa o seu valor.</string>
       <string id="AccessibilitySettings">Documentos acessíveis</string>
       <string id="AccessibilitySettings_Explain">Ativada: os documentos são preparados para tecnologias de apoio (título do documento visível, idioma definido). Isto não torna o documento PDF/UA: não são criadas etiquetas, ordem de leitura nem texto alternativo. Idioma: código de idioma dos documentos, por exemplo pt-PT; deixe vazio para usar o idioma do OCR, um idioma errado faz os leitores de ecrã pronunciarem mal o texto. Os valores substituem os do perfil e os utilizadores não os podem alterar. A definição é aplicada ao iniciar a aplicação e antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa as suas definições.</string>
+      <string id="SpoolRetentionDays">Remover trabalhos de impressão por terminar ao fim de alguns dias</string>
+      <string id="SpoolRetentionDays_Explain">Ativada: um trabalho de impressão que ficou na pasta de spool do utilizador (a aplicação foi fechada ou falhou antes de o terminar) é removido, com o documento, quando a aplicação arranca e passaram estes dias. 0 guarda-os para sempre, para serem sempre recuperados. Os trabalhos contêm o conteúdo dos documentos impressos, por isso não os guarde mais tempo do que o necessário. Cada remoção fica no registo e no Registo de Eventos do Windows (evento 1200). Se desativar ou não configurar esta política, usam-se 7 dias.</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Nome do idioma:</label></textBox></presentation>
@@ -132,6 +134,7 @@
         <checkBox refId="AccessibleDocumentValue" defaultChecked="true">Preparar os documentos para tecnologias de apoio</checkBox>
         <textBox refId="DocumentLanguageValue"><label>Idioma dos documentos (por exemplo pt-PT):</label></textBox>
       </presentation>
+      <presentation id="SpoolRetentionDays"><decimalTextBox refId="SpoolRetentionDaysValue" defaultValue="7">Dias (0 = nunca remover):</decimalTextBox></presentation>
     </presentationTable>
   </resources>
 </policyDefinitionResources>

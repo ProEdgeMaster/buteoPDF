@@ -55,6 +55,9 @@ namespace ButeoPDF.Core.Policies
         public const string AccessibleDocument = "AccessibleDocument";
         public const string DocumentLanguage = "DocumentLanguage";
 
+        // Days after which a print job left in the spool folder of the user is removed (0 = never)
+        public const string SpoolRetentionDays = "SpoolRetentionDays";
+
         public static readonly string[] All =
         {
             Language, Theme, LoggingLevel, AskSwitchDefaultPrinter, PrinterDialogTopMost,
@@ -63,7 +66,8 @@ namespace ButeoPDF.Core.Policies
             SmtpServer, SmtpPort, SmtpSecurity, SmtpAuthMode, SmtpSender, SmtpAllowNtlm, SmtpFallbackToPassword,
             SmtpEnforce, OutlookAttachmentWarningMb, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer,
             RequireAuditTrail, AuditFolder, SyslogHost, SyslogPort, SyslogFormat, SyslogFraming,
-            SyslogServerThumbprint, RequireSecureSyslog, OcrResolution, AccessibleDocument, DocumentLanguage
+            SyslogServerThumbprint, RequireSecureSyslog, OcrResolution, AccessibleDocument, DocumentLanguage,
+            SpoolRetentionDays
         };
     }
 }

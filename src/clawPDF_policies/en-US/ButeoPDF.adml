@@ -96,6 +96,8 @@
       <string id="OcrResolution_Explain">Enabled: sets the resolution (dpi) used to render the pages before text recognition, from 100 to 1200; 0 means automatic (the resolution of the scanned pages is measured and kept between 200 and 400 dpi). Higher values are slower and make larger files. The value replaces the one in the profile and users cannot change it. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile uses its own value.</string>
       <string id="AccessibilitySettings">Accessible documents</string>
       <string id="AccessibilitySettings_Explain">Enabled: documents are prepared for assistive technology (document title shown, language set). This does not make the document PDF/UA: tags, reading order and alternative text are not created. Language: language code of the documents, for example pt-PT; leave it empty to use the OCR language, a wrong language makes screen readers mispronounce the text. The values replace those of the profile and users cannot change them. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile uses its own settings.</string>
+      <string id="SpoolRetentionDays">Remove unfinished print jobs after a number of days</string>
+      <string id="SpoolRetentionDays_Explain">Enabled: a print job that stayed in the spool folder of the user (the application was closed or failed before finishing it) is removed when the application starts, after this many days, together with its document. 0 keeps them for ever, so that they are always recovered. The jobs hold the content of the printed documents, so do not keep them longer than needed. Each removal is written to the log and to the Windows Event Log (event 1200). If you disable or do not configure this policy, 7 days are used.</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Language name:</label></textBox></presentation>
@@ -132,6 +134,7 @@
         <checkBox refId="AccessibleDocumentValue" defaultChecked="true">Prepare documents for assistive technology</checkBox>
         <textBox refId="DocumentLanguageValue"><label>Language of the documents (for example pt-PT):</label></textBox>
       </presentation>
+      <presentation id="SpoolRetentionDays"><decimalTextBox refId="SpoolRetentionDaysValue" defaultValue="7">Days (0 = never remove):</decimalTextBox></presentation>
     </presentationTable>
   </resources>
 </policyDefinitionResources>

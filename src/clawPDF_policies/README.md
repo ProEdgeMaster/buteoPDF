@@ -43,6 +43,7 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
 | `SyslogPort` | DWORD | 1-65535 (6514 = TLS) |
 | `SyslogFormat` | string | `json`, `cef` |
 | `SyslogFraming` | string | `octet` (RFC 5425), `newline` |
+| `SpoolRetentionDays` | DWORD | days after which an unfinished print job in the spool folder of the user is removed (0 = never, default 7) |
 | `OcrResolution` | DWORD | dpi 100-1200, 0 = automatic |
 | `OutlookAttachmentWarningMb` | DWORD | size in MB above which *Open in Outlook* asks for confirmation (0 = never) |
 

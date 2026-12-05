@@ -513,10 +513,102 @@ BOOL CPort::StartJob(DWORD nJobId, LPWSTR szJobTitle, LPWSTR szPrinterName)
 }
 
 //-------------------------------------------------------------------------------------
+// Spool folder of the jobs from the network (see BuildFallbackSpoolDir): jobs that were not finished hold the content of
+// the printed documents, so whatever is older than a day is removed. Links are never followed.
+static const ULONGLONG SPOOL_MAX_AGE_100NS = 24ULL * 60 * 60 * 10000000ULL;
+
+static int PurgeOldSpoolFolder(const std::wstring& folder, ULONGLONG nowFt, bool isRoot, int depth)
+{
+	int removed = 0;
+	if (depth > 4)
+		return 0;
+
+	WIN32_FIND_DATAW fd;
+	HANDLE hFind = FindFirstFileW((folder + L"\\*").c_str(), &fd);
+	if (hFind == INVALID_HANDLE_VALUE)
+		return 0;
+
+	do
+	{
+		if (wcscmp(fd.cFileName, L".") == 0 || wcscmp(fd.cFileName, L"..") == 0)
+			continue;
+		if (fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)
+			continue;
+
+		std::wstring path = folder + L"\\" + fd.cFileName;
+		if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		{
+			removed += PurgeOldSpoolFolder(path, nowFt, false, depth + 1);
+			continue;
+		}
+
+		ULARGE_INTEGER written;
+		written.LowPart = fd.ftLastWriteTime.dwLowDateTime;
+		written.HighPart = fd.ftLastWriteTime.dwHighDateTime;
+		if (nowFt > written.QuadPart && nowFt - written.QuadPart > SPOOL_MAX_AGE_100NS)
+		{
+			SetFileAttributesW(path.c_str(), FILE_ATTRIBUTE_NORMAL);
+			if (DeleteFileW(path.c_str()))
+				removed++;
+		}
+	} while (FindNextFileW(hFind, &fd));
+	FindClose(hFind);
+
+	if (!isRoot)
+		RemoveDirectoryW(folder.c_str()); // only works if it is empty
+
+	return removed;
+}
+
+// Called when a job starts, at most once an hour. The result goes to the log and to the Windows Event Log (id 1200).
+static void PurgeOldSpool()
+{
+	static ULONGLONG s_lastRun = 0;
+	ULONGLONG tick = GetTickCount64();
+	if (s_lastRun != 0 && tick - s_lastRun < 60ULL * 60 * 1000)
+		return;
+	s_lastRun = tick;
+
+	PWSTR pszProgramData = NULL;
+	if (FAILED(SHGetKnownFolderPath(FOLDERID_ProgramData, 0, NULL, &pszProgramData)) || !pszProgramData)
+		return;
+	std::wstring spool = std::wstring(pszProgramData) + L"\\ButeoPDF\\Spool";
+	CoTaskMemFree(pszProgramData);
+
+	DWORD attrs = GetFileAttributesW(spool.c_str());
+	if (attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY) || (attrs & FILE_ATTRIBUTE_REPARSE_POINT))
+		return;
+
+	FILETIME now;
+	GetSystemTimeAsFileTime(&now);
+	ULARGE_INTEGER nowUi;
+	nowUi.LowPart = now.dwLowDateTime;
+	nowUi.HighPart = now.dwHighDateTime;
+
+	int removed = PurgeOldSpoolFolder(spool, nowUi.QuadPart, true, 0);
+	if (removed <= 0)
+		return;
+
+	g_pLog->Log(LOGLEVEL_WARNINGS, L"Removed %d file(s) older than one day from the spool folder %s", removed, spool.c_str());
+
+	HANDLE hSource = RegisterEventSourceW(NULL, L"ButeoPDF");
+	if (hSource)
+	{
+		WCHAR message[512];
+		swprintf_s(message, L"{\"event.action\":\"spool-cleanup\",\"event.outcome\":\"success\",\"files.removed\":%d,\"retention.hours\":24,\"source\":\"print monitor\"}", removed);
+		LPCWSTR strings[1] = { message };
+		ReportEventW(hSource, EVENTLOG_INFORMATION_TYPE, 0, 1200, NULL, 1, 0, strings, NULL);
+		DeregisterEventSource(hSource);
+	}
+}
+
+//-------------------------------------------------------------------------------------
 DWORD CPort::CreateOutputFile()
 {
 	if (!m_pPattern)
 		return ERROR_CAN_NOT_COMPLETE;
+
+	PurgeOldSpool();
 
 	/*start composing the output filename*/
 	wcscpy_s(m_szFileName, LENGTHOF(m_szFileName), m_szOutputPath);
