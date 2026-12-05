@@ -262,3 +262,12 @@ __pycache__/
 # Installer packages are published as GitHub Releases, not stored in the repository
 *.msi
 src/_MSI/
+
+# third-party proprietary add-in (decompiled) and its credentials: never publish
+DAM/
+
+# working notes in Markdown stay local; READMEs and the third-party list are published
+*.md
+!README.md
+!**/README.md
+!src/lib/THIRD_PARTY_BINARIES.md
