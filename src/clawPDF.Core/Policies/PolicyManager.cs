@@ -170,6 +170,54 @@ namespace ButeoPDF.Core.Policies
 
             if (TryGetString(PolicyNames.OcrLanguage, out var ocrLanguage))
                 profile.OCRSettings.OCRLanguage = ocrLanguage;
+
+            if (TryGetInt(PolicyNames.OcrResolution, out var dpi))
+                profile.OCRSettings.OCRResolution = OCRSettings.NormalizeResolution(dpi);
+
+            if (TryGetBool(PolicyNames.AccessibleDocument, out var accessible))
+                profile.PdfSettings.AccessibleDocument = accessible;
+            if (TryGetString(PolicyNames.DocumentLanguage, out var documentLanguage))
+                profile.PdfSettings.DocumentLanguage = documentLanguage;
+
+            ApplyTo(profile.RecordMetadata);
+        }
+
+        /// <summary>
+        ///     Applies the audit policies: the audit trail can be made mandatory and the syslog destination set; a server
+        ///     given by policy replaces the one of the profile and switches the syslog on.
+        /// </summary>
+        public void ApplyTo(RecordMetadataSettings record)
+        {
+            if (record == null) return;
+
+            if (IsFeatureDisabled(PolicyNames.RequireAuditTrail))
+            {
+                record.Enabled = true;
+                record.WriteEventLog = true;
+            }
+
+            if (TryGetString(PolicyNames.AuditFolder, out var folder)) record.AuditFolder = folder;
+
+            if (TryGetString(PolicyNames.SyslogHost, out var host))
+            {
+                record.SyslogEnabled = true;
+                record.SyslogHost = host;
+                if (TryGetInt(PolicyNames.SyslogPort, out var port) && port > 0 && port < 65536)
+                    record.SyslogPort = port;
+                if (TryGetString(PolicyNames.SyslogFormat, out var format) &&
+                    (format.Equals("json", StringComparison.OrdinalIgnoreCase) ||
+                     format.Equals("cef", StringComparison.OrdinalIgnoreCase)))
+                    record.SyslogFormat = format.ToLowerInvariant();
+                if (TryGetString(PolicyNames.SyslogFraming, out var framing) &&
+                    (framing.Equals("octet", StringComparison.OrdinalIgnoreCase) ||
+                     framing.Equals("newline", StringComparison.OrdinalIgnoreCase)))
+                    record.SyslogFraming = framing.ToLowerInvariant();
+                if (TryGetString(PolicyNames.SyslogServerThumbprint, out var thumbprint))
+                    record.SyslogServerThumbprint = thumbprint;
+            }
+
+            // plain syslog is forbidden by policy
+            if (IsFeatureDisabled(PolicyNames.RequireSecureSyslog)) record.SyslogUseTls = true;
         }
 
         /// <summary>Plain FTP is forbidden by policy: such a profile uses FTPS with explicit TLS instead.</summary>

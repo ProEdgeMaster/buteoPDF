@@ -29,7 +29,7 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
 | `Language`, `OcrLanguage`, `OutputFolder` | string | text; `OutputFolder` expands `%VARIABLES%` |
 | `Theme` | string | `System`, `Light`, `Dark` |
 | `LoggingLevel` | string | `Off`, `Fatal`, `Error`, `Warn`, `Info`, `Debug`, `Trace` |
-| `OutputFormat` | string | `Pdf`, `PdfA1B`, `PdfA2B`, `PdfA3B`, `PdfX`, `PdfOCR24`, `Jpeg`, `Png`, `Tif` |
+| `OutputFormat` | string | `Pdf`, `PdfA1B`, `PdfA2B`, `PdfA3B`, `PdfX`, `PdfOCR8`, `PdfOCR24`, `PdfOCR32`, `Jpeg`, `Png`, `Tif` |
 | `AskSwitchDefaultPrinter`, `PrinterDialogTopMost` | DWORD | 1 = yes, 0 = no |
 | `DisableScripting`, `DisableCustomGhostscriptParameters`, `DisableFtp`, `DisableSmtp`, `DisableEmailClient`, `LockProfileManagement`, `RequireSecureFtp`, `RequireSecureSmtp`, `DisableCredentialManager`, `DisableOpenViewer` | DWORD | 1 = restrict |
 | `SmtpServer`, `SmtpSender` | string | SMTP host (or alias); sender, e.g. `<UserEmail>` |
@@ -37,6 +37,13 @@ Use `-WhatIf` to preview. Existing files are backed up as `*.bak`.
 | `SmtpSecurity` | string | `StartTls`, `ImplicitTls`, `None` |
 | `SmtpAuthMode` | string | `Integrated`, `Password`, `Anonymous` |
 | `SmtpAllowNtlm`, `SmtpFallbackToPassword`, `SmtpEnforce` | DWORD | 1 = yes, 0 = no |
+| `RequireAuditTrail`, `RequireSecureSyslog`, `AccessibleDocument` | DWORD | 1 = yes, 0 = no. `RequireAuditTrail` forces the audit trail and the Event Log record on in every profile; `RequireSecureSyslog` forces TLS |
+| `AuditFolder`, `DocumentLanguage`, `SyslogServerThumbprint` | string | audit folder (expands `%VARIABLES%`); document language, e.g. `pt-PT`; thumbprint of the syslog server certificate |
+| `SyslogHost` | string | syslog server; setting it switches the syslog on in every profile and replaces its values (`SyslogPort`, `SyslogFormat`, `SyslogFraming`, `SyslogServerThumbprint`) |
+| `SyslogPort` | DWORD | 1-65535 (6514 = TLS) |
+| `SyslogFormat` | string | `json`, `cef` |
+| `SyslogFraming` | string | `octet` (RFC 5425), `newline` |
+| `OcrResolution` | DWORD | dpi 100-1200, 0 = automatic |
 | `OutlookAttachmentWarningMb` | DWORD | size in MB above which *Open in Outlook* asks for confirmation (0 = never) |
 
 Invalid values (unknown format, text in a DWORD, empty text) are ignored and logged as a warning.

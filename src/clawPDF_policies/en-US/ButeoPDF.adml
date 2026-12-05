@@ -76,6 +76,26 @@
       <string id="SmtpAuthMode_Anonymous">No sign-in (relay by IP address)</string>
       <string id="OutlookAttachmentWarningMb">Warn about large attachments in "Open in Outlook"</string>
       <string id="OutlookAttachmentWarningMb_Explain">Enabled: before the e-mail is opened in Outlook, the user is asked to confirm if the attachments are larger than this many megabytes (0 = never warn). Set it a little below the message size limit of your mail server (Exchange often allows 10 to 35 MB). The value replaces the one in the profile and users cannot change it. The setting is applied before every conversion. If you disable or do not configure this policy, each profile uses its own value (20 MB by default).</string>
+      <string id="SUPPORTED_ButeoPDF_0_9_6">ButeoPDF 0.9.6 or later</string>
+      <string id="Cat_Audit">Records and audit</string>
+      <string id="OutputFormat_PdfOCR8">PDF with OCR (grey)</string>
+      <string id="OutputFormat_PdfOCR32">PDF with OCR (CMYK)</string>
+      <string id="RequireAuditTrail">Require the audit trail</string>
+      <string id="RequireAuditTrail_Explain">Enabled: the audit trail and the Windows Event Log record are switched on in every profile and users cannot switch them off in the settings windows. Every output file and every delivery (FTP, e-mail, printer, script) is then recorded. Use it together with the syslog policy so that the events also leave the computer. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile decides.</string>
+      <string id="AuditFolder">Audit folder</string>
+      <string id="AuditFolder_Explain">Enabled: the audit files are written to this folder in every profile, for example a folder that a SIEM agent collects. Environment variables such as %ProgramData% are allowed. Users need permission to create files and add to them, and should not be able to change or delete them. If you disable or do not configure this policy, the folder created by the installer is used (%ProgramData%\ButeoPDF\Audit), otherwise the folder of the user profile.</string>
+      <string id="SyslogSettings">Send the audit trail to a syslog server (SIEM)</string>
+      <string id="SyslogSettings_Explain">Enabled: the events of the audit trail are also sent to this syslog server (RFC 5424). Events that cannot be delivered wait in a queue on the computer and are sent later. Port 6514 is the standard for TLS. Format: JSON (fields named as in the Elastic Common Schema) or CEF. Framing: octet counting (RFC 5425) is the standard; use one message per line if your collector does not read octet counting (some do not). Server certificate thumbprint: only needed for a server whose certificate is not issued by an authority that the computer trusts. The values replace those of the profile and users cannot change them. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile uses its own syslog settings.</string>
+      <string id="SyslogFormat_Json">JSON</string>
+      <string id="SyslogFormat_Cef">CEF</string>
+      <string id="SyslogFraming_Octet">Octet counting (RFC 5425)</string>
+      <string id="SyslogFraming_Newline">One message per line</string>
+      <string id="RequireSecureSyslog">Require an encrypted syslog connection (TLS)</string>
+      <string id="RequireSecureSyslog_Explain">Enabled: syslog connections always use TLS, even if a profile is set to plain TCP. The server certificate must be trusted (or match the thumbprint); if the server cannot do TLS the events stay in the queue and nothing is sent in plain text. If you disable or do not configure this policy, each profile decides.</string>
+      <string id="OcrResolution">Text recognition (OCR) resolution</string>
+      <string id="OcrResolution_Explain">Enabled: sets the resolution (dpi) used to render the pages before text recognition, from 100 to 1200; 0 means automatic (the resolution of the scanned pages is measured and kept between 200 and 400 dpi). Higher values are slower and make larger files. The value replaces the one in the profile and users cannot change it. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile uses its own value.</string>
+      <string id="AccessibilitySettings">Accessible documents</string>
+      <string id="AccessibilitySettings_Explain">Enabled: documents are prepared for assistive technology (document title shown, language set). This does not make the document PDF/UA: tags, reading order and alternative text are not created. Language: language code of the documents, for example pt-PT; leave it empty to use the OCR language, a wrong language makes screen readers mispronounce the text. The values replace those of the profile and users cannot change them. The setting is applied when the application starts and again before every conversion. If you disable or do not configure this policy, each profile uses its own settings.</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Language name:</label></textBox></presentation>
@@ -96,6 +116,21 @@
       </presentation>
       <presentation id="OutlookAttachmentWarningMb">
         <decimalTextBox refId="OutlookAttachmentWarningMbValue" defaultValue="20">Warn above (MB, 0 = never):</decimalTextBox>
+      </presentation>
+      <presentation id="AuditFolder"><textBox refId="AuditFolderValue"><label>Folder:</label></textBox></presentation>
+      <presentation id="SyslogSettings">
+        <textBox refId="SyslogHostValue"><label>Syslog server (host name):</label></textBox>
+        <decimalTextBox refId="SyslogPortValue" defaultValue="6514">Port (6514 = TLS):</decimalTextBox>
+        <dropdownList refId="SyslogFormatValue" noSort="true" defaultItem="0">Format:</dropdownList>
+        <dropdownList refId="SyslogFramingValue" noSort="true" defaultItem="0">Framing:</dropdownList>
+        <textBox refId="SyslogServerThumbprintValue"><label>Server certificate thumbprint (optional):</label></textBox>
+      </presentation>
+      <presentation id="OcrResolution">
+        <decimalTextBox refId="OcrResolutionValue" defaultValue="0">Resolution in dpi (0 = automatic):</decimalTextBox>
+      </presentation>
+      <presentation id="AccessibilitySettings">
+        <checkBox refId="AccessibleDocumentValue" defaultChecked="true">Prepare documents for assistive technology</checkBox>
+        <textBox refId="DocumentLanguageValue"><label>Language of the documents (for example pt-PT):</label></textBox>
       </presentation>
     </presentationTable>
   </resources>

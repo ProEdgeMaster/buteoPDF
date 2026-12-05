@@ -163,6 +163,7 @@ FTP uses FluentFTP. New profiles use explicit TLS (FTPS): TLS 1.2 or later, encr
 
 ## v0.9.6 (in development)
 
+- [policies] New Group Policy settings: require the audit trail, audit folder, syslog server (host, port, format, framing, certificate thumbprint), require TLS for syslog, OCR resolution, accessible documents, and the grey and CMYK OCR formats in the output format
 - [installer] The MSI registers the Windows Event Log source `ButeoPDF` and creates the audit folders in ProgramData with append-only permissions for users; the application and the MSI are signed
 - [ocr] Configurable OCR resolution, with an automatic mode (default) that measures the scanned pages of the job and keeps it between 200 and 400 dpi; 300 dpi when it cannot be measured (previously fixed at 200 dpi)
 - [ocr] `por` is now the default OCR language (was `por+eng`); existing profiles keep their language

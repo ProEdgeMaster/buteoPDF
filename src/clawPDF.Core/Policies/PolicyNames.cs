@@ -40,13 +40,30 @@ namespace ButeoPDF.Core.Policies
         public const string OcrLanguage = "OcrLanguage";
         public const string DisableOpenViewer = "DisableOpenViewer";
 
+        // Records and audit (0.9.6)
+        public const string RequireAuditTrail = "RequireAuditTrail";
+        public const string AuditFolder = "AuditFolder";
+        public const string SyslogHost = "SyslogHost";
+        public const string SyslogPort = "SyslogPort";
+        public const string SyslogFormat = "SyslogFormat";
+        public const string SyslogFraming = "SyslogFraming";
+        public const string SyslogServerThumbprint = "SyslogServerThumbprint";
+        public const string RequireSecureSyslog = "RequireSecureSyslog";
+
+        // OCR resolution (0 = automatic) and accessibility (0.9.6)
+        public const string OcrResolution = "OcrResolution";
+        public const string AccessibleDocument = "AccessibleDocument";
+        public const string DocumentLanguage = "DocumentLanguage";
+
         public static readonly string[] All =
         {
             Language, Theme, LoggingLevel, AskSwitchDefaultPrinter, PrinterDialogTopMost,
             DisableScripting, DisableCustomGhostscriptParameters, DisableFtp, DisableSmtp, DisableEmailClient,
             LockProfileManagement, RequireSecureFtp, DisableCredentialManager, RequireSecureSmtp,
             SmtpServer, SmtpPort, SmtpSecurity, SmtpAuthMode, SmtpSender, SmtpAllowNtlm, SmtpFallbackToPassword,
-            SmtpEnforce, OutlookAttachmentWarningMb, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer
+            SmtpEnforce, OutlookAttachmentWarningMb, OutputFolder, OutputFormat, OcrLanguage, DisableOpenViewer,
+            RequireAuditTrail, AuditFolder, SyslogHost, SyslogPort, SyslogFormat, SyslogFraming,
+            SyslogServerThumbprint, RequireSecureSyslog, OcrResolution, AccessibleDocument, DocumentLanguage
         };
     }
 }

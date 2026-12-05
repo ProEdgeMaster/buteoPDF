@@ -76,6 +76,26 @@
       <string id="SmtpAuthMode_Anonymous">Sem início de sessão (relay por endereço IP)</string>
       <string id="OutlookAttachmentWarningMb">Avisar sobre anexos grandes em "Abrir no Outlook"</string>
       <string id="OutlookAttachmentWarningMb_Explain">Ativada: antes de o e-mail ser aberto no Outlook, é pedida confirmação ao utilizador se os anexos forem maiores do que este número de megabytes (0 = nunca avisar). Defina um valor ligeiramente abaixo do limite de tamanho de mensagem do seu servidor de e-mail (o Exchange costuma permitir 10 a 35 MB). O valor substitui o do perfil e os utilizadores não o podem alterar. A definição é aplicada antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa o seu próprio valor (20 MB por omissão).</string>
+      <string id="SUPPORTED_ButeoPDF_0_9_6">ButeoPDF 0.9.6 ou posterior</string>
+      <string id="Cat_Audit">Registos e auditoria</string>
+      <string id="OutputFormat_PdfOCR8">PDF com OCR (cinzento)</string>
+      <string id="OutputFormat_PdfOCR32">PDF com OCR (CMYK)</string>
+      <string id="RequireAuditTrail">Exigir o registo de auditoria</string>
+      <string id="RequireAuditTrail_Explain">Ativada: o registo de auditoria e o registo no Registo de Eventos do Windows ficam ligados em todos os perfis e os utilizadores não os podem desligar nas janelas de definições. Cada ficheiro produzido e cada entrega (FTP, e-mail, impressora, script) fica registado. Use em conjunto com a política do syslog para que os eventos saiam também do computador. A definição é aplicada ao iniciar a aplicação e antes de cada conversão. Se desativar ou não configurar esta política, cada perfil decide.</string>
+      <string id="AuditFolder">Pasta de auditoria</string>
+      <string id="AuditFolder_Explain">Ativada: os ficheiros de auditoria são escritos nesta pasta em todos os perfis, por exemplo uma pasta recolhida por um agente do SIEM. São permitidas variáveis de ambiente como %ProgramData%. Os utilizadores precisam de permissão para criar ficheiros e acrescentar-lhes dados, e não devem poder alterá-los nem apagá-los. Se desativar ou não configurar esta política, usa-se a pasta criada pelo instalador (%ProgramData%\ButeoPDF\Audit) e, se não existir, a pasta do perfil do utilizador.</string>
+      <string id="SyslogSettings">Enviar o registo de auditoria para um servidor syslog (SIEM)</string>
+      <string id="SyslogSettings_Explain">Ativada: os eventos do registo de auditoria são também enviados para este servidor syslog (RFC 5424). Os eventos que não puderem ser entregues ficam numa fila no computador e são enviados mais tarde. A porta 6514 é a normal para TLS. Formato: JSON (campos com os nomes do Elastic Common Schema) ou CEF. Enquadramento: a contagem de octetos (RFC 5425) é a norma; use uma mensagem por linha se o coletor não ler a contagem de octetos (alguns não leem). Impressão digital do certificado do servidor: só é necessária se o certificado do servidor não for emitido por uma autoridade em que o computador confie. Os valores substituem os do perfil e os utilizadores não os podem alterar. A definição é aplicada ao iniciar a aplicação e antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa as suas definições de syslog.</string>
+      <string id="SyslogFormat_Json">JSON</string>
+      <string id="SyslogFormat_Cef">CEF</string>
+      <string id="SyslogFraming_Octet">Contagem de octetos (RFC 5425)</string>
+      <string id="SyslogFraming_Newline">Uma mensagem por linha</string>
+      <string id="RequireSecureSyslog">Exigir ligação syslog cifrada (TLS)</string>
+      <string id="RequireSecureSyslog_Explain">Ativada: as ligações syslog usam sempre TLS, mesmo que um perfil esteja definido para TCP simples. O certificado do servidor tem de ser de confiança (ou ter a impressão digital indicada); se o servidor não suportar TLS os eventos ficam na fila e nada é enviado em texto simples. Se desativar ou não configurar esta política, cada perfil decide.</string>
+      <string id="OcrResolution">Resolução do reconhecimento de texto (OCR)</string>
+      <string id="OcrResolution_Explain">Ativada: define a resolução (dpi) usada para desenhar as páginas antes do reconhecimento de texto, de 100 a 1200; 0 significa automática (mede-se a resolução das páginas digitalizadas e mantém-se entre 200 e 400 dpi). Valores mais altos são mais lentos e dão ficheiros maiores. O valor substitui o do perfil e os utilizadores não o podem alterar. A definição é aplicada ao iniciar a aplicação e antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa o seu valor.</string>
+      <string id="AccessibilitySettings">Documentos acessíveis</string>
+      <string id="AccessibilitySettings_Explain">Ativada: os documentos são preparados para tecnologias de apoio (título do documento visível, idioma definido). Isto não torna o documento PDF/UA: não são criadas etiquetas, ordem de leitura nem texto alternativo. Idioma: código de idioma dos documentos, por exemplo pt-PT; deixe vazio para usar o idioma do OCR, um idioma errado faz os leitores de ecrã pronunciarem mal o texto. Os valores substituem os do perfil e os utilizadores não os podem alterar. A definição é aplicada ao iniciar a aplicação e antes de cada conversão. Se desativar ou não configurar esta política, cada perfil usa as suas definições.</string>
     </stringTable>
     <presentationTable>
       <presentation id="Language"><textBox refId="LanguageValue"><label>Nome do idioma:</label></textBox></presentation>
@@ -96,6 +116,21 @@
       </presentation>
       <presentation id="OutlookAttachmentWarningMb">
         <decimalTextBox refId="OutlookAttachmentWarningMbValue" defaultValue="20">Avisar acima de (MB, 0 = nunca):</decimalTextBox>
+      </presentation>
+      <presentation id="AuditFolder"><textBox refId="AuditFolderValue"><label>Pasta:</label></textBox></presentation>
+      <presentation id="SyslogSettings">
+        <textBox refId="SyslogHostValue"><label>Servidor syslog (nome do servidor):</label></textBox>
+        <decimalTextBox refId="SyslogPortValue" defaultValue="6514">Porta (6514 = TLS):</decimalTextBox>
+        <dropdownList refId="SyslogFormatValue" noSort="true" defaultItem="0">Formato:</dropdownList>
+        <dropdownList refId="SyslogFramingValue" noSort="true" defaultItem="0">Enquadramento:</dropdownList>
+        <textBox refId="SyslogServerThumbprintValue"><label>Impressão digital do certificado do servidor (opcional):</label></textBox>
+      </presentation>
+      <presentation id="OcrResolution">
+        <decimalTextBox refId="OcrResolutionValue" defaultValue="0">Resolução em dpi (0 = automática):</decimalTextBox>
+      </presentation>
+      <presentation id="AccessibilitySettings">
+        <checkBox refId="AccessibleDocumentValue" defaultChecked="true">Preparar os documentos para tecnologias de apoio</checkBox>
+        <textBox refId="DocumentLanguageValue"><label>Idioma dos documentos (por exemplo pt-PT):</label></textBox>
       </presentation>
     </presentationTable>
   </resources>

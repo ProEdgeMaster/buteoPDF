@@ -179,10 +179,31 @@ namespace ButeoPDF.Views
             PolicyUiHelper.LockIfManaged(ProfileManagement, PolicyNames.LockProfileManagement);
             PolicyUiHelper.LockIfManaged(AutosaveTabUserControl, PolicyNames.OutputFolder);
             PolicyUiHelper.LockIfManaged(OCRTabUserControl, PolicyNames.OcrLanguage);
+            LockPolicyControls();
 
             ViewModel.CurrentProfilePropertyChanged();
 
             ActionsTabUserControl.ViewModel.SelectFirstEnabledOrFirstAction();
+        }
+
+        /// <summary>Locks the controls of the audit, syslog, OCR resolution and accessibility policies.</summary>
+        private void LockPolicyControls()
+        {
+            void Lock(FrameworkElement owner, string policy, params string[] controls)
+            {
+                foreach (var name in controls)
+                    PolicyUiHelper.LockIfManaged(owner.FindName(name) as FrameworkElement, policy);
+            }
+
+            Lock(DocumentTabUserControl, PolicyNames.RequireAuditTrail, "RecordMetadataCheckBox",
+                "WriteEventLogCheckBox");
+            Lock(DocumentTabUserControl, PolicyNames.AuditFolder, "AuditFolderTextBox");
+            Lock(DocumentTabUserControl, PolicyNames.SyslogHost, "SyslogEnabledCheckBox", "SyslogHostTextBox",
+                "SyslogPortTextBox", "SyslogFormatComboBox", "SyslogFramingComboBox", "SyslogServerThumbprintTextBox");
+            Lock(DocumentTabUserControl, PolicyNames.RequireSecureSyslog, "SyslogUseTlsCheckBox");
+            Lock(OCRTabUserControl, PolicyNames.OcrResolution, "OCRResolutionComboBox");
+            Lock(PdfTabUserControl, PolicyNames.AccessibleDocument, "AccessibleDocumentCheckBox");
+            Lock(PdfTabUserControl, PolicyNames.DocumentLanguage, "DocumentLanguageTextBox");
         }
 
         /// <summary>
