@@ -142,8 +142,15 @@ namespace ButeoPDF.ViewModels
                     ProfilesView.MoveCurrentTo(conversionProfile);
         }
 
+        private bool RecordMetadataIncomplete()
+        {
+            return ButeoPDF.Core.Records.RecordFields.MissingRequired(SelectedProfile?.RecordMetadata, Metadata).Count > 0;
+        }
+
         private void ExecuteSave(object obj)
         {
+            if (RecordMetadataIncomplete()) return;
+
             JobInfo.Metadata = Metadata;
             ApplicationSettings.LastUsedProfileGuid = SelectedProfile.Guid;
             PrintJobAction = PrintJobAction.Save;
@@ -151,6 +158,8 @@ namespace ButeoPDF.ViewModels
 
         private void ExecuteMail(object obj)
         {
+            if (RecordMetadataIncomplete()) return;
+
             JobInfo.Metadata = Metadata;
 
             ApplicationSettings.LastUsedProfileGuid = SelectedProfile.Guid;

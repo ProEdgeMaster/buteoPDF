@@ -91,6 +91,23 @@
                         </StackPanel>
                     </Grid>
                 </HeaderedContentControl>
+
+                <HeaderedContentControl Name="AccessibilityControl" Margin="0,10,0,0"
+                                        Template="{StaticResource HeaderPanelTemplate}" Header="Accessibility">
+                    <StackPanel>
+                        <CheckBox Name="AccessibleDocumentCheckBox"
+                                  IsChecked="{Binding CurrentProfile.PdfSettings.AccessibleDocument}"
+                                  Content="Write the document language and ask the viewer to show the title" />
+                        <Label Name="DocumentLanguageLabel" Margin="0,5,0,0" Target="{Binding ElementName=DocumentLanguageTextBox}"
+                               Content="Document language (for example pt-PT):" />
+                        <TextBox Name="DocumentLanguageTextBox" HorizontalAlignment="Left" Width="120" Height="24"
+                                 IsEnabled="{Binding IsChecked, ElementName=AccessibleDocumentCheckBox}"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=DocumentLanguageLabel}"
+                                 Text="{Binding CurrentProfile.PdfSettings.DocumentLanguage, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <TextBlock Name="DocumentLanguageNoteTextBlock" Margin="0,5,0,0" TextWrapping="Wrap">If empty, the OCR language is used for OCR formats and no language is set for the others. A wrong language makes screen readers mispronounce the text, so leave it empty when unsure. This prepares the document for assistive technology but does not make it PDF/UA: tags, reading order and alternative text are not created.</TextBlock>
+                    </StackPanel>
+                </HeaderedContentControl>
             </StackPanel>
         </TabItem>
         <TabItem Name="PdfCompressionTab" Header="Compression" x:FieldModifier="public">

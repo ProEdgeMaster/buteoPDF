@@ -4,6 +4,7 @@ using System.Threading;
 using ButeoPDF.Core.Actions;
 using ButeoPDF.Core.Ghostscript;
 using ButeoPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Records;
 using ButeoPDF.Core.Settings;
 using ButeoPDF.Core.Settings.Enums;
 using ButeoPDF.PDFProcessing;
@@ -87,6 +88,13 @@ namespace ButeoPDF.Core.Jobs
                 JobActions.Add(stamp);
             }*/
 
+            // first, so that the metadata file can be delivered with the documents by the actions below
+            if (Profile.RecordMetadata.Enabled)
+            {
+                AddAction(new RecordMetadataAction());
+                Logger.Trace("Record-Metadata-Action added");
+            }
+
             if (Profile.Scripting.Enabled)
             {
                 AddAction(new ScriptAction());
@@ -163,6 +171,16 @@ namespace ButeoPDF.Core.Jobs
                 OnJobCompleted += (sender, args) => _ghostScript.Output -= Ghostscript_Output;
 
                 OutputFiles.Clear();
+
+                var missingFields = RecordFields.MissingAfterApply(Profile.RecordMetadata, JobInfo.Metadata);
+                if (missingFields.Count > 0)
+                {
+                    ErrorMessage = "Required record metadata is missing: " + string.Join(", ", missingFields);
+                    Logger.Error(ErrorMessage);
+                    ErrorType = JobError.MissingMetadata;
+                    JobState = JobState.Failed;
+                    return JobState;
+                }
 
                 Logger.Trace("Setting up actions");
                 SetUpActions();
@@ -351,7 +369,27 @@ namespace ButeoPDF.Core.Jobs
             if (!PDFProcessor.ProcessingRequired(Profile))
                 return;
 
-            PDFProcessor.ProcessPDF(TempOutputFiles[0], Profile, Passwords);
+            RecordXmpInfo record = null;
+            var settings = Profile.RecordMetadata;
+            if (settings.Enabled && settings.WriteXmp)
+            {
+                var metadata = JobInfo.Metadata;
+                if (string.IsNullOrEmpty(metadata.RecordId))
+                    metadata.RecordId = Guid.NewGuid().ToString("D");
+                record = new RecordXmpInfo
+                {
+                    RecordId = metadata.RecordId,
+                    RecordType = metadata.RecordType,
+                    Reference = metadata.Reference,
+                    Department = metadata.Department,
+                    Classification = metadata.Classification,
+                    AccessLevel = metadata.AccessLevel,
+                    OcrLanguage = metadata.OcrLanguage,
+                    OcrResolution = metadata.OcrResolution
+                };
+            }
+
+            PDFProcessor.ProcessPDF(TempOutputFiles[0], Profile, Passwords, record);
         }
     }
 }

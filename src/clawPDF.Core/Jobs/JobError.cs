@@ -4,6 +4,7 @@
     {
         None,
         Unknown,
-        Ghostscript
+        Ghostscript,
+        MissingMetadata
     }
 }

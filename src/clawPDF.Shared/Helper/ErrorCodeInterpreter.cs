@@ -54,6 +54,16 @@ namespace ButeoPDF.Shared.Helper
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
                         "Canceled: the attachments are larger than the warning limit.");
                     break;
+                //Record Metadata Action
+                case 20100:
+                    errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
+                        "The record metadata file could not be written.");
+                    break;
+
+                case 20101:
+                    errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,
+                        "The audit trail could not be written. Check the audit folder and its permissions.");
+                    break;
                 //Email Client Action
                 case 11100:
                     errorMessage = TranslationHelper.TranslatorInstance.GetTranslation("ErrorCodes", errorCodeString,

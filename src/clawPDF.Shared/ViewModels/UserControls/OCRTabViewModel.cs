@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using ButeoPDF.Core.Settings;
 using ButeoPDF.Core.Settings.Enums;
-using ButeoPDF.PDFProcessing;
 using ButeoPDF.Shared.Helper;
 using ButeoPDF.Shared.DynamicTranslator;
 
@@ -21,10 +21,33 @@ namespace ButeoPDF.Shared.ViewModels.UserControls
             get
             {
                 if (CurrentProfile == null)
-                    return "por+eng";
-                return PDFProcessor.DeterminePdfVersion(CurrentProfile);
+                    return "por";
+                return CurrentProfile.OCRSettings.OCRLanguage;
             }
-            set => CurrentProfile.OCRSettings.OCRLanguage = value;
+            set
+            {
+                if (CurrentProfile == null) return;
+                CurrentProfile.OCRSettings.OCRLanguage = value;
+            }
+        }
+
+        /// <summary>
+        ///     The OCR resolution as shown to the user: "Auto" or a number of dpi.
+        /// </summary>
+        public string OCRResolutionText
+        {
+            get
+            {
+                if (CurrentProfile == null)
+                    return OCRSettings.ResolutionToText(OCRSettings.AutomaticResolution);
+                return OCRSettings.ResolutionToText(CurrentProfile.OCRSettings.OCRResolution);
+            }
+            set
+            {
+                if (CurrentProfile == null) return;
+                CurrentProfile.OCRSettings.OCRResolution = OCRSettings.ResolutionFromText(value);
+                RaisePropertyChanged("OCRResolutionText");
+            }
         }
 
         private void OnProfileChanged(object sender, EventArgs eventArgs)
@@ -35,6 +58,7 @@ namespace ButeoPDF.Shared.ViewModels.UserControls
         private void RaisePropertyChangedForEncryptionProperties()
         {
             RaisePropertyChanged("OCRLanguage");
+            RaisePropertyChanged("OCRResolutionText");
         }
     }
 }

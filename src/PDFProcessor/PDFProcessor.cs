@@ -93,7 +93,9 @@ namespace ButeoPDF.PDFProcessing
                     return profile.PdfSettings.Security.Enabled
                            || profile.BackgroundPage.Enabled
                            || profile.OutputFormat == OutputFormat.PdfA2B
-                           || profile.PdfSettings.Signature.Enabled;
+                           || profile.PdfSettings.Signature.Enabled
+                           || profile.PdfSettings.AccessibleDocument
+                           || (profile.RecordMetadata.Enabled && profile.RecordMetadata.WriteXmp);
             }
 
             return false;
@@ -105,7 +107,9 @@ namespace ButeoPDF.PDFProcessing
         /// <param name="pdfFile"></param>
         /// <param name="profile"></param>
         /// <param name="jobPasswords"></param>
-        public static void ProcessPDF(string pdfFile, ConversionProfile profile, JobPasswords jobPasswords)
+        /// <param name="record">The record information for the XMP metadata, or null</param>
+        public static void ProcessPDF(string pdfFile, ConversionProfile profile, JobPasswords jobPasswords,
+            RecordXmpInfo record = null)
         {
             if (!ProcessingRequired(profile))
             {
@@ -120,7 +124,7 @@ namespace ButeoPDF.PDFProcessing
 
             try
             {
-                DoProcessPDF(pdfFile, profile, jobPasswords);
+                DoProcessPDF(pdfFile, profile, jobPasswords, record);
             }
             catch (ProcessingException)
             {
@@ -144,6 +148,17 @@ namespace ButeoPDF.PDFProcessing
             WritePdfDocument(docContext);
         }
 
+        private static void AddAccessibility(string preProcessFile, string pdfFile, ConversionProfile profile, JobPasswords jobPasswords)
+        {
+            if (!profile.PdfSettings.AccessibleDocument)
+                return;
+
+            var docContext = OpenPdfDocument(preProcessFile, pdfFile, profile, jobPasswords);
+
+            DocumentAccessibility.Apply(docContext.Document, profile);
+            WritePdfDocument(docContext);
+        }
+
         public static void AddBackground(string preProcessFile, string pdfFile, ConversionProfile profile, JobPasswords jobPasswords)
         {
             if (!profile.BackgroundPage.Enabled)
@@ -163,12 +178,70 @@ namespace ButeoPDF.PDFProcessing
             Encrypter.SetEncryption(writerProperties, profile, jobPasswords);
         }
 
-        private static void DoProcessPDF(string pdfFile, ConversionProfile profile, JobPasswords jobPasswords)
+        /// <summary>
+        ///     Adds the record information to the XMP metadata. This step never fails the job: if the metadata cannot be
+        ///     written, or the result does not pass the checks, the file stays as it was.
+        /// </summary>
+        private static void AddRecordXmp(string preProcessFile, string pdfFile, ConversionProfile profile,
+            JobPasswords jobPasswords, RecordXmpInfo record)
+        {
+            if (record == null || !profile.RecordMetadata.Enabled || !profile.RecordMetadata.WriteXmp)
+                return;
+
+            var applied = false;
+            PdfDocument document = null;
+            try
+            {
+                var docContext = OpenPdfDocument(preProcessFile, pdfFile, profile, jobPasswords);
+                document = docContext.Document;
+                applied = RecordXmp.Apply(document, profile, record);
+                document.Close();
+                document = null;
+
+                if (applied)
+                {
+                    RecordXmp.VerifyOutput(pdfFile, preProcessFile, record.RecordId);
+                    File.Copy(pdfFile, preProcessFile, true);
+                    Logger.Debug("Record information added to the XMP metadata.");
+                }
+            }
+            catch (Exception ex)
+            {
+                applied = false;
+                Logger.Warn(ex, "The XMP metadata was not changed: " + ex.Message);
+                try
+                {
+                    document?.Close();
+                }
+                catch
+                {
+                    // the file is discarded below
+                }
+            }
+            finally
+            {
+                // not applied: the output written by this step is discarded, the file before it stays
+                if (!applied)
+                    try
+                    {
+                        if (File.Exists(pdfFile)) File.Delete(pdfFile);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Debug(ex, "The temporary output could not be deleted");
+                    }
+            }
+        }
+
+        private static void DoProcessPDF(string pdfFile, ConversionProfile profile, JobPasswords jobPasswords,
+            RecordXmpInfo record)
         {
             string preProcessFile = null;
             try
             {
                 preProcessFile = MoveFileToPreProcessFile(pdfFile);
+                AddAccessibility(preProcessFile, pdfFile, profile, jobPasswords);
+                AddRecordXmp(preProcessFile, pdfFile, profile, jobPasswords, record);
                 AddEncryption(preProcessFile, pdfFile, profile, jobPasswords);
                 AddBackground(preProcessFile, pdfFile, profile, jobPasswords);
                 SignEncryptConvertAndWriteFile(preProcessFile, pdfFile, profile, jobPasswords);

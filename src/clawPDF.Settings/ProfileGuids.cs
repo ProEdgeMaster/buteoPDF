@@ -9,6 +9,7 @@
         public const string PDFA_PROFILE_GUID = "PdfaGuid";
         public const string PDFImage24_PROFILE_GUID = "PdfImage24Guid";
         public const string PDFOCR24_PROFILE_GUID = "PdfOCR24Guid";
+        public const string PDFOCR8_PROFILE_GUID = "PdfOCR8Guid";
         public const string OCRText_PROFILE_GUID = "OCRTextGuid";
         //public const string DOCX_PROFILE_GUID = "DocxGuid";
         //public const string XPS_PROFILE_GUID = "XpsGuid";

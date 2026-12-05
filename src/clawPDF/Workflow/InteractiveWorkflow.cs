@@ -474,6 +474,12 @@ namespace ButeoPDF.Workflow
                         "Internal Ghostscript error");
                     break;
 
+                case JobError.MissingMetadata:
+                    errorText = _translator.GetFormattedTranslation("InteractiveWorkflow", "MissingMetadataError",
+                        "Required document information is missing. Fill in the required fields of the Metadata tab.\r\n{0}",
+                        Job.ErrorMessage);
+                    break;
+
                 default:
                     errorText = _translator.GetTranslation("InteractiveWorkflow", "UnknownError",
                         "Unkown internal error");

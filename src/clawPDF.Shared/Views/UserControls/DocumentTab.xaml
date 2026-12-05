@@ -55,6 +55,124 @@
             </Grid>
         </HeaderedContentControl>
 
+
+        <HeaderedContentControl Name="RecordMetadataControl" Margin="0,5,0,0" Template="{StaticResource HeaderPanelTemplate}"
+                                Header="Record metadata and audit trail">
+            <StackPanel>
+                <CheckBox Name="RecordMetadataCheckBox" Margin="0 5 0 0"
+                          IsChecked="{Binding CurrentProfile.RecordMetadata.Enabled, Mode=TwoWay}"
+                          Content="Ask for the record information, write a metadata file and enter every conversion in the audit trail" />
+                <StackPanel IsEnabled="{Binding ElementName=RecordMetadataCheckBox, Path=IsChecked}">
+                    <TextBlock Name="RecordMetadataNoteTextBlock" Margin="0,5,0,5" TextWrapping="Wrap">Default values may contain tokens and are used when the user leaves a field empty. A required field without a value stops the conversion.</TextBlock>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Label Name="RecordDefaultsHeaderLabel" Grid.Row="0" Grid.Column="1" Content="Default value" />
+                        <Label Name="RecordTypeDefaultLabel" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Target="{Binding ElementName=RecordTypeDefaultTextBox}" Content="Document type:" />
+                        <TextBox Name="RecordTypeDefaultTextBox" Grid.Row="1" Grid.Column="1" Margin="0,2,5,2" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=RecordTypeDefaultLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.RecordTypeDefault, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <CheckBox Name="RecordTypeRequiredCheckBox" IsChecked="{Binding CurrentProfile.RecordMetadata.RecordTypeRequired}" Grid.Row="1" Grid.Column="2" Margin="5,0,0,0" VerticalAlignment="Center" Content="Required" />
+                        <Label Name="ReferenceDefaultLabel" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Target="{Binding ElementName=ReferenceDefaultTextBox}" Content="Reference (process or registration number):" />
+                        <TextBox Name="ReferenceDefaultTextBox" Grid.Row="2" Grid.Column="1" Margin="0,2,5,2" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=ReferenceDefaultLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.ReferenceDefault, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <CheckBox Name="ReferenceRequiredCheckBox" IsChecked="{Binding CurrentProfile.RecordMetadata.ReferenceRequired}" Grid.Row="2" Grid.Column="2" Margin="5,0,0,0" VerticalAlignment="Center" Content="Required" />
+                        <Label Name="DepartmentDefaultLabel" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Target="{Binding ElementName=DepartmentDefaultTextBox}" Content="Department:" />
+                        <TextBox Name="DepartmentDefaultTextBox" Grid.Row="3" Grid.Column="1" Margin="0,2,5,2" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=DepartmentDefaultLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.DepartmentDefault, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <CheckBox Name="DepartmentRequiredCheckBox" IsChecked="{Binding CurrentProfile.RecordMetadata.DepartmentRequired}" Grid.Row="3" Grid.Column="2" Margin="5,0,0,0" VerticalAlignment="Center" Content="Required" />
+                        <Label Name="ClassificationDefaultLabel" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Target="{Binding ElementName=ClassificationDefaultTextBox}" Content="Classification code:" />
+                        <TextBox Name="ClassificationDefaultTextBox" Grid.Row="4" Grid.Column="1" Margin="0,2,5,2" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=ClassificationDefaultLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.ClassificationDefault, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <CheckBox Name="ClassificationRequiredCheckBox" IsChecked="{Binding CurrentProfile.RecordMetadata.ClassificationRequired}" Grid.Row="4" Grid.Column="2" Margin="5,0,0,0" VerticalAlignment="Center" Content="Required" />
+                        <Label Name="AccessLevelDefaultLabel" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Target="{Binding ElementName=AccessLevelDefaultTextBox}" Content="Access level:" />
+                        <TextBox Name="AccessLevelDefaultTextBox" Grid.Row="5" Grid.Column="1" Margin="0,2,5,2" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=AccessLevelDefaultLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.AccessLevelDefault, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <CheckBox Name="AccessLevelRequiredCheckBox" IsChecked="{Binding CurrentProfile.RecordMetadata.AccessLevelRequired}" Grid.Row="5" Grid.Column="2" Margin="5,0,0,0" VerticalAlignment="Center" Content="Required" />
+                    </Grid>
+                    <Label Name="AuditFolderLabel" Margin="0,5,0,0" Target="{Binding ElementName=AuditFolderTextBox}" Content="Audit trail folder (empty: local application data of the user):" />
+                    <TextBox Name="AuditFolderTextBox" Height="24"
+                             AutomationProperties.LabeledBy="{Binding ElementName=AuditFolderLabel}"
+                             Text="{Binding CurrentProfile.RecordMetadata.AuditFolder, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                    <CheckBox Name="WriteEventLogCheckBox" Margin="0,5,0,0"
+                              IsChecked="{Binding CurrentProfile.RecordMetadata.WriteEventLog}"
+                              Content="Also write the events to the Windows Event Log (source ButeoPDF) for the SIEM" />
+                    <CheckBox Name="WriteXmpCheckBox" Margin="0,5,0,0"
+                              IsChecked="{Binding CurrentProfile.RecordMetadata.WriteXmp}"
+                              Content="Also write the record information to the XMP metadata of the PDF" />
+                    <CheckBox Name="XmpCustomSchemaInPdfACheckBox" Margin="20,5,0,0"
+                              IsEnabled="{Binding ElementName=WriteXmpCheckBox, Path=IsChecked}"
+                              IsChecked="{Binding CurrentProfile.RecordMetadata.XmpCustomSchemaInPdfA}"
+                              Content="In PDF/A files also write reference, department, classification and text recognition (extension schema; validate the files first)" />
+                    <CheckBox Name="SyslogEnabledCheckBox" Margin="0,8,0,0"
+                              IsChecked="{Binding CurrentProfile.RecordMetadata.SyslogEnabled}"
+                              Content="Send the events to a syslog collector (SIEM)" />
+                    <StackPanel IsEnabled="{Binding ElementName=SyslogEnabledCheckBox, Path=IsChecked}" Margin="20,0,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label Name="SyslogHostLabel" Target="{Binding ElementName=SyslogHostTextBox}" Content="Collector (host name or address):" />
+                                <TextBox Name="SyslogHostTextBox" Height="24" Margin="0,0,5,0"
+                                         AutomationProperties.LabeledBy="{Binding ElementName=SyslogHostLabel}"
+                                         Text="{Binding CurrentProfile.RecordMetadata.SyslogHost, UpdateSourceTrigger=LostFocus}"
+                                         Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <Label Name="SyslogPortLabel" Target="{Binding ElementName=SyslogPortTextBox}" Content="Port:" />
+                                <TextBox Name="SyslogPortTextBox" Height="24" Width="70"
+                                         AutomationProperties.LabeledBy="{Binding ElementName=SyslogPortLabel}"
+                                         Text="{Binding CurrentProfile.RecordMetadata.SyslogPort, UpdateSourceTrigger=LostFocus}"
+                                         Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                            </StackPanel>
+                        </Grid>
+                        <CheckBox Name="SyslogUseTlsCheckBox" Margin="0,5,0,0"
+                                  IsChecked="{Binding CurrentProfile.RecordMetadata.SyslogUseTls}"
+                                  Content="Use TLS (recommended; without it the events travel in clear text)" />
+                        <Label Name="SyslogFormatLabel" Target="{Binding ElementName=SyslogFormatComboBox}" Content="Message format:" />
+                        <ComboBox Name="SyslogFormatComboBox" Width="160" HorizontalAlignment="Left"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=SyslogFormatLabel}"
+                                  SelectedValuePath="Tag"
+                                  SelectedValue="{Binding CurrentProfile.RecordMetadata.SyslogFormat}">
+                            <ComboBoxItem Tag="json" Content="JSON" />
+                            <ComboBoxItem Tag="cef" Content="CEF" />
+                        </ComboBox>
+                        <Label Name="SyslogServerThumbprintLabel" Target="{Binding ElementName=SyslogServerThumbprintTextBox}" Content="Certificate of the collector, thumbprint (empty: validate with the Windows trust store):" />
+                        <TextBox Name="SyslogServerThumbprintTextBox" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=SyslogServerThumbprintLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.SyslogServerThumbprint, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Name="SyslogClientCertificateLabel" Target="{Binding ElementName=SyslogClientCertificateTextBox}" Content="Client certificate for mutual TLS, thumbprint (optional):" />
+                        <TextBox Name="SyslogClientCertificateTextBox" Height="24"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=SyslogClientCertificateLabel}"
+                                 Text="{Binding CurrentProfile.RecordMetadata.SyslogClientCertificate, UpdateSourceTrigger=LostFocus}"
+                                 Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                    </StackPanel>
+                    <CheckBox Name="DeliverWithDocumentCheckBox" Margin="0,5,0,0"
+                              IsChecked="{Binding CurrentProfile.RecordMetadata.DeliverWithDocument}"
+                              Content="Deliver the metadata file with the document (FTP, e-mail)" />
+                </StackPanel>
+            </StackPanel>
+        </HeaderedContentControl>
+
         <HeaderedContentControl Name="StampControl" Margin="0,5,0,0" Template="{StaticResource HeaderPanelTemplate}"
                                 Header="Stamp">
             <StackPanel>

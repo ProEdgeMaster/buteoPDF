@@ -94,6 +94,7 @@
 
             <TabControl Name="PrinterTabControl" x:FieldModifier="public" Height="300" Margin="0 20 0 10">
                 <TabItem Name="MetadataTab" Header="Metadata" x:FieldModifier="public">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0 15 0 0">
                         <Label Target="{Binding ElementName=SubjectText}" Name="SubjectLabel" Foreground="{StaticResource ControlDefaultForeground}" >_Subject</Label>
                         <TextBox Name="SubjectText" Text="{Binding Metadata.Subject}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
@@ -101,7 +102,19 @@
                         <TextBox Name="KeywordsText" Text="{Binding Metadata.Keywords}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
                         <Label Target="{Binding ElementName=AuthorText}" Name="AuthorLabel" Foreground="{StaticResource ControlDefaultForeground}">_Author</Label>
                         <TextBox Name="AuthorText" Text="{Binding Metadata.Author}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <TextBlock Name="RecordMetadataNoteTextBlock" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{StaticResource ControlDefaultForeground}">Record information (when the profile requires it):</TextBlock>
+                        <Label Target="{Binding ElementName=RecordTypeText}" Name="RecordTypeLabel" Foreground="{StaticResource ControlDefaultForeground}">Document type:</Label>
+                        <TextBox Name="RecordTypeText" Text="{Binding Metadata.RecordType}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Target="{Binding ElementName=ReferenceText}" Name="ReferenceLabel" Foreground="{StaticResource ControlDefaultForeground}">Reference (process or registration number):</Label>
+                        <TextBox Name="ReferenceText" Text="{Binding Metadata.Reference}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Target="{Binding ElementName=DepartmentText}" Name="DepartmentLabel" Foreground="{StaticResource ControlDefaultForeground}">Department:</Label>
+                        <TextBox Name="DepartmentText" Text="{Binding Metadata.Department}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Target="{Binding ElementName=ClassificationText}" Name="ClassificationLabel" Foreground="{StaticResource ControlDefaultForeground}">Classification code:</Label>
+                        <TextBox Name="ClassificationText" Text="{Binding Metadata.Classification}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Target="{Binding ElementName=AccessLevelText}" Name="AccessLevelLabel" Foreground="{StaticResource ControlDefaultForeground}">Access level:</Label>
+                        <TextBox Name="AccessLevelText" Text="{Binding Metadata.AccessLevel}" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
                     </StackPanel>
+                    </ScrollViewer>
                 </TabItem>
                 <TabItem Name="SettingsTab" Header="Settings" x:FieldModifier="public">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -141,8 +154,16 @@
                 <TabItem Name="OCRTab" Header="OCR" x:FieldModifier="public">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Margin="0,5,0,0" Name="OCRLanguageNoteTextBlock" TextWrapping="Wrap">Please provide the language(s) to be recognized in the file to be printed and specify the language files without the ".traineddata" extension. If there are several languages, separate them with a plus sign (e.g. eng+deu+fra).</TextBlock>
-                        <Label Margin="0,5,0,0" Name="OCRLanguageLabel" Content="Language(s):" />
-                        <TextBox Name="OCRLanguage" HorizontalAlignment="Stretch" TextChanged="OCRLanguageChanged" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Margin="0,5,0,0" Name="OCRLanguageLabel" Content="Language(s):" Target="{Binding ElementName=OCRLanguage}" />
+                        <TextBox Name="OCRLanguage" AutomationProperties.LabeledBy="{Binding ElementName=OCRLanguageLabel}" HorizontalAlignment="Stretch" TextChanged="OCRLanguageChanged" Foreground="{StaticResource ControlDefaultForeground}" Background="{StaticResource ContainerBackground}" />
+                        <Label Margin="0,5,0,0" Name="OCRResolutionLabel" Content="Resolution (dpi):" Target="{Binding ElementName=OCRResolution}" />
+                        <ComboBox Name="OCRResolution" AutomationProperties.LabeledBy="{Binding ElementName=OCRResolutionLabel}" HorizontalAlignment="Left" Width="100" IsEditable="True" LostFocus="OCRResolutionChanged" SelectionChanged="OCRResolutionSelectionChanged">
+                            <ComboBoxItem Content="Auto" />
+                            <ComboBoxItem Content="200" />
+                            <ComboBoxItem Content="300" />
+                            <ComboBoxItem Content="400" />
+                            <ComboBoxItem Content="600" />
+                        </ComboBox>
                         <Button Margin="0,5,0,0" Content="TESSDATA" Click="openTessdataSource_Click" />
                     </StackPanel>
                 </TabItem>

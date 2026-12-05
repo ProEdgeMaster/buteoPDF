@@ -123,6 +123,7 @@
     <Compile Include="Signature.cs" />
     <Compile Include="Stamping.cs" />
     <Compile Include="OCRSettings.cs" />
+    <Compile Include="RecordMetadataSettings.cs" />
     <Compile Include="TiffSettings.cs" />
     <Compile Include="TitleReplacement.cs" />
   </ItemGroup>

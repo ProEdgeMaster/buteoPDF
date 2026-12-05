@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using ButeoPDF.Core.Actions;
 using ButeoPDF.Core.Ghostscript.OutputDevices;
+using ButeoPDF.Core.Records;
 using ButeoPDF.Core.Settings;
 using ButeoPDF.Core.Settings.Enums;
 using ButeoPDF.PDFProcessing;
@@ -335,7 +336,8 @@ namespace ButeoPDF.Core.Jobs
                 if (JobState == JobState.Failed)
                 {
                     Logger.Error("Executing Ghostscript failed");
-                    CallJobCompleted(false, JobError.Ghostscript);
+                    RecordMetadataAction.AuditFailure(this, ErrorMessage);
+                    CallJobCompleted(false, ErrorType == JobError.MissingMetadata ? JobError.MissingMetadata : JobError.Ghostscript);
                     calledJobCompleted = true;
                     return JobState;
                 }
@@ -367,6 +369,13 @@ namespace ButeoPDF.Core.Jobs
                 DoAutoCleanup();
 
                 Logger.Trace("Job finished");
+            }
+            catch (Exception ex)
+            {
+                // a conversion that was already entered in the audit trail is not reported as failed a second time
+                if (!JobInfo.Metadata.ConversionAudited)
+                    RecordMetadataAction.AuditFailure(this, ex.Message);
+                throw;
             }
             finally
             {
@@ -407,6 +416,9 @@ namespace ButeoPDF.Core.Jobs
             TokenReplacer = GetTokenReplacer();
             JobInfo.Metadata.Author = TokenReplacer.ReplaceTokens(JobInfo.Metadata.Author);
             JobInfo.Metadata.Title = TokenReplacer.ReplaceTokens(JobInfo.Metadata.Title);
+
+            if (Profile.RecordMetadata != null && Profile.RecordMetadata.Enabled)
+                RecordFields.Apply(JobInfo.Metadata, Profile.RecordMetadata, TokenReplacer.ReplaceTokens);
         }
 
         public event JobEvent.EvaluateActionResult OnEvaluateActionResult;
@@ -639,14 +651,16 @@ namespace ButeoPDF.Core.Jobs
             foreach (var action in JobActions)
             {
                 Logger.Trace("Calling Action {0}", action.GetType().Name);
+                var result = action.ProcessJob(this);
+                RecordMetadataAction.AuditDelivery(this, action, result);
+
                 if (OnEvaluateActionResult != null)
                 {
-                    if (!OnEvaluateActionResult(action.ProcessJob(this)))
+                    if (!OnEvaluateActionResult(result))
                         break;
                 }
                 else
                 {
-                    action.ProcessJob(this);
                     Logger.Trace("Action {0} completed", action.GetType().Name);
                 }
             }

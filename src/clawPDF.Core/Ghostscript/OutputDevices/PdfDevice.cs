@@ -53,11 +53,11 @@ namespace ButeoPDF.Core.Ghostscript.OutputDevices
             else if (Job.Profile.OutputFormat == OutputFormat.PdfImage8)
                 SetPdfImage8Parameters(parameters);
             else if (Job.Profile.OutputFormat == OutputFormat.PdfOCR32)
-                SetPdfOCR32Parameters(parameters);
+                SetPdfOCRParameters(parameters, "pdfocr32");
             else if (Job.Profile.OutputFormat == OutputFormat.PdfOCR24)
-                SetPdfOCR24Parameters(parameters);
+                SetPdfOCRParameters(parameters, "pdfocr24");
             else if (Job.Profile.OutputFormat == OutputFormat.PdfOCR8)
-                SetPdfOCR8Parameters(parameters);
+                SetPdfOCRParameters(parameters, "pdfocr8");
             else if (Job.Profile.OutputFormat == OutputFormat.PdfA1B
                      || Job.Profile.OutputFormat == OutputFormat.PdfA2B
                      || Job.Profile.OutputFormat == OutputFormat.PdfA3B)
@@ -182,52 +182,13 @@ namespace ButeoPDF.Core.Ghostscript.OutputDevices
                          "\"");
         }
 
-        private void SetPdfOCR32Parameters(IList<string> parameters)
+        private void SetPdfOCRParameters(IList<string> parameters, string ocrDevice)
         {
-            var shortenedTempPath = Job.JobTempFolder;
-
-            int replaceDevice = parameters.IndexOf("-sDEVICE=pdfwrite");
+            var replaceDevice = parameters.IndexOf("-sDEVICE=pdfwrite");
             if (replaceDevice != -1)
-            {
-                parameters[replaceDevice] = "-sDEVICE=pdfocr32";
-            }
-            parameters.Add("-r200");
-            parameters.Add("-sOCRLanguage=" + Job.Profile.OCRSettings.OCRLanguage);
+                parameters[replaceDevice] = "-sDEVICE=" + ocrDevice;
 
-            Logger.Debug("Shortened Temppath from\r\n\"" + Job.JobTempFolder + "\"\r\nto\r\n\"" + shortenedTempPath +
-                         "\"");
-        }
-
-        private void SetPdfOCR24Parameters(IList<string> parameters)
-        {
-            var shortenedTempPath = Job.JobTempFolder;
-
-            int replaceDevice = parameters.IndexOf("-sDEVICE=pdfwrite");
-            if (replaceDevice != -1)
-            {
-                parameters[replaceDevice] = "-sDEVICE=pdfocr24";
-            }
-            parameters.Add("-r200");
-            parameters.Add("-sOCRLanguage=" + Job.Profile.OCRSettings.OCRLanguage);
-
-            Logger.Debug("Shortened Temppath from\r\n\"" + Job.JobTempFolder + "\"\r\nto\r\n\"" + shortenedTempPath +
-                         "\"");
-        }
-
-        private void SetPdfOCR8Parameters(IList<string> parameters)
-        {
-            var shortenedTempPath = Job.JobTempFolder;
-
-            int replaceDevice = parameters.IndexOf("-sDEVICE=pdfwrite");
-            if (replaceDevice != -1)
-            {
-                parameters[replaceDevice] = "-sDEVICE=pdfocr8";
-            }
-            parameters.Add("-r200");
-            parameters.Add("-sOCRLanguage=" + Job.Profile.OCRSettings.OCRLanguage);
-
-            Logger.Debug("Shortened Temppath from\r\n\"" + Job.JobTempFolder + "\"\r\nto\r\n\"" + shortenedTempPath +
-                         "\"");
+            OCRDevice.AddOcrParameters(parameters, Job);
         }
 
         private void GrayAndColorImagesCompressionAndResample(IList<string> parameters,

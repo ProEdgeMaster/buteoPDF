@@ -16,7 +16,7 @@ The installer is per machine, 64-bit only (`ButeoPDF_<version>_setup_x64.msi`). 
 
 - Print to PDF, PDF/A-1b, PDF/A-2b, PDF/A-3b, PDF/X, PDF/Image, OCR, SVG, PNG, JPEG, TIF and TXT
 - Print valid [PDF/A-1b](docs/pdfa_valid/PDFA-1b.pdf), [PDF/A-2b](docs/pdfa_valid/PDFA-2b.pdf) and [PDF/A-3b](docs/pdfa_valid/PDFA-3b.pdf)
-- [Optical Character Recognition (OCR)](https://github.com/clawsoftware/clawPDF/wiki/Optical-Character-Recognition-(OCR)) with Portuguese, English, German, French and Spanish data (default `por+eng`)
+- [Optical Character Recognition (OCR)](https://github.com/clawsoftware/clawPDF/wiki/Optical-Character-Recognition-(OCR)) with Portuguese, English, German, French and Spanish data (default `por`)
 - [Scripting Interface (Python, Powershell, VBScript...)](https://github.com/clawsoftware/clawPDF/wiki/Scripting-Interface)
 - [Shared Network Printing](https://github.com/clawsoftware/clawPDF/wiki/Install-as-Network-Printer)
 - [SVG Export](https://github.com/clawsoftware/clawPDF/wiki/SVG-Export)
@@ -42,6 +42,12 @@ The animations were recorded with clawPDF 0.9.x; the windows of ButeoPDF 0.9.4 h
 ## Optical Character Recognition (OCR)
 
 ![OCR](docs/images/ImageOCR.gif?raw=true "OCR")
+
+OCR settings are per profile (*OCR* tab, and the *OCR* tab of the print dialog):
+
+- **Language(s):** Tesseract language codes without the `.traineddata` extension. The default is `por`. With `por+eng` the first language is the main one and the second is only tried on words the first reads with low confidence, so add English only for documents that really contain English terms.
+- **Resolution (dpi):** the resolution at which the pages are rendered before text recognition. **Auto** (default) measures the resolution of the scanned pages in the print job (median of the page-sized images, limited to 200 to 400 dpi), so a 400 dpi scan is not reduced and a 200 dpi scan is not enlarged; if nothing can be measured it uses 300 dpi. Choose 200, 300, 400, 600 or any value from 100 to 1200 to force it. The measurement is written to the log (*OCR resolution measured from the job*).
+- The **PDF/OCR Gray (text documents)** profile prints in gray scale, which is smaller and faster than RGB for text in black on white. It is created with new settings; existing installations can create the profile by copying *PDF/OCR (overlay with text)* and choosing the format *PDF/Gray-OCR*.
 
 ## [Scripting Interface](docs/com_examples/Powershell/CreatePDFwithPassword.ps1)
 
@@ -127,13 +133,42 @@ The templates are in [`src/clawPDF_policies`](src/clawPDF_policies) (`ButeoPDF.a
 - Passwords saved in a profile are protected with DPAPI for the current user. Passwords saved by older versions (fixed-key encryption) are not read any more and must be entered again.
 - Passwords are never taken from Group Policy: policy values can be read by every user of the domain.
 
+## Record metadata and audit trail (SIEM)
+
+Enable *Record metadata and audit trail* in the *Document* tab of a profile. Then:
+
+- The print dialog asks for **document type, reference, department, classification code and access level** (the *Metadata* tab). A field marked *required* with no value and no default stops the conversion and is entered in the audit trail.
+- Next to every output a **metadata file** `<name>.metadata.json` is written: identity, description, use, SHA-256 of the files, event history (capture, text recognition) and a Dublin Core summary. The layout is ButeoPDF's own, meant to be mapped to the metadata of a records system (for example MoReq2010 / ISO 16175); it is not the MoReq2010 export format.
+- The **audit trail** gets one event per output file (conversion) and one per delivery (FTP, e-mail, printer, script), in `audit-YYYY-MM.jsonl` in the audit folder of the profile (default: `%LOCALAPPDATA%\ButeoPDF\Audit`; use a central folder or a share for the SIEM agent). Each line is JSON with Elastic Common Schema field names: `@timestamp` (UTC), `event.action`, `event.outcome`, `event.reason`, `user.name`, `user.domain`, `user.id` (SID), `host.name`, `file.name`, `file.hash.sha256`, `buteopdf.profile`, `buteopdf.destination.type` and `.address`, `buteopdf.record_id`, `buteopdf.reference`. No document content and no passwords are written, and e-mail recipients are reduced to their domains.
+- Every line holds the hash of the previous one, so a changed, removed or inserted line is detected. This makes the trail **tamper evident, not tamper proof**: give users permission to add to the folder but not to change or delete files, and forward the events to the SIEM.
+- The events are also written to the **Windows Event Log** (log *Application*, source `ButeoPDF`; ids 1000 conversion succeeded, 1001 failed, 1100 delivery succeeded, 1101 failed), which SIEM agents collect. Creating the source needs an administrator: `New-EventLog -LogName Application -Source ButeoPDF`. Without it the events still reach the SIEM through the files.
+- `tools\Export-ButeoAudit.ps1 -Path <folder or file> -Format Json|Csv|Cef [-OutFile ...]` checks the hash chain and exports the events (CEF for ArcSight, Sentinel, Splunk and similar).
+
+- **Syslog.** Tick *Send the events to a syslog collector (SIEM)* to send every event as an RFC 5424 message (facility 13 *log audit*; severity 6, or 4 for failures; `MSGID` is the event action) framed by octet counting over **TLS (RFC 5425, port 6514)**. The message is the JSON event (ECS field names) or CEF. The collector certificate is validated against the Windows trust store, or pinned with its thumbprint (for a private or self-signed certificate); a client certificate (thumbprint, from the Windows certificate store) enables mutual TLS. Without TLS the events travel in clear text; use that only for a collector on the same computer. Sending never delays or fails a conversion: every message is first written to a queue file (`syslog-outbox.queue` in the audit folder) and sent with 3 second time-outs; what cannot be sent stays in the queue and goes out with the next event (at most 5000 messages are kept, the audit files always hold every event). Delivery is at least once, so the SIEM should deduplicate on `event.id`. Because the queue is only sent when a conversion happens, a computer that is switched off or idle does not send late events by itself.
+- **Checkpoints.** Before the first event of every day and of every new monthly file, a `checkpoint` event is written with the hash of the last line before it (`buteopdf.checkpoint.head`; for a new file, the last line of the previous file). Once the SIEM has the checkpoint, deleting or rewriting the file on the computer no longer goes unnoticed, and the chains of consecutive files are linked. Every event carries `buteopdf.schema_version` (now `1.0`), `event.name` (`buteopdf.<action>`) and `event.dataset` (`buteopdf.audit`).
+- **XMP metadata.** The record information is also written to the XMP metadata of the PDF (setting *Also write the record information to the XMP metadata of the PDF*), without changing anything that is already there (title, author, dates and the PDF/A identification stay as the converter wrote them): `dc:identifier` (`urn:uuid:` and the record id), `dc:type` (document type), `dc:language` (the language of the document, when known) and `dc:rights` (access level). These Dublin Core properties belong to the schemas that PDF/A predefines. Reference, department, classification and the text recognition (language and resolution actually used) go in the `buteopdf:` properties (`http://ns.buteopdf.org/record/1.0/`), which in a PDF/A file have to be declared in an extension schema; that is only done when *In PDF/A files also write reference, department, classification and text recognition* is ticked, which is **off by default** and should be turned on only after the files pass a PDF/A validator (`tools\Validate-PdfA.ps1`, which uses veraPDF). PDF/A-1 files are not changed. After writing, the file is read back and checked (XMP readable and not compressed, same page count, title, author and PDF/A identification unchanged, record id present); if anything fails the file stays as it was and a warning is logged. This step has not been validated with veraPDF yet.
+
+What this does not do: the time comes from the computer clock (keep it synchronised with NTP or the domain, ISO/IEC 27001:2022 A.8.17), retention and access control of the audit folder are the administrator's job, and the changes to profiles and settings are not audited yet. The feature supports the logging, monitoring and evidence controls of ISO/IEC 27001:2022 (for example A.5.28, A.8.15, A.8.16) and the logging measures of the Portuguese cybersecurity regime (Decreto-Lei n.º 125/2025, which transposes the NIS 2 Directive; confirm the scope and the obligations of your entity with the CNCS and your DPO), but it is not a certification or a statement of compliance.
+
+## Accessibility of the documents
+
+The *Accessibility* option (PDF settings) writes the language of the document and asks the viewer to show its title instead of the file name. Both help screen readers and meet WCAG 2.2 techniques PDF16 and PDF18. It does **not** make a PDF conform to PDF/UA (ISO 14289): a document printed to a virtual printer has no structure (tags), reading order or alternative text, and OCR only adds a hidden text layer. Documents that must be fully accessible need to be authored with structure in the source application or tagged afterwards. Leave the language empty when unsure, because a wrong language makes screen readers mispronounce the text.
+
 ## FTP
 
 FTP uses FluentFTP. New profiles use explicit TLS (FTPS): TLS 1.2 or later, encrypted data channel, validated server certificate, and no fallback to plain FTP. A server with an internal or self-signed certificate can be trusted by entering its certificate thumbprint in the profile. Plain FTP remains available for old profiles (with a warning) unless the policy *Require an encrypted FTP connection* is enabled.
 
 # Changelog
 
-## v0.9.5 (in development)
+## v0.9.6 (in development)
+
+- [ocr] Configurable OCR resolution, with an automatic mode (default) that measures the scanned pages of the job and keeps it between 200 and 400 dpi; 300 dpi when it cannot be measured (previously fixed at 200 dpi)
+- [ocr] `por` is now the default OCR language (was `por+eng`); existing profiles keep their language
+- [ocr] New profile *PDF/OCR Gray (text documents)*
+- [records] New *Record metadata and audit trail* option per profile: five record fields (document type, reference, department, classification code, access level) with defaults and *required* flags, asked in the print dialog; a metadata file (`<name>.metadata.json`, ISO 23081 groups plus Dublin Core) next to every output; and an audit trail for the SIEM (monthly JSON lines with a hash chain and daily checkpoints, optional Windows Event Log, optional syslog over TLS in JSON or CEF), with `tools/Export-ButeoAudit.ps1` to verify and export (JSON, CSV, CEF)
+- [accessibility] New *Accessibility* option in the PDF settings: writes the document language (`/Lang`) and asks the viewer to show the title (`/DisplayDocTitle`), which screen readers need. The language is taken from the profile, or from the OCR language in OCR formats; it is never guessed for other formats. On in the PDF/A, PDF/OCR and PDF/OCR Gray profiles created with new settings. This is a foundation, **not PDF/UA conformance**: tags, reading order and alternative text are not created, and the output is not marked as PDF/UA
+
+## v0.9.5
 
 - [email] SMTP rewritten with MailKit 5: STARTTLS and implicit TLS, timeouts, clearer errors; the body is no longer written to the log
 - [email] Windows sign-in for SMTP (Kerberos through SSPI, optional NTLM, fallback to user name and password) for an on-premises Exchange server; no password needed

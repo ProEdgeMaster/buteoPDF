@@ -334,6 +334,7 @@ namespace ButeoPDF.Helper
             pdfaProfile.PdfSettings.CompressMonochrome.Enabled = true;
             pdfaProfile.PdfSettings.CompressMonochrome.Compression = CompressionMonochrome.CcittFaxEncoding;
 
+            pdfaProfile.PdfSettings.AccessibleDocument = true;
             SetDefaultProperties(pdfaProfile, true);
             settings.ConversionProfiles.Add(pdfaProfile);
 
@@ -357,14 +358,32 @@ namespace ButeoPDF.Helper
             pdfOCR24Profile.Guid = ProfileGuids.PDFOCR24_PROFILE_GUID;
 
             pdfOCR24Profile.OutputFormat = OutputFormat.PdfOCR24;
-            pdfOCR24Profile.OCRSettings.OCRLanguage = "por+eng";
+            pdfOCR24Profile.OCRSettings.OCRLanguage = "por";
             pdfOCR24Profile.PdfSettings.CompressColorAndGray.Enabled = true;
             pdfOCR24Profile.PdfSettings.CompressColorAndGray.Compression = CompressionColorAndGray.Automatic;
             pdfOCR24Profile.PdfSettings.CompressMonochrome.Enabled = true;
             pdfOCR24Profile.PdfSettings.CompressMonochrome.Compression = CompressionMonochrome.CcittFaxEncoding;
 
+            pdfOCR24Profile.PdfSettings.AccessibleDocument = true;
             SetDefaultProperties(pdfOCR24Profile, true);
             settings.ConversionProfiles.Add(pdfOCR24Profile);
+
+            //PdfOCR8Profile: gray scale, for text documents printed in black on white (smaller and faster than RGB)
+            var pdfOCR8Profile = new ConversionProfile();
+            pdfOCR8Profile.Name = "PDF/OCR Gray (text documents)";
+            pdfOCR8Profile.Guid = ProfileGuids.PDFOCR8_PROFILE_GUID;
+
+            pdfOCR8Profile.OutputFormat = OutputFormat.PdfOCR8;
+            pdfOCR8Profile.OCRSettings.OCRLanguage = "por";
+            pdfOCR8Profile.OCRSettings.OCRResolution = OCRSettings.AutomaticResolution;
+            pdfOCR8Profile.PdfSettings.CompressColorAndGray.Enabled = true;
+            pdfOCR8Profile.PdfSettings.CompressColorAndGray.Compression = CompressionColorAndGray.Automatic;
+            pdfOCR8Profile.PdfSettings.CompressMonochrome.Enabled = true;
+            pdfOCR8Profile.PdfSettings.CompressMonochrome.Compression = CompressionMonochrome.CcittFaxEncoding;
+
+            pdfOCR8Profile.PdfSettings.AccessibleDocument = true;
+            SetDefaultProperties(pdfOCR8Profile, true);
+            settings.ConversionProfiles.Add(pdfOCR8Profile);
 
             //OCRTextProfile
             var ocrTextProfile = new ConversionProfile();
@@ -372,7 +391,7 @@ namespace ButeoPDF.Helper
             ocrTextProfile.Guid = ProfileGuids.OCRText_PROFILE_GUID;
 
             ocrTextProfile.OutputFormat = OutputFormat.OCRTxt;
-            ocrTextProfile.OCRSettings.OCRLanguage = "por+eng";
+            ocrTextProfile.OCRSettings.OCRLanguage = "por";
 
             SetDefaultProperties(ocrTextProfile, true);
             settings.ConversionProfiles.Add(ocrTextProfile);

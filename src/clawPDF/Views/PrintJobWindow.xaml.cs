@@ -72,8 +72,40 @@ namespace ButeoPDF.Views
 
         private void CommandButtons_OnClick(object sender, RoutedEventArgs e)
         {
+            var command = (sender as System.Windows.Controls.Primitives.ButtonBase)?.Command;
+            if ((command == vm.SaveCommand || command == vm.EmailCommand) && !RecordMetadataComplete())
+                return;
+
             DialogResult = true;
             Close();
+        }
+
+        /// <summary>
+        ///     Checks the required record fields of the selected profile. Shows what is missing and goes to the tab.
+        /// </summary>
+        private bool RecordMetadataComplete()
+        {
+            var missing = ButeoPDF.Core.Records.RecordFields.MissingRequired(vm.SelectedProfile?.RecordMetadata, vm.Metadata);
+            if (missing.Count == 0)
+                return true;
+
+            var labels = new Dictionary<string, string>
+            {
+                {"RecordType", RecordTypeLabel.Content?.ToString()},
+                {"Reference", ReferenceLabel.Content?.ToString()},
+                {"Department", DepartmentLabel.Content?.ToString()},
+                {"Classification", ClassificationLabel.Content?.ToString()},
+                {"AccessLevel", AccessLevelLabel.Content?.ToString()}
+            };
+            var translator = TranslationHelper.Instance.TranslatorInstance;
+            var message = translator.GetTranslation("PrintJobWindow", "RecordMetadataMissing",
+                              "Fill in the required information in the Metadata tab:") + "\r\n" +
+                          string.Join("\r\n", missing.Select(f => "- " + (labels[f] ?? f).TrimEnd(':')));
+            MessageWindow.ShowTopMost(message, translator.GetTranslation("PrintJobWindow", "RecordMetadataMissingCaption",
+                "Required information"), MessageWindowButtons.OK, MessageWindowIcon.Warning);
+
+            PrinterTabControl.SelectedItem = MetadataTab;
+            return false;
         }
 
         private void OnDragEnter(object sender, DragEventArgs e)
@@ -121,6 +153,7 @@ namespace ButeoPDF.Views
             SecurityCheckBox.IsChecked = vm.SelectedProfile.PdfSettings.Security.Enabled;
             UserPasswordCheckBox.IsChecked = vm.SelectedProfile.PdfSettings.Security.RequireUserPassword;
             OCRLanguage.Text = vm.SelectedProfile.OCRSettings.OCRLanguage;
+            OCRResolution.Text = ButeoPDF.Core.Settings.OCRSettings.ResolutionToText(vm.SelectedProfile.OCRSettings.OCRResolution);
             PageOrientationComboBox.SelectedValue = vm.SelectedProfile.PdfSettings.PageOrientation;
             PageOrientationComboBox.SelectedValuePath = "Value";
             PageOrientationComboBox.DisplayMemberPath = "Name";
@@ -171,6 +204,27 @@ namespace ButeoPDF.Views
         private void OCRLanguageChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
             vm.SelectedProfile.OCRSettings.OCRLanguage = OCRLanguage.Text;
+        }
+
+        private void OCRResolutionChanged(object sender, RoutedEventArgs e)
+        {
+            ApplyOcrResolution(OCRResolution.Text);
+        }
+
+        private void OCRResolutionSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (e.AddedItems.Count == 1 && e.AddedItems[0] is System.Windows.Controls.ComboBoxItem item)
+                ApplyOcrResolution(item.Content?.ToString());
+        }
+
+        private void ApplyOcrResolution(string text)
+        {
+            if (vm?.SelectedProfile == null) return;
+            var normalized = ButeoPDF.Core.Settings.OCRSettings.ResolutionFromText(text);
+            vm.SelectedProfile.OCRSettings.OCRResolution = normalized;
+            var normalizedText = ButeoPDF.Core.Settings.OCRSettings.ResolutionToText(normalized);
+            if (OCRResolution.Text != normalizedText && !OCRResolution.IsDropDownOpen)
+                OCRResolution.Text = normalizedText;
         }
 
         private void PageOrientationComboBoxChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)

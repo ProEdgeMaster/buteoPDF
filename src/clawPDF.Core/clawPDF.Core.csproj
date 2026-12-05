@@ -92,6 +92,15 @@
       <DependentUpon>CoreResources.resx</DependentUpon>
     </Compile>
     <Compile Include="Ghostscript\GhostscriptCall.cs" />
+    <Compile Include="Ghostscript\OcrResolutionDetector.cs" />
+    <Compile Include="Records\AuditEvents.cs" />
+    <Compile Include="Records\AuditTrail.cs" />
+    <Compile Include="Records\EventLogSink.cs" />
+    <Compile Include="Records\MiniJson.cs" />
+    <Compile Include="Records\RecordFields.cs" />
+    <Compile Include="Records\RecordSidecar.cs" />
+    <Compile Include="Records\SyslogSink.cs" />
+    <Compile Include="Actions\RecordMetadataAction.cs" />
     <Compile Include="Ghostscript\GhostscriptAPI.cs" />
     <Compile Include="Ghostscript\OutputDevices\OCRDevice.cs" />
     <Compile Include="Ghostscript\OutputDevices\DocxDevice.cs" />

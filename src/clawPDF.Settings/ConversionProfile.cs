@@ -119,6 +119,11 @@ namespace ButeoPDF.Core.Settings
         public OCRSettings OCRSettings { get; set; }
 
         /// <summary>
+        ///     Settings for the record metadata (ISO 15489, ISO 23081) and the audit trail
+        /// </summary>
+        public RecordMetadataSettings RecordMetadata { get; set; }
+
+        /// <summary>
         ///     Template for the Author field. This may contain tokens.
         /// </summary>
         public string AuthorTemplate { get; set; }
@@ -188,6 +193,7 @@ namespace ButeoPDF.Core.Settings
             Stamping = new Stamping();
             TiffSettings = new TiffSettings();
             OCRSettings = new OCRSettings();
+            RecordMetadata = new RecordMetadataSettings();
             AuthorTemplate = "<PrintJobAuthor>";
             FileNameTemplate = "<Title>";
             Guid = "";
@@ -220,6 +226,7 @@ namespace ButeoPDF.Core.Settings
             Stamping.ReadValues(data, path + @"Stamping\");
             TiffSettings.ReadValues(data, path + @"TiffSettings\");
             OCRSettings.ReadValues(data, path + @"OCRSettings\");
+            RecordMetadata.ReadValues(data, path + @"RecordMetadata\");
             try
             {
                 AuthorTemplate = Data.UnescapeString(data.GetValue(@"" + path + @"AuthorTemplate"));
@@ -324,6 +331,7 @@ namespace ButeoPDF.Core.Settings
             Stamping.StoreValues(data, path + @"Stamping\");
             TiffSettings.StoreValues(data, path + @"TiffSettings\");
             OCRSettings.StoreValues(data, path + @"OCRSettings\");
+            RecordMetadata.StoreValues(data, path + @"RecordMetadata\");
             data.SetValue(@"" + path + @"AuthorTemplate", Data.EscapeString(AuthorTemplate));
             data.SetValue(@"" + path + @"FileNameTemplate", Data.EscapeString(FileNameTemplate));
             data.SetValue(@"" + path + @"Guid", Data.EscapeString(Guid));
@@ -358,6 +366,7 @@ namespace ButeoPDF.Core.Settings
             copy.Stamping = Stamping.Copy();
             copy.TiffSettings = TiffSettings.Copy();
             copy.OCRSettings = OCRSettings.Copy();
+            copy.RecordMetadata = RecordMetadata.Copy();
             copy.AuthorTemplate = AuthorTemplate;
             copy.FileNameTemplate = FileNameTemplate;
             copy.Guid = Guid;
@@ -395,6 +404,7 @@ namespace ButeoPDF.Core.Settings
             if (!Stamping.Equals(v.Stamping)) return false;
             if (!TiffSettings.Equals(v.TiffSettings)) return false;
             if (!OCRSettings.Equals(v.OCRSettings)) return false;
+            if (!RecordMetadata.Equals(v.RecordMetadata)) return false;
             if (!AuthorTemplate.Equals(v.AuthorTemplate)) return false;
             if (!FileNameTemplate.Equals(v.FileNameTemplate)) return false;
             if (!Guid.Equals(v.Guid)) return false;

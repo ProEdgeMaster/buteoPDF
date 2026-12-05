@@ -84,6 +84,18 @@ namespace ButeoPDF.Core.Settings
         /// </summary>
         public int ViewerStartsOnPage { get; set; }
 
+        /// <summary>
+        ///     If true, the language of the document and the request to show its title are written to the PDF, which
+        ///     assistive technology (screen readers) needs. This is a foundation for accessibility, not PDF/UA conformance.
+        /// </summary>
+        public bool AccessibleDocument { get; set; }
+
+        /// <summary>
+        ///     Language of the document as a language tag (for example pt-PT). Empty means: use the OCR language for OCR
+        ///     formats and set none for the others.
+        /// </summary>
+        public string DocumentLanguage { get; set; }
+
         private void Init()
         {
             CompressColorAndGray = new CompressColorAndGray();
@@ -96,6 +108,8 @@ namespace ButeoPDF.Core.Settings
             PageOrientation = PageOrientation.Automatic;
             PageView = PageView.OnePage;
             ViewerStartsOnPage = 1;
+            AccessibleDocument = false;
+            DocumentLanguage = "";
         }
 
         public void ReadValues(Data data, string path)
@@ -160,6 +174,24 @@ namespace ButeoPDF.Core.Settings
             {
                 ViewerStartsOnPage = 1;
             }
+
+            try
+            {
+                AccessibleDocument = bool.Parse(data.GetValue(@"" + path + @"AccessibleDocument"));
+            }
+            catch
+            {
+                AccessibleDocument = false;
+            }
+
+            try
+            {
+                DocumentLanguage = data.GetValue(@"" + path + @"DocumentLanguage").ToString();
+            }
+            catch
+            {
+                DocumentLanguage = "";
+            }
         }
 
         public void StoreValues(Data data, string path)
@@ -175,6 +207,8 @@ namespace ButeoPDF.Core.Settings
             data.SetValue(@"" + path + @"PageView", PageView.ToString());
             data.SetValue(@"" + path + @"ViewerStartsOnPage",
                 ViewerStartsOnPage.ToString(CultureInfo.InvariantCulture));
+            data.SetValue(@"" + path + @"AccessibleDocument", AccessibleDocument.ToString());
+            data.SetValue(@"" + path + @"DocumentLanguage", DocumentLanguage ?? "");
         }
 
         public PdfSettings Copy()
@@ -191,6 +225,8 @@ namespace ButeoPDF.Core.Settings
             copy.PageOrientation = PageOrientation;
             copy.PageView = PageView;
             copy.ViewerStartsOnPage = ViewerStartsOnPage;
+            copy.AccessibleDocument = AccessibleDocument;
+            copy.DocumentLanguage = DocumentLanguage;
 
             return copy;
         }
@@ -210,6 +246,8 @@ namespace ButeoPDF.Core.Settings
             if (!PageOrientation.Equals(v.PageOrientation)) return false;
             if (!PageView.Equals(v.PageView)) return false;
             if (!ViewerStartsOnPage.Equals(v.ViewerStartsOnPage)) return false;
+            if (!AccessibleDocument.Equals(v.AccessibleDocument)) return false;
+            if (!(DocumentLanguage ?? "").Equals(v.DocumentLanguage ?? "")) return false;
 
             return true;
         }
@@ -232,6 +270,8 @@ namespace ButeoPDF.Core.Settings
             sb.AppendLine("PageOrientation=" + PageOrientation);
             sb.AppendLine("PageView=" + PageView);
             sb.AppendLine("ViewerStartsOnPage=" + ViewerStartsOnPage);
+            sb.AppendLine("AccessibleDocument=" + AccessibleDocument);
+            sb.AppendLine("DocumentLanguage=" + DocumentLanguage);
 
             return sb.ToString();
         }
