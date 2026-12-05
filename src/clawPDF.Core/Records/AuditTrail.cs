@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Security.AccessControl;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -22,8 +23,27 @@ namespace ButeoPDF.Core.Records
 
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
-        public static string DefaultFolder =>
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ButeoPDF", "Audit");
+        /// <summary>
+        ///     The machine-wide folder (ProgramData\ButeoPDF) that the installer creates with its permissions: users can add
+        ///     to the audit files but not change or delete them.
+        /// </summary>
+        public static string MachineFolder =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ButeoPDF");
+
+        /// <summary>
+        ///     The audit folder when the profile does not name one: the machine-wide folder if the installer created it,
+        ///     otherwise the folder ButeoPDF\Audit in the local application data of the user.
+        /// </summary>
+        public static string DefaultFolder
+        {
+            get
+            {
+                var machine = Path.Combine(MachineFolder, "Audit");
+                return Directory.Exists(machine)
+                    ? machine
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ButeoPDF", "Audit");
+            }
+        }
 
         public static string FolderFor(string configuredFolder)
         {
@@ -57,7 +77,7 @@ namespace ButeoPDF.Core.Records
                 "audit-" + utcNow.ToString("yyyy-MM", CultureInfo.InvariantCulture) + ".jsonl");
 
             // the file is opened exclusively while the previous hash is read and the new line is written
-            using (var stream = OpenExclusive(path))
+            using (var stream = OpenAppendOnly(path))
             {
                 string lastTimestamp;
                 var previous = ReadLast(stream, out lastTimestamp);
@@ -108,7 +128,7 @@ namespace ButeoPDF.Core.Records
 
             var bytes = new UTF8Encoding(false).GetBytes(MiniJson.Write(line, false) + "\n");
             stream.Write(bytes, 0, bytes.Length);
-            stream.Flush(true);
+            stream.Flush();
             written?.Add(line);
             return (string) line["hash"];
         }
@@ -186,6 +206,24 @@ namespace ButeoPDF.Core.Records
             var sb = new StringBuilder(bytes.Length * 2);
             foreach (var b in bytes) sb.Append(b.ToString("x2", CultureInfo.InvariantCulture));
             return sb.ToString();
+        }
+
+        /// <summary>
+        ///     Opens an audit file for reading and appending only (no right to overwrite or truncate), so that the folder can
+        ///     be protected with permissions that let users add to the files but not change them.
+        /// </summary>
+        private static FileStream OpenAppendOnly(string path)
+        {
+            for (var attempt = 0;; attempt++)
+                try
+                {
+                    return new FileStream(path, FileMode.OpenOrCreate, FileSystemRights.ReadData | FileSystemRights.AppendData,
+                        FileShare.None, 4096, FileOptions.WriteThrough);
+                }
+                catch (IOException) when (attempt < 50)
+                {
+                    Thread.Sleep(100);
+                }
         }
 
         internal static FileStream OpenExclusive(string path)

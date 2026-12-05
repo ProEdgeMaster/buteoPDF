@@ -57,6 +57,9 @@ namespace ButeoPDF.Core.Settings
         /// <summary>Format of the message: "json" (structured, ECS field names) or "cef".</summary>
         public string SyslogFormat { get; set; }
 
+        /// <summary>Framing of the syslog messages: "octet" (octet counting, RFC 5425, the default) or "newline" (one message per line, for collectors that do not read octet counting).</summary>
+        public string SyslogFraming { get; set; }
+
         /// <summary>Optional thumbprint of the certificate of the collector. When set, only that certificate is accepted (for collectors with a self-signed or private certificate); when empty the certificate is validated against the Windows trust store.</summary>
         public string SyslogServerThumbprint { get; set; }
 
@@ -110,6 +113,7 @@ namespace ButeoPDF.Core.Settings
             SyslogPort = 6514;
             SyslogUseTls = true;
             SyslogFormat = "json";
+            SyslogFraming = "octet";
             SyslogServerThumbprint = "";
             SyslogClientCertificate = "";
             WriteXmp = true;
@@ -233,6 +237,15 @@ namespace ButeoPDF.Core.Settings
             catch
             {
                 SyslogFormat = "json";
+            }
+
+            try
+            {
+                SyslogFraming = Data.UnescapeString(data.GetValue(@"" + path + @"SyslogFraming"));
+            }
+            catch
+            {
+                SyslogFraming = "octet";
             }
 
             try
@@ -373,6 +386,7 @@ namespace ButeoPDF.Core.Settings
             data.SetValue(@"" + path + @"SyslogPort", SyslogPort.ToString(CultureInfo.InvariantCulture));
             data.SetValue(@"" + path + @"SyslogUseTls", SyslogUseTls.ToString());
             data.SetValue(@"" + path + @"SyslogFormat", Data.EscapeString(SyslogFormat ?? ""));
+            data.SetValue(@"" + path + @"SyslogFraming", Data.EscapeString(SyslogFraming ?? "octet"));
             data.SetValue(@"" + path + @"SyslogServerThumbprint", Data.EscapeString(SyslogServerThumbprint ?? ""));
             data.SetValue(@"" + path + @"SyslogClientCertificate", Data.EscapeString(SyslogClientCertificate ?? ""));
             data.SetValue(@"" + path + @"WriteXmp", WriteXmp.ToString());
@@ -402,6 +416,7 @@ namespace ButeoPDF.Core.Settings
             copy.SyslogPort = SyslogPort;
             copy.SyslogUseTls = SyslogUseTls;
             copy.SyslogFormat = SyslogFormat;
+            copy.SyslogFraming = SyslogFraming;
             copy.SyslogServerThumbprint = SyslogServerThumbprint;
             copy.SyslogClientCertificate = SyslogClientCertificate;
             copy.WriteXmp = WriteXmp;
@@ -434,6 +449,7 @@ namespace ButeoPDF.Core.Settings
             if (SyslogPort != v.SyslogPort) return false;
             if (SyslogUseTls != v.SyslogUseTls) return false;
             if (!(SyslogFormat ?? "").Equals(v.SyslogFormat ?? "")) return false;
+            if (!(SyslogFraming ?? "").Equals(v.SyslogFraming ?? "")) return false;
             if (!(SyslogServerThumbprint ?? "").Equals(v.SyslogServerThumbprint ?? "")) return false;
             if (!(SyslogClientCertificate ?? "").Equals(v.SyslogClientCertificate ?? "")) return false;
             if (WriteXmp != v.WriteXmp) return false;
@@ -465,6 +481,7 @@ namespace ButeoPDF.Core.Settings
             sb.AppendLine("SyslogPort=" + SyslogPort);
             sb.AppendLine("SyslogUseTls=" + SyslogUseTls);
             sb.AppendLine("SyslogFormat=" + SyslogFormat);
+            sb.AppendLine("SyslogFraming=" + SyslogFraming);
             sb.AppendLine("SyslogServerThumbprint=" + SyslogServerThumbprint);
             sb.AppendLine("SyslogClientCertificate=" + SyslogClientCertificate);
             sb.AppendLine("WriteXmp=" + WriteXmp);

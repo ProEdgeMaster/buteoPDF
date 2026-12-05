@@ -35,9 +35,17 @@ namespace ButeoPDF.Core.Records
 
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
+        /// <summary>
+        ///     The queue file. It lives outside the audit folder, which users may only append to: in ProgramData\ButeoPDF\Queue
+        ///     if the installer created it (users can change the queue), otherwise in the local application data of the user.
+        /// </summary>
         public static string QueueFile(string auditFolder)
         {
-            return Path.Combine(auditFolder, "syslog-outbox.queue");
+            var machine = Path.Combine(AuditTrail.MachineFolder, "Queue");
+            var folder = Directory.Exists(machine)
+                ? machine
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ButeoPDF", "Queue");
+            return Path.Combine(folder, "syslog-outbox.queue");
         }
 
         /// <summary>
@@ -65,8 +73,9 @@ namespace ButeoPDF.Core.Records
         internal static int Deliver(RecordMetadataSettings settings, string auditFolder, IList<string> messages,
             Func<string, int, bool, IList<string>, int> sender)
         {
-            Directory.CreateDirectory(auditFolder);
-            using (var stream = AuditTrail.OpenExclusive(QueueFile(auditFolder)))
+            var queueFile = QueueFile(auditFolder);
+            Directory.CreateDirectory(Path.GetDirectoryName(queueFile));
+            using (var stream = AuditTrail.OpenExclusive(queueFile))
             {
                 var queue = ReadQueue(stream);
                 queue.AddRange(messages);
@@ -143,6 +152,7 @@ namespace ButeoPDF.Core.Records
                         stream = ssl;
                     }
 
+                    var newline = string.Equals(settings.SyslogFraming, "newline", StringComparison.OrdinalIgnoreCase);
                     var sent = 0;
                     while (sent < messages.Count)
                     {
@@ -150,6 +160,14 @@ namespace ButeoPDF.Core.Records
                         var buffer = new List<byte>();
                         foreach (var message in batch)
                         {
+                            if (newline)
+                            {
+                                // one message per line: a message never holds a line break (JSON escapes it, CEF replaces it)
+                                var line = message.Replace('\r', ' ').Replace('\n', ' ') + "\n";
+                                buffer.AddRange(new UTF8Encoding(false).GetBytes(line));
+                                continue;
+                            }
+
                             var bytes = new UTF8Encoding(false).GetBytes(message);
                             buffer.AddRange(Encoding.ASCII.GetBytes(bytes.Length.ToString(CultureInfo.InvariantCulture) + " "));
                             buffer.AddRange(bytes);

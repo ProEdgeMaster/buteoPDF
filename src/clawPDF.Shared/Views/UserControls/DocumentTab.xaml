@@ -155,6 +155,14 @@
                             <ComboBoxItem Tag="json" Content="JSON" />
                             <ComboBoxItem Tag="cef" Content="CEF" />
                         </ComboBox>
+                        <Label Name="SyslogFramingLabel" Target="{Binding ElementName=SyslogFramingComboBox}" Content="Message framing:" />
+                        <ComboBox Name="SyslogFramingComboBox" Width="260" HorizontalAlignment="Left"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=SyslogFramingLabel}"
+                                  SelectedValuePath="Tag"
+                                  SelectedValue="{Binding CurrentProfile.RecordMetadata.SyslogFraming}">
+                            <ComboBoxItem Tag="octet" Content="Octet counting (RFC 5425)" />
+                            <ComboBoxItem Tag="newline" Content="One message per line" />
+                        </ComboBox>
                         <Label Name="SyslogServerThumbprintLabel" Target="{Binding ElementName=SyslogServerThumbprintTextBox}" Content="Certificate of the collector, thumbprint (empty: validate with the Windows trust store):" />
                         <TextBox Name="SyslogServerThumbprintTextBox" Height="24"
                                  AutomationProperties.LabeledBy="{Binding ElementName=SyslogServerThumbprintLabel}"

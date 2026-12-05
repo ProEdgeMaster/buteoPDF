@@ -74,16 +74,29 @@
                      Name="ButeoPDF" Type="string" Value="&quot;[INSTALLFOLDER]ButeoPDF.exe&quot; /Background" KeyPath="yes" />
     </Component>
 
+    <!-- Windows Event Log source for the audit events (SIEM agents read the Application log). The message file of
+         the .NET Framework shows the text of the event as it is. Removed on uninstall. -->
+    <Component Id="EventLogSource" Directory="INSTALLFOLDER" Guid="C1D2E3F4-5A6B-4C7D-8E9F-0A1B2C3D4E5F" Bitness="always64">
+      <RegistryValue Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\EventLog\Application\ButeoPDF"
+                     Name="EventMessageFile" Type="expandable"
+                     Value="%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\EventLogMessages.dll" KeyPath="yes" />
+      <RegistryValue Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\EventLog\Application\ButeoPDF"
+                     Name="TypesSupported" Type="integer" Value="7" />
+    </Component>
+
     <Feature Id="Main" Title="ButeoPDF" Level="1" ConfigurableDirectory="INSTALLFOLDER" AllowAbsent="no">
       <ComponentGroupRef Id="ProductFiles" />
       <ComponentRef Id="StartMenuShortcut" />
       <ComponentRef Id="MachineStartup" />
+      <ComponentRef Id="EventLogSource" />
     </Feature>
 
     <!-- Actions of the installer project: all of them run SetupHelper.exe from the installed files. -->
     <CustomAction Id="Install_RemoveDriver"   FileRef="SetupHelperExe" ExeCommand="/Driver=Remove"            Execute="deferred" Impersonate="no" Return="check" />
     <CustomAction Id="Install_AddDriver"      FileRef="SetupHelperExe" ExeCommand="/Driver=Add"               Execute="deferred" Impersonate="no" Return="check" />
     <CustomAction Id="Install_RegisterCom"    FileRef="SetupHelperExe" ExeCommand="/ComInterface=Register"    Execute="deferred" Impersonate="no" Return="check" />
+    <!-- Audit folders in ProgramData (users can append to the audit files, not change them). Never removed. -->
+    <CustomAction Id="Install_AuditFolders"   FileRef="SetupHelperExe" ExeCommand="/AuditFolder=Create"       Execute="deferred" Impersonate="no" Return="ignore" />
     <CustomAction Id="Install_Ngen"           FileRef="SetupHelperExe" ExeCommand="/Ngen=Install"             Execute="deferred" Impersonate="no" Return="ignore" />
     <CustomAction Id="Rollback_RemoveDriver"  FileRef="SetupHelperExe" ExeCommand="/Driver=Remove"            Execute="rollback" Impersonate="no" Return="ignore" />
     <CustomAction Id="Rollback_UnregisterCom" FileRef="SetupHelperExe" ExeCommand="/ComInterface=Unregister"  Execute="rollback" Impersonate="no" Return="ignore" />
@@ -100,7 +113,8 @@
       <Custom Action="Install_RemoveDriver"   After="Rollback_RemoveDriver"  Condition="NOT REMOVE" />
       <Custom Action="Install_AddDriver"      After="Install_RemoveDriver"   Condition="NOT REMOVE" />
       <Custom Action="Install_RegisterCom"    After="Install_AddDriver"      Condition="NOT REMOVE" />
-      <Custom Action="Install_Ngen"           After="Install_RegisterCom"    Condition="NOT REMOVE" />
+      <Custom Action="Install_AuditFolders"   After="Install_RegisterCom"    Condition="NOT REMOVE" />
+      <Custom Action="Install_Ngen"           After="Install_AuditFolders"   Condition="NOT REMOVE" />
       <!-- uninstall: before the files are removed -->
       <Custom Action="Uninstall_RemoveDriver"    Before="RemoveFiles"            Condition="REMOVE=&quot;ALL&quot;" />
       <Custom Action="Uninstall_UnregisterCom"   After="Uninstall_RemoveDriver"  Condition="REMOVE=&quot;ALL&quot;" />

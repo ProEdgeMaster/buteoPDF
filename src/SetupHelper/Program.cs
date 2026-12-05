@@ -137,6 +137,29 @@ namespace ButeoPDF.SetupHelper
                 }
             }
 
+            if (clp.HasArgument("AuditFolder"))
+            {
+                showUsage = false;
+                try
+                {
+                    switch (clp.GetArgument("AuditFolder").ToLower())
+                    {
+                        case "create":
+                            AuditFolders.Create();
+                            break;
+
+                        default:
+                            showUsage = true;
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex);
+                    Environment.ExitCode = 1;
+                }
+            }
+
             if (clp.HasArgument("Ngen"))
             {
                 showUsage = false;
@@ -173,7 +196,7 @@ namespace ButeoPDF.SetupHelper
             Console.WriteLine("SetupHelper " + Assembly.GetExecutingAssembly().GetName().Version);
             Console.WriteLine();
             Console.WriteLine("usage:");
-            Console.WriteLine("SetupHelper.exe [/Printer=Add|Remove /Name=Printer] [/FileExtensions=Add|Remove] [/ComInterface=Register|Unregister] [/Ngen=Install|Uninstall]");
+            Console.WriteLine("SetupHelper.exe [/Printer=Add|Remove /Name=Printer] [/FileExtensions=Add|Remove] [/ComInterface=Register|Unregister] [/AuditFolder=Create] [/Ngen=Install|Uninstall]");
         }
 
         private static void AddExplorerIntegration()
