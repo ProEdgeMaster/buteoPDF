@@ -36,15 +36,14 @@ namespace ButeoPDF.Core.Records
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
         /// <summary>
-        ///     The queue file. It lives outside the audit folder, which users may only append to: in ProgramData\ButeoPDF\Queue
-        ///     if the installer created it (users can change the queue), otherwise in the local application data of the user.
+        ///     The queue file. It is always in the local application data of the user (never in a folder shared by the
+        ///     users, where one user could add or change the events another user has still to send), and outside the audit
+        ///     folder, which users may only append to.
         /// </summary>
         public static string QueueFile(string auditFolder)
         {
-            var machine = Path.Combine(AuditTrail.MachineFolder, "Queue");
-            var folder = Directory.Exists(machine)
-                ? machine
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ButeoPDF", "Queue");
+            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "ButeoPDF", "Queue");
             return Path.Combine(folder, "syslog-outbox.queue");
         }
 

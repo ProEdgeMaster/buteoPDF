@@ -16,9 +16,6 @@ namespace ButeoPDF.SetupHelper
     ///                 always change the files: send the events to the SIEM, which is the real protection).
     ///             </description>
     ///         </item>
-    ///         <item>
-    ///             <description>ProgramData\ButeoPDF\Queue: the queue of the events to send (users can change it).</description>
-    ///         </item>
     ///     </list>
     ///     The folders and their content are never removed by the uninstaller.
     /// </summary>
@@ -32,9 +29,7 @@ namespace ButeoPDF.SetupHelper
         internal static void Create(string root)
         {
             var audit = Path.Combine(root, "Audit");
-            var queue = Path.Combine(root, "Queue");
             Directory.CreateDirectory(audit);
-            Directory.CreateDirectory(queue);
 
             var system = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
             var administrators = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
@@ -61,16 +56,6 @@ namespace ButeoPDF.SetupHelper
                 FileSystemRights.ReadPermissions | FileSystemRights.ReadAttributes | FileSystemRights.Synchronize,
                 InheritanceFlags.ObjectInherit, PropagationFlags.InheritOnly, AccessControlType.Allow));
             new DirectoryInfo(audit).SetAccessControl(auditSecurity);
-
-            // Queue: users can change it
-            var queueSecurity = new DirectorySecurity();
-            queueSecurity.SetAccessRuleProtection(true, false);
-            AddFull(queueSecurity, system);
-            AddFull(queueSecurity, administrators);
-            queueSecurity.AddAccessRule(new FileSystemAccessRule(users, FileSystemRights.Modify,
-                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None,
-                AccessControlType.Allow));
-            new DirectoryInfo(queue).SetAccessControl(queueSecurity);
 
             Console.WriteLine("Audit folders ready: " + root);
         }

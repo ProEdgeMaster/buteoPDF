@@ -58,6 +58,7 @@ public:
 	void WriteToIniFile(LPCWSTR section, LPCWSTR key, LPCWSTR value, LPCTSTR path);
 	wchar_t* convertCharArrayToLPCWSTR(const char* charArray);
 	void WriteControlFile();
+	bool IsLocalJob() const;
 	char* CTime();
 	void GenerateGuid();
 	void SetInfPath();

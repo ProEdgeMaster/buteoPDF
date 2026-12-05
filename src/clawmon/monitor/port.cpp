@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "port.h"
 #include "log.h"
 #include <string>
+#include <vector>
 #include <Shlobj.h>
 #include <Knownfolders.h>
 #include <limits.h>
@@ -505,12 +506,29 @@ DWORD CPort::CreateOutputFile()
 	WCHAR szSearchPath[MAX_PATH + 1];
 	wcscpy_s(szSearchPath, LENGTHOF(szSearchPath), m_szFileName);
 
-	if (m_hToken)
+	// The spooler runs as SYSTEM and the output folder of a local job is inside the profile of the user. Creating
+	// folders and files there as SYSTEM would let the user redirect them with a junction or a symbolic link, so
+	// everything is done as the user who printed. If that user cannot be identified the job is refused.
+	HANDLE hOwnToken = get_token_for_user((LPCTSTR)UserName());
+	HANDLE hImp = m_hToken;
+	if (!hImp && IsLocalJob())
 	{
-		if (!ImpersonateLoggedOnUser(m_hToken))
+		hImp = hOwnToken;
+		if (!hImp)
+		{
+			g_pLog->Log(LOGLEVEL_ERRORS, L"CPort::CreateOutputFile: no token for the user of a local job, refusing to work as SYSTEM");
+			return ERROR_ACCESS_DENIED;
+		}
+	}
+
+	if (hImp)
+	{
+		if (!ImpersonateLoggedOnUser(hImp))
 		{
 			DWORD dwErr = GetLastError();
 			g_pLog->Log(LOGLEVEL_ERRORS, L"CPort::CreateOutputFile: ImpersonateLoggedOnUser failed (%i)", dwErr);
+			if (hOwnToken)
+				CloseHandle(hOwnToken);
 			return dwErr;
 		}
 	}
@@ -537,10 +555,7 @@ DWORD CPort::CreateOutputFile()
 		wcscat_s(m_szFileName, LENGTHOF(m_szFileName), szFileName);
 		wcscat_s(szSearchPath, LENGTHOF(szSearchPath), szSearchName);
 
-		LPWSTR username = (LPWSTR)(LPCWSTR)UserName();
-		HANDLE utoken = get_token_for_user(username);
-
-		SetHomeDirectory(utoken);
+		SetHomeDirectory(hOwnToken);
 
 		/*check if parent directory exists*/
 		//GetFileParent(m_szFileName, m_szParent, LENGTHOF(m_szParent));
@@ -556,7 +571,7 @@ DWORD CPort::CreateOutputFile()
 		if (!m_bOverwrite && FilePatternExists(szSearchPath))
 			continue;
 
-		CreateOutputPath();
+		RecursiveCreateFolder(m_szOutputPath); // still impersonating the user
 		GenerateGuid();
 		SetFileName();
 		SetInfPath();
@@ -691,8 +706,10 @@ DWORD CPort::CreateOutputFile()
 	dwRet = ERROR_FILE_EXISTS;
 
 cleanup:
-	if (m_hToken)
+	if (hImp)
 		RevertToSelf();
+	if (hOwnToken)
+		CloseHandle(hOwnToken);
 
 	return dwRet;
 }
@@ -827,9 +844,25 @@ BOOL CPort::EndJob()
 		LPWSTR username = (LPWSTR)(LPCWSTR)UserName();
 		HANDLE utoken = get_token_for_user(username);
 
-		WriteControlFile();
+		// the control file is in the folder of the user: write it as that user, never as SYSTEM
+		bool bControlFile = true;
+		if (IsLocalJob())
+		{
+			if (utoken && ImpersonateLoggedOnUser(utoken))
+			{
+				WriteControlFile();
+				RevertToSelf();
+			}
+			else
+			{
+				g_pLog->Log(LOGLEVEL_ERRORS, this, L"CPort::EndJob: no token for the user of a local job, the control file is not written");
+				bControlFile = false;
+			}
+		}
+		else
+			WriteControlFile();
 
-		if (!TryNotifyRunningInstanceViaPipe(utoken, infpath))
+		if (bControlFile && !TryNotifyRunningInstanceViaPipe(utoken, infpath))
 		{
 			std::wstring userCmd(m_pUserCommand->Value() ? m_pUserCommand->Value() : L"");
 			std::wstring appPath = ExtractExecutablePath(userCmd.c_str());
@@ -1134,8 +1167,9 @@ This code (get_token_for_user) is part of RedMon (redmon.c).
 */
 HANDLE CPort::get_token_for_user(LPCTSTR pUsername)
 {
-	DWORD dwProcesses[128], dwProcs;
+	DWORD dwProcs = 0;
 	HANDLE hToken, hFullToken = NULL;
+	std::vector<DWORD> dwProcesses(1024);
 
 	/* no user */
 	if (pUsername == NULL)
@@ -1143,9 +1177,15 @@ HANDLE CPort::get_token_for_user(LPCTSTR pUsername)
 
 	/* Go over the list for running processes, and find one which */
 	/* has the same user */
-	if (EnumProcesses(dwProcesses, sizeof(DWORD) * 128, &dwProcs)) {
+	// the list of processes can be longer than the buffer: grow it until everything fits
+	DWORD cbNeeded = 0;
+	while (EnumProcesses(dwProcesses.data(), (DWORD)(dwProcesses.size() * sizeof(DWORD)), &cbNeeded) &&
+		cbNeeded >= dwProcesses.size() * sizeof(DWORD) && dwProcesses.size() < (1u << 20))
+		dwProcesses.resize(dwProcesses.size() * 2);
+	dwProcs = cbNeeded / sizeof(DWORD);
+	if (dwProcs > 0) {
 		DWORD i;
-		for (i = 0; (hFullToken == NULL) && (i < min(dwProcs, 128)); i++) {
+		for (i = 0; (hFullToken == NULL) && (i < dwProcs); i++) {
 			HANDLE hProc =
 				OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ,
 					FALSE, dwProcesses[i]);
@@ -1326,6 +1366,18 @@ static std::wstring BuildFallbackSpoolDir(LPCWSTR userName)
 		dir += userName;
 	dir += L"\\Spool\\";
 	return dir;
+}
+
+bool CPort::IsLocalJob() const
+{
+	wchar_t hostname[MAX_COMPUTERNAME_LENGTH + 1];
+	DWORD hostnameLength = MAX_COMPUTERNAME_LENGTH + 1;
+	if (!GetComputerNameW(hostname, &hostnameLength))
+		return false;
+
+	wchar_t jobhostname[256];
+	wcsncpy_s(jobhostname, LENGTHOF(jobhostname), ComputerName(), _TRUNCATE);
+	return _wcsicmp(jobhostname, hostname) == 0;
 }
 
 void CPort::SetHomeDirectory(HANDLE hToken)
