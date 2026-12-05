@@ -27,6 +27,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include <string>
 #include <vector>
 #include <Shlobj.h>
+#include <sddl.h>
 #include <Knownfolders.h>
 #include <limits.h>
 #include "..\common\autoclean.h"
@@ -102,6 +103,32 @@ static std::wstring ExtractExecutablePath(LPCWSTR cmdLine)
 		return firstToken;
 
 	return std::wstring();
+}
+
+//-------------------------------------------------------------------------------------
+// SID of the user of a token as text (S-1-5-21-...), empty if it cannot be read.
+static std::wstring TokenUserSidString(HANDLE hToken)
+{
+	std::wstring result;
+	if (!hToken)
+		return result;
+
+	DWORD cb = 0;
+	GetTokenInformation(hToken, TokenUser, NULL, 0, &cb);
+	if (cb == 0)
+		return result;
+
+	std::vector<BYTE> buffer(cb);
+	if (!GetTokenInformation(hToken, TokenUser, buffer.data(), cb, &cb))
+		return result;
+
+	LPWSTR szSid = NULL;
+	if (ConvertSidToStringSidW(((TOKEN_USER*)buffer.data())->User.Sid, &szSid))
+	{
+		result = szSid;
+		LocalFree(szSid);
+	}
+	return result;
 }
 
 //-------------------------------------------------------------------------------------
@@ -867,6 +894,17 @@ BOOL CPort::EndJob()
 			std::wstring userCmd(m_pUserCommand->Value() ? m_pUserCommand->Value() : L"");
 			std::wstring appPath = ExtractExecutablePath(userCmd.c_str());
 			std::wstring fullCmd = userCmd + L" /INFODATAFILE=\"" + infpath + L"\"";
+
+			// The program started here runs as SYSTEM and must not take the identity of the user, or the kind of job,
+			// from the control file (the user can write it): they are given on the command line instead.
+			const bool bLocal = IsLocalJob();
+			fullCmd += bLocal ? L" /JOBLOCAL=1" : L" /JOBLOCAL=0";
+			if (bLocal)
+			{
+				std::wstring sid = TokenUserSidString(utoken);
+				if (!sid.empty())
+					fullCmd += L" /JOBUSERSID=" + sid;
+			}
 
 			if (!CreateProcessW(
 				appPath.empty() ? NULL : appPath.c_str(),

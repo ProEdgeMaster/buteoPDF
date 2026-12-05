@@ -153,13 +153,74 @@ namespace clawPDF.Bridge
             return sessionid;
         }
 
-        public static bool GetSessionUserTokenById(ref IntPtr phUserToken, string username)
+        /// <summary>
+        ///     Finds the session of the user with this SID (not by the name, which can be ambiguous between a local and a
+        ///     domain account). Returns the invalid session id if the user has no session.
+        /// </summary>
+        public static uint GetSessionIdBySid(string userSid)
+        {
+            var serverHandle = OpenServer(Environment.MachineName);
+            var sessionid = INVALID_SESSION_ID;
+
+            try
+            {
+                var sessionInfoPtr = IntPtr.Zero;
+                var sessionCount = 0;
+                if (WTSEnumerateSessions(serverHandle, 0, 1, ref sessionInfoPtr, ref sessionCount) == 0)
+                    return sessionid;
+
+                try
+                {
+                    var dataSize = Marshal.SizeOf(typeof(WTS_SESSION_INFO));
+                    var currentSession = sessionInfoPtr;
+                    for (var i = 0; i < sessionCount && sessionid == INVALID_SESSION_ID; i++)
+                    {
+                        var si = (WTS_SESSION_INFO)Marshal.PtrToStructure(currentSession, typeof(WTS_SESSION_INFO));
+                        currentSession += dataSize;
+
+                        var token = IntPtr.Zero;
+                        if (WTSQueryUserToken((uint)si.SessionID, ref token) == 0)
+                            continue;
+
+                        try
+                        {
+                            using (var identity = new WindowsIdentity(token))
+                            {
+                                if (identity.User != null &&
+                                    string.Equals(identity.User.Value, userSid, StringComparison.OrdinalIgnoreCase))
+                                    sessionid = (uint)si.SessionID;
+                            }
+                        }
+                        finally
+                        {
+                            CloseHandle(token);
+                        }
+                    }
+                }
+                finally
+                {
+                    WTSFreeMemory(sessionInfoPtr);
+                }
+            }
+            finally
+            {
+                CloseServer(serverHandle);
+            }
+
+            return sessionid;
+        }
+
+        public static bool GetSessionUserTokenById(ref IntPtr phUserToken, string username, string userSid = null)
         {
             var bResult = false;
             var hImpersonationToken = IntPtr.Zero;
             var pSessionInfo = IntPtr.Zero;
 
-            if (WTSQueryUserToken(GetSessionIdByUsername(username), ref hImpersonationToken) != 0)
+            var sessionId = userSid != null ? GetSessionIdBySid(userSid) : GetSessionIdByUsername(username);
+            if (sessionId == INVALID_SESSION_ID)
+                return false;
+
+            if (WTSQueryUserToken(sessionId, ref hImpersonationToken) != 0)
             {
                 // Convert the impersonation token to a primary token
                 bResult = DuplicateTokenEx(hImpersonationToken, 0, IntPtr.Zero,
@@ -199,7 +260,7 @@ namespace clawPDF.Bridge
             return server;
         }
 
-        public static bool StartProcessAsUser(string username, string appPath, string cmdLine = null, string workDir = null, bool visible = true)
+        public static bool StartProcessAsUser(string username, string appPath, string cmdLine = null, string workDir = null, bool visible = true, string userSid = null)
         {
             var hUserToken = IntPtr.Zero;
             var startInfo = new STARTUPINFO();
@@ -211,7 +272,7 @@ namespace clawPDF.Bridge
 
             try
             {
-                if (!GetSessionUserTokenById(ref hUserToken, username))
+                if (!GetSessionUserTokenById(ref hUserToken, username, userSid))
                 {
                     throw new Exception("StartProcessAsCurrentUser: GetSessionUserTokenById failed.");
                 }

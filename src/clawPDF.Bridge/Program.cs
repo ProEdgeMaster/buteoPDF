@@ -94,18 +94,58 @@ namespace clawPDF.Bridge
                 {
                     string infFile = clp.GetArgument("INFODATAFILE");
 
-                    showUsage = false;
+                    // Started by the print monitor (SYSTEM) the identity and the kind of job come from its command line,
+                    // which only SYSTEM can write. The .inf is in a folder the user controls, so nothing in it decides who
+                    // the program runs as. Started without them as SYSTEM: refused.
+                    var isSystem = WindowsIdentity.GetCurrent().IsSystem;
+                    var fromMonitor = clp.HasArgument("JOBLOCAL");
+                    if (isSystem && !fromMonitor)
+                    {
+                        Console.Error.WriteLine("Refused: the job type is missing.");
+                        Environment.ExitCode = 1;
+                        return;
+                    }
+
                     if (File.Exists(infFile))
                     {
-                        Dictionary<string, Dictionary<string, string>> iniData = ReadIniFile(infFile);
-                        string clientComputer = iniData["0"]["ClientComputer"];
-                        if (clientComputer.ToLower() == Environment.MachineName.ToLower())
+                        if (fromMonitor)
                         {
-                            StartAsPrintedUser(infFile);
+                            var local = clp.GetArgument("JOBLOCAL") == "1";
+                            if (local)
+                            {
+                                var sid = clp.HasArgument("JOBUSERSID") ? clp.GetArgument("JOBUSERSID") : null;
+                                if (string.IsNullOrEmpty(sid) || !InfIsTrusted(infFile, new SecurityIdentifier(sid), false))
+                                {
+                                    Console.Error.WriteLine("Refused: the control file is not trusted.");
+                                    Environment.ExitCode = 1;
+                                    return;
+                                }
+
+                                var dir = Path.GetDirectoryName(Application.ExecutablePath);
+                                StartProcessAsUser(null, dir + @"\" + "ButeoPDF.exe",
+                                    dir + @"\" + "ButeoPDF.exe" + " /INFODATAFILE=" + "\"" + infFile + "\"", dir, true, sid);
+                            }
+                            else
+                            {
+                                if (!InfIsTrusted(infFile, null, true))
+                                {
+                                    Console.Error.WriteLine("Refused: the control file is not trusted.");
+                                    Environment.ExitCode = 1;
+                                    return;
+                                }
+
+                                StartAsNetworkPrinter(infFile);
+                            }
                         }
                         else
                         {
-                            StartAsNetworkPrinter(infFile);
+                            // started by hand, with the rights of whoever started it
+                            Dictionary<string, Dictionary<string, string>> iniData = ReadIniFile(infFile);
+                            string clientComputer = iniData["0"]["ClientComputer"];
+                            if (clientComputer.ToLower() == Environment.MachineName.ToLower())
+                                StartAsPrintedUser(infFile);
+                            else
+                                StartAsNetworkPrinter(infFile);
                         }
                     }
                     Environment.Exit(0);
@@ -196,6 +236,52 @@ namespace clawPDF.Bridge
                 Console.WriteLine("");
                 Console.WriteLine("Network printing was deleted successfully.");
             }
+        }
+
+        /// <summary>
+        ///     True if the control file can be believed: it is not a link, and it was created by the user of the job (or by
+        ///     an administrator) for a local job, or by SYSTEM or an administrator and not writable by anyone else for a job
+        ///     from the network. The file is opened once and checked through that handle.
+        /// </summary>
+        private static bool InfIsTrusted(string infFile, SecurityIdentifier jobUser, bool network)
+        {
+            if ((File.GetAttributes(infFile) & FileAttributes.ReparsePoint) != 0)
+                return false;
+
+            var system = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
+            var administrators = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
+
+            using (var fs = new FileStream(infFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                var security = fs.GetAccessControl();
+                var owner = security.GetOwner(typeof(SecurityIdentifier)) as SecurityIdentifier;
+                if (owner == null)
+                    return false;
+
+                if (!network)
+                    return owner.Equals(jobUser) || owner.Equals(administrators);
+
+                if (!owner.Equals(system) && !owner.Equals(administrators))
+                    return false;
+
+                const FileSystemRights writeRights = FileSystemRights.WriteData | FileSystemRights.AppendData |
+                                                     FileSystemRights.WriteAttributes |
+                                                     FileSystemRights.WriteExtendedAttributes |
+                                                     FileSystemRights.Delete | FileSystemRights.ChangePermissions |
+                                                     FileSystemRights.TakeOwnership;
+                foreach (FileSystemAccessRule rule in security.GetAccessRules(true, true, typeof(SecurityIdentifier)))
+                {
+                    if (rule.AccessControlType != AccessControlType.Allow)
+                        continue;
+                    var who = (SecurityIdentifier)rule.IdentityReference;
+                    if (who.Equals(system) || who.Equals(administrators))
+                        continue;
+                    if ((rule.FileSystemRights & writeRights) != 0)
+                        return false;
+                }
+            }
+
+            return true;
         }
 
         private static Dictionary<string, Dictionary<string, string>> ReadIniFile(string filePath)
