@@ -583,6 +583,11 @@ DWORD CPort::CreateOutputFile()
 		wcscat_s(szSearchPath, LENGTHOF(szSearchPath), szSearchName);
 
 		SetHomeDirectory(hOwnToken);
+		if (!*m_szOutputPath)
+		{
+			dwRet = ERROR_PATH_NOT_FOUND;
+			goto cleanup;
+		}
 
 		/*check if parent directory exists*/
 		//GetFileParent(m_szFileName, m_szParent, LENGTHOF(m_szParent));
@@ -1394,16 +1399,59 @@ static std::wstring GetEnvVarString(LPCWSTR name)
 	return val;
 }
 
+// Creates a folder that only SYSTEM and the administrators can use, or checks that an existing one is a plain folder
+// (not a junction or a link). Nobody else can then redirect or change what SYSTEM writes in it.
+static bool CreateFolderWithSddl(const std::wstring& path, LPCWSTR sddl)
+{
+	DWORD attrs = GetFileAttributesW(path.c_str());
+	if (attrs == INVALID_FILE_ATTRIBUTES)
+	{
+		PSECURITY_DESCRIPTOR psd = NULL;
+		if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl, SDDL_REVISION_1, &psd, NULL))
+			return false;
+
+		SECURITY_ATTRIBUTES sa;
+		sa.nLength = sizeof(sa);
+		sa.lpSecurityDescriptor = psd;
+		sa.bInheritHandle = FALSE;
+		BOOL ok = CreateDirectoryW(path.c_str(), &sa);
+		DWORD err = GetLastError();
+		LocalFree(psd);
+		if (!ok && err != ERROR_ALREADY_EXISTS)
+			return false;
+		attrs = GetFileAttributesW(path.c_str());
+	}
+
+	return attrs != INVALID_FILE_ATTRIBUTES &&
+		(attrs & FILE_ATTRIBUTE_DIRECTORY) != 0 &&
+		(attrs & FILE_ATTRIBUTE_REPARSE_POINT) == 0;
+}
+
+// The spool folder of the jobs that come from the network: ProgramData, ButeoPDF, Spool, user_<name>. Users cannot
+// write in it (the installer creates the first two levels with the same permissions). Empty if it cannot be created
+// safely: the job is then refused instead of using a folder somebody else controls.
 static std::wstring BuildFallbackSpoolDir(LPCWSTR userName)
 {
-	std::wstring dir = GetEnvVarString(L"TEMP");
-	if (!dir.empty() && dir.back() != L'\\')
-		dir += L'\\';
-	dir += L"ButeoPDF_";
-	if (userName)
-		dir += userName;
-	dir += L"\\Spool\\";
-	return dir;
+	PWSTR pszProgramData = NULL;
+	if (FAILED(SHGetKnownFolderPath(FOLDERID_ProgramData, 0, NULL, &pszProgramData)) || !pszProgramData)
+		return std::wstring();
+	std::wstring root = pszProgramData;
+	CoTaskMemFree(pszProgramData);
+
+	root += L"\\ButeoPDF";
+	std::wstring spool = root + L"\\Spool";
+
+	std::wstring name = L"user_";
+	for (const wchar_t* p = userName; p && *p && name.size() < 64; ++p)
+		name += (iswalnum(*p) || *p == L'.' || *p == L'-' || *p == L'_') ? *p : L'_';
+	std::wstring dir = spool + L"\\" + name;
+
+	if (!CreateFolderWithSddl(root, L"D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)") ||
+		!CreateFolderWithSddl(spool, L"D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)") ||
+		!CreateFolderWithSddl(dir, L"D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)"))
+		return std::wstring();
+
+	return dir + L"\\";
 }
 
 bool CPort::IsLocalJob() const
@@ -1456,14 +1504,16 @@ void CPort::SetHomeDirectory(HANDLE hToken)
 		{
 			if (pszLocalAppData)
 				CoTaskMemFree(pszLocalAppData);
-			g_pLog->Log(LOGLEVEL_ALL, L" Fallback Temp Folder");
-			tempDir = BuildFallbackSpoolDir(UserName());
+			g_pLog->Log(LOGLEVEL_ERRORS, L" The profile folder of the user is not available, the job is refused");
+			tempDir.clear();
 		}
 	}
 	else
 	{
 		g_pLog->Log(LOGLEVEL_ALL, L" Network Print Job");
 		tempDir = BuildFallbackSpoolDir(UserName());
+		if (tempDir.empty())
+			g_pLog->Log(LOGLEVEL_ERRORS, L" The protected spool folder cannot be created, the job is refused");
 	}
 
 	wcsncpy_s(m_szOutputPath, LENGTHOF(m_szOutputPath), tempDir.c_str(), _TRUNCATE);

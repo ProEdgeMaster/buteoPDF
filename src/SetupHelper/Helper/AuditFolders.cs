@@ -29,12 +29,39 @@ namespace ButeoPDF.SetupHelper
         internal static void Create(string root)
         {
             var audit = Path.Combine(root, "Audit");
+            var spool = Path.Combine(root, "Spool");
             Directory.CreateDirectory(audit);
+            Directory.CreateDirectory(spool);
 
             var system = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
             var administrators = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
             var users = new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
             var ownerRights = new SecurityIdentifier("S-1-3-4");
+
+            // The folder above them: users can list it and enter the folders they are allowed into, but cannot create,
+            // rename or replace anything in it (a folder that exists already, made by a user, loses its rights too:
+            // the owner has no implicit right to change the permissions).
+            var rootSecurity = new DirectorySecurity();
+            rootSecurity.SetAccessRuleProtection(true, false);
+            AddFull(rootSecurity, system);
+            AddFull(rootSecurity, administrators);
+            rootSecurity.AddAccessRule(new FileSystemAccessRule(users, FileSystemRights.ReadAndExecute,
+                InheritanceFlags.None, PropagationFlags.None, AccessControlType.Allow));
+            rootSecurity.AddAccessRule(new FileSystemAccessRule(ownerRights,
+                FileSystemRights.ReadPermissions | FileSystemRights.ReadAttributes | FileSystemRights.Synchronize,
+                InheritanceFlags.None, PropagationFlags.None, AccessControlType.Allow));
+            new DirectoryInfo(root).SetAccessControl(rootSecurity);
+
+            // Spool: the files of the jobs that come from the network, written by the print monitor (SYSTEM).
+            // Only SYSTEM and the administrators; the account that opens a job gets access to that job's files only.
+            var spoolSecurity = new DirectorySecurity();
+            spoolSecurity.SetAccessRuleProtection(true, false);
+            AddFull(spoolSecurity, system);
+            AddFull(spoolSecurity, administrators);
+            spoolSecurity.AddAccessRule(new FileSystemAccessRule(ownerRights,
+                FileSystemRights.ReadPermissions | FileSystemRights.ReadAttributes | FileSystemRights.Synchronize,
+                InheritanceFlags.None, PropagationFlags.None, AccessControlType.Allow));
+            new DirectoryInfo(spool).SetAccessControl(spoolSecurity);
 
             // Audit: no inheritance from ProgramData (its CREATOR OWNER entry would give the creator full control)
             var auditSecurity = new DirectorySecurity();
