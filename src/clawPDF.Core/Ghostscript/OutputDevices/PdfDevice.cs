@@ -107,6 +107,8 @@ namespace ButeoPDF.Core.Ghostscript.OutputDevices
                     break;
             }
 
+            // the PDF/A definition file opens the profile itself, which the -dSAFER sandbox forbids unless it is allowed
+            parameters.Add("--permit-file-read=" + iccFile);
             parameters.Add("-sPDFACompatibilityPolicy=1");
 
             parameters.Add("-sOutputICCProfile=" + iccFile);
@@ -130,6 +132,7 @@ namespace ButeoPDF.Core.Ghostscript.OutputDevices
             //Add ICC profile
             var iccFile = PathSafe.Combine(shortenedTempPath, "profile.icc");
             FileWrap.WriteAllBytes(iccFile, CoreResources.ISOcoated_v2_300_eci);
+            parameters.Add("--permit-file-read=" + iccFile);
             parameters.Add("-sOutputICCProfile=" + iccFile);
 
             var defFile = PathSafe.Combine(shortenedTempPath, "pdfx_def.ps");
