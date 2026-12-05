@@ -4,6 +4,8 @@ ButeoPDF is a fork of [clawPDF](https://github.com/clawsoftware/clawPDF), the op
 
 It has a scripting interface to automate and integrate it into your applications, and it can be installed on a print server to print over the network.
 
+Version 0.9.6 adds what a municipality needs to keep records: configurable OCR resolution, record metadata (ISO 15489 / ISO 23081), a tamper-evident audit trail that can be sent to a SIEM over syslog (TLS), XMP metadata, an accessibility foundation, an installer that prepares the audit folders, and the matching Group Policy settings.
+
 Version 0.9.4 modernises the platform (64-bit, .NET Framework 4.8.1, Ghostscript 10.08.0, iText 9), redesigns the windows with a Fluent look, and adds what an organisation needs to manage it: Group Policy templates, encrypted FTP, passwords kept out of exported settings, and a resident tray mode.
 
 # Download
@@ -161,10 +163,10 @@ FTP uses FluentFTP. New profiles use explicit TLS (FTPS): TLS 1.2 or later, encr
 
 # Changelog
 
-## v0.9.6 (in development)
+## v0.9.6
 
 - [policies] New Group Policy settings: require the audit trail, audit folder, syslog server (host, port, format, framing, certificate thumbprint), require TLS for syslog, OCR resolution, accessible documents, and the grey and CMYK OCR formats in the output format
-- [installer] The MSI registers the Windows Event Log source `ButeoPDF` and creates the audit folders in ProgramData with append-only permissions for users; the application and the MSI are signed
+- [installer] The MSI registers the Windows Event Log source `ButeoPDF` and creates the audit folders in ProgramData with append-only permissions for users. The MSI of the GitHub release is not code-signed
 - [ocr] Configurable OCR resolution, with an automatic mode (default) that measures the scanned pages of the job and keeps it between 200 and 400 dpi; 300 dpi when it cannot be measured (previously fixed at 200 dpi)
 - [ocr] `por` is now the default OCR language (was `por+eng`); existing profiles keep their language
 - [ocr] New profile *PDF/OCR Gray (text documents)*
